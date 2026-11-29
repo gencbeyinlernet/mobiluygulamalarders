@@ -19,14 +19,27 @@
   </header>
 
   <main class="container">
-    <p class="eyebrow">Ders 6</p>
+    <p class="eyebrow">Ders 6 · Eğitmen rehberi</p>
     <h1>Temel View Sınıfları: TextView</h1>
-    <p class="lead">Kısıtlamaların önemi, en çok kullanılan görünümler ve TextView'in en çok kullanılan nitelikleri.</p>
+    <p class="lead">Kısıtlamaların önemi, en çok kullanılan görünümler ve TextView'in en çok kullanılan nitelikleri. Toplam süre: yaklaşık 2 ders saati.</p>
 
     <div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/mBSxZIuLMuk" title="Ders 6 videosu: Temel View sınıfları" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=mBSxZIuLMuk&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=6" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
 
     <div class="grid-2">
       <div class="card">
@@ -40,10 +53,11 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Gerekenler</h3>
-        <ul>
-          <li>Android Studio ve sanal cihaz</li>
-          <li>Onaltılık (hex) sayı sistemi ön bilgisi (renkler için)</li>
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Emülatörün çalıştığını kontrol et.</li>
+          <li>13. adımdaki renk kodu şemasını tahtaya önceden çiz.</li>
+          <li>Onaltılık (hex) sayı sisteminin hatırlatmasını hazırla: 0–9, A=10 ... F=15, FF=255.</li>
         </ul>
       </div>
     </div>
@@ -51,6 +65,7 @@
     <div class="card toc">
       <h3>Ders akışı</h3>
       <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
         <li><a href="#adim-1">Tekrar: Activity</a></li>
         <li><a href="#adim-2">Yeni proje</a></li>
         <li><a href="#adim-3">Kısıtlamasız görünümler</a></li>
@@ -66,39 +81,51 @@
         <li><a href="#adim-13">textColor ve renk kodları</a></li>
         <li><a href="#adim-14">textAllCaps</a></li>
         <li><a href="#adim-15">letterSpacing</a></li>
-        <li><a href="#adim-16">Kapanış</a></li>
+        <li><a href="#adim-16">Kapanış ve çıkış bileti</a></li>
       </ol>
-      <ul class="legend" style="margin-top:14px">
-        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
-        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
-        <li><span class="tag not">Not</span> dikkat</li>
-        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
-      </ul>
     </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'da kullanıcı adları kalın, açıklamalar ince; bazı uygulamalarda uyarılar kırmızı yazılır. Yazıların büyüklüğünü ve rengini kim, nasıl belirliyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yazılımcı, metni gösteren TextView'in niteliklerini (textSize, textColor gibi) ayarlar. Bugün bu nitelikleri tek tek değiştireceğiz.</p></details>
+      </div>
+    </section>
 
     <!-- ===================== BÖLÜM 1 ===================== -->
     <h2>Bölüm 1 · Tekrar ve kısıtlamalar</h2>
 
     <section class="step" id="adim-1">
-      <div class="step-head"><span class="step-num">1</span><h3>Tekrar: Activity</h3></div>
+      <div class="step-head"><span class="step-num">1</span><h3>Tekrar: Activity</h3><span class="sure">3 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Mobil uygulamalar dersimize temel görünüm, yani View sınıfları ile devam ediyoruz.”</p>
         <p class="say">“Önceki derslerimizde aktiviteden bahsetmiştik. Kısaca özetleyelim: Aktivite, kullanıcıyla mobil uygulama arasında iletişimi sağlayan ViewGroup'ları, yani yerleşimleri ve View'leri, yani görünümleri üstünde taşıyan bir ortamdır.”</p>
         <p class="say">“Aktivitenin bir yaşam döngüsü var: Oluşturuldu, Başlatıldı, Sürdürüldü, Duraklatıldı, Durduruldu ve Yok edildi. Bu durumlarda farklı metotlar çağrılıyor. Bu metotlara Java kodları yazarak işlemler yaptıracağız.”</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Aktiviteyi bir tiyatro sahnesine benzetirsek View'ler ve ViewGroup'lar neye benzer?”</p>
+        <details><summary>Beklenen cevap</summary><p>Sahne aktivitedir; dekor bölümleri ViewGroup, oyuncular ve sahnedeki eşyalar View'lerdir. Yaşam döngüsü de perdenin açılıp kapanması gibidir.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-2">
-      <div class="step-head"><span class="step-num">2</span><h3>Yeni proje</h3></div>
+      <div class="step-head"><span class="step-num">2</span><h3>Yeni proje</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><span class="ui">New Project</span> → <span class="ui">Empty Activity</span> (yeni sürümlerde <span class="ui">Empty Views Activity</span>) → <span class="ui">Next</span>.</li>
-          <li><span class="ui">Name</span>: <span class="ui">IlkUygulamam</span>. <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.</li>
-          <li><span class="ui">Loading</span> yazısını ve düğmelerin henüz aktif olmadığını gösterin. Yükleme bitince düğmeler aktif olur.</li>
-          <li><span class="ui">MainActivity.java</span> ve <span class="ui">activity_main.xml</span> dosyalarını gösterin.</li>
-          <li>Component Tree'de <span class="ui">ConstraintLayout</span> ve altındaki <span class="ui">TextView</span>'i gösterin.</li>
+          <li>Açık proje varsa <span class="ui">File → Close Project</span>. Karşılama ekranında <span class="ui">New Project</span>.</li>
+          <li>Soldan <span class="ui">Phone and Tablet</span>, ortadan <span class="ui">Empty Activity</span> (yeni sürümlerde <span class="ui">Empty Views Activity</span>) → <span class="ui">Next</span>.</li>
+          <li><span class="ui">Name</span>: <span class="ui">IlkUygulamam</span>. <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.
+            <span class="sonuc">Ana pencere açılır; sol panelde <span class="ui">Loading...</span> yazar, üstteki düğmeler gri.</span></li>
+          <li>Yükleme bitene kadar bekle.
+            <span class="sonuc">Yeşil ▶ aktif olur (ana haritada 3).</span></li>
+          <li><span class="ui">MainActivity.java</span> ve <span class="ui">activity_main.xml</span> sekmelerini göster (ana haritada 6).</li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Component Tree'de <span class="ui">ConstraintLayout</span> ve altındaki <span class="ui">TextView</span>'i göster (tasarım haritasında 2).</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -110,14 +137,18 @@
     </section>
 
     <section class="step" id="adim-3">
-      <div class="step-head"><span class="step-num">3</span><h3>Kısıtlamasız görünümler</h3></div>
+      <div class="step-head"><span class="step-num">3</span><h3>Kısıtlamasız görünümler</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Kısıtlama vermeden bir <span class="ui">Button</span>, bir <span class="ui">TextView</span> ve bir <span class="ui">ImageView</span> ekleyin.</li>
-          <li>ImageView için hazır resimlerden yıldız resmini seçin → <span class="ui">OK</span>. Biraz büyütün.</li>
-          <li>Kırmızı ünlemleri gösterin.</li>
-          <li>Uygulamayı çalıştırın. Emülatörde Hello World! dışındaki görünümlerin sol üst köşeye yapıştığını gösterin.</li>
+          <li>Palette → <span class="ui">Common</span> → <span class="ui">Button</span>'ı sürükleyip ekranın üst kısmına bırak.</li>
+          <li><span class="ui">TextView</span>'i sürükleyip ekranın sağ tarafına bırak.</li>
+          <li><span class="ui">ImageView</span>'i sürükleyip ekranın altına bırak.
+            <span class="sonuc"><span class="ui">Pick a Resource</span> penceresi açılır.</span></li>
+          <li>Pencerenin arama kutusuna <code class="inline">star</code> yaz; yıldız resmini (ör. <span class="ui">btn_star_big_on</span>) seç → <span class="ui">OK</span>. Köşesinden çekip büyüt.</li>
+          <li>Component Tree'deki kırmızı ünlemleri göster.</li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır.
+            <span class="sonuc">Emülatörde Hello World! ortada; diğer üç görünüm sol üst köşede üst üste.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -129,18 +160,28 @@
         <span class="tag not">Not</span>
         <p>Yıldız resmi, resim seçme penceresinde <span class="ui">android</span> kaynaklarında bulunur (ör. <code class="inline">@android:drawable/btn_star_big_on</code>). Arama kutusuna <code class="inline">star</code> yazarak bulabilirsiniz.</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor (çalıştırmadan önce)</span>
+        <p class="soru">“Çalıştırmadan önce tahmin edin: kısıtlama vermediğimiz düğme, yazı ve yıldız emülatörde nerede görünecek?”</p>
+        <details><summary>Beklenen cevap</summary><p>Sol üst köşede, üst üste. (Ders 5'te gördük; tahminleri al, sonra çalıştırıp doğrula.)</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-4">
-      <div class="step-head"><span class="step-num">4</span><h3>Kısıtlama ekleme ve Hardcoded uyarısı</h3></div>
+      <div class="step-head"><span class="step-num">4</span><h3>Kısıtlama ekleme ve Hardcoded uyarısı</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Emülatörü kapatın. Butonun tutamaçlarını üst kenara, yan kenarlara ve alt kenara bağlayın; butonu tekrar yukarı alın.</li>
-          <li>Kırmızı uyarının sarıya döndüğünü gösterin. Sarı uyarının üzerine gelip <span class="ui">Hardcoded text</span> mesajını gösterin.</li>
-          <li>Yıldızı (ImageView) sol kenara, sağ kenara ve alta bağlayın: kırmızıdan sarıya döner.</li>
-          <li>Uygulamayı durdurup tekrar çalıştırın. Buton ve yıldız yerindedir; kısıtlama verilmeyen TextView sol üst köşeye yapışmıştır.</li>
-          <li>Ekrandaki tüm görünümleri silin. ConstraintLayout altında hiçbir görünüm kalmasın.</li>
+          <li>Emülatörü küçült. Tasarımda düğmeye tıkla; alt tutamacı ekranın alt kenarına, üst tutamacı üst kenara, yan tutamaçları yan kenarlara bağla. Düğmeyi fareyle yukarı sürükle.
+            <span class="sonuc">Component Tree'deki kırmızı ünlem sarı üçgene döner.</span></li>
+          <li>Sarı üçgenin üzerine fareyle gel.
+            <span class="sonuc">“Hardcoded string ...” mesajı görünür.</span></li>
+          <li>Yıldızı (ImageView) seç; sol tutamacı sol kenara, sağ tutamacı sağ kenara, alt tutamacı alt kenara bağla.
+            <span class="sonuc">Kırmızıdan sarıya döner.</span></li>
+          <li>Kırmızı <span class="ui">■</span> ile uygulamayı durdur, yeşil <span class="ui">▶</span> ile tekrar çalıştır.
+            <span class="sonuc">Düğme ve yıldız yerinde; kısıtlama verilmeyen TextView sol üst köşede.</span></li>
+          <li>Tasarımdaki tüm görünümleri sil (Component Tree'de ilkine tıkla, <kbd>Shift</kbd> ile sonuncuya tıkla, <kbd>Delete</kbd>).
+            <span class="sonuc">Yalnızca ConstraintLayout kalır.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -168,11 +209,11 @@
     <h2>Bölüm 2 · En çok kullanılan görünümler</h2>
 
     <section class="step" id="adim-5">
-      <div class="step-head"><span class="step-num">5</span><h3>En çok kullanılan görünümler</h3></div>
+      <div class="step-head"><span class="step-num">5</span><h3>En çok kullanılan görünümler</h3><span class="sure">5 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Palette'te sırayla <span class="ui">Common</span>, <span class="ui">Text</span>, <span class="ui">Buttons</span>, <span class="ui">Widgets</span> (VideoView, CalendarView, WebView...), <span class="ui">Layouts</span> (ConstraintLayout, LinearLayout...), <span class="ui">Containers</span>, <span class="ui">Helpers</span>, <span class="ui">Google</span>, <span class="ui">Legacy</span> gruplarını açın.</li>
+          <li>Palette'teki gruplara sırayla tıkla: <span class="ui">Common</span>, <span class="ui">Text</span>, <span class="ui">Buttons</span>, <span class="ui">Widgets</span> (VideoView, CalendarView, WebView...), <span class="ui">Layouts</span> (ConstraintLayout, LinearLayout...), <span class="ui">Containers</span>, <span class="ui">Helpers</span>, <span class="ui">Google</span>, <span class="ui">Legacy</span>.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -196,18 +237,26 @@
         <span class="tag anlat">Anlat</span>
         <p class="say">“Bunların her birinin kendine has özellikleri var. Bu derste TextView'in en çok kullanılan niteliklerini göreceğiz.”</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir uygulamanın giriş (login) ekranını tasarlasaydık hangi görünümlere ihtiyacımız olurdu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Logo için ImageView, başlık için TextView, kullanıcı adı ve şifre için EditText, “Giriş yap” için Button, “Beni hatırla” için CheckBox, giriş yapılırken dönen halka için ProgressBar. En çok kullanılan altı görünümün hepsi!</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-6">
-      <div class="step-head"><span class="step-num">6</span><h3>TextView ekleme ve Infer Constraints</h3></div>
+      <div class="step-head"><span class="step-num">6</span><h3>TextView ekleme ve Infer Constraints</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Bir <span class="ui">TextView</span> yerleştirin.</li>
-          <li>Bir kısıtlamayı tutamaçtan elle ekleyin, sonra seçip silin.</li>
-          <li>TextView seçiliyken <span class="ui">Infer Constraints</span>'e tıklayın: üst ve sol kenardan kısıtlamalar otomatik eklenir.</li>
-          <li><span class="ui">Clear All Constraints</span> ile tüm kısıtlamaların silinebildiğini gösterin; tekrar <span class="ui">Infer Constraints</span> yapın.</li>
-          <li>TextView'i ortalayın.</li>
+          <li>Palette → <span class="ui">Common</span> → <span class="ui">TextView</span>'i sürükleyip bırak.</li>
+          <li>Sol tutamacı sol kenara bağla (elle kısıtlama). Sonra çizginin ucundaki tutamaca tıklayıp <kbd>Delete</kbd> ile sil.</li>
+          <li>TextView seçiliyken <span class="ui">Infer Constraints</span>'e tıkla.
+            <span class="konum">Tasarım haritasında 4, sihirli değnek</span>
+            <span class="sonuc">Üst ve sol kenara kısıtlamalar otomatik eklenir.</span></li>
+          <li><span class="ui">Clear All Constraints</span> ile sil, tekrar <span class="ui">Infer Constraints</span> yap.</li>
+          <li>TextView'e sağ tıkla → <span class="ui">Center → Horizontally in Parent</span>.
+            <span class="sonuc">Yazı yatayda ortalanır.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -217,15 +266,18 @@
     </section>
 
     <section class="step" id="adim-7">
-      <div class="step-head"><span class="step-num">7</span><h3>Attributes panelinin bölümleri</h3></div>
+      <div class="step-head"><span class="step-num">7</span><h3>Attributes panelinin bölümleri</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>TextView seçiliyken Attributes panelinde <span class="ui">Declared Attributes</span> bölümünü gösterin: <span class="ui">layout_width</span>, <span class="ui">layout_height</span>, <span class="ui">id</span>, <span class="ui">text</span>.</li>
-          <li><span class="ui">All Attributes</span>'ı açıp TextView'in çok sayıda niteliği olduğunu gösterin, kapatın.</li>
-          <li><span class="ui">Common Attributes</span>'ı gösterin.</li>
-          <li><span class="ui">Transforms</span>'u açıp <span class="ui">rotation</span>, <span class="ui">rotationX</span>, <span class="ui">rotationY</span>, <span class="ui">scaleX</span>, <span class="ui">scaleY</span>'yi gösterin.</li>
-          <li><span class="ui">Code</span> moduna geçip Declared Attributes'taki niteliklerin koddakilerle aynı olduğunu gösterin.</li>
+          <li>TextView seçiliyken Attributes panelinin en üstündeki <span class="ui">Declared Attributes</span> başlığını göster: <span class="ui">layout_width</span>, <span class="ui">layout_height</span>, <span class="ui">id</span>, <span class="ui">text</span>.
+            <span class="konum">Tasarım haritasında 7</span></li>
+          <li>Panelin en altındaki <span class="ui">All Attributes</span> başlığına tıklayıp aç.
+            <span class="sonuc">Uzun bir nitelik listesi açılır.</span> Başlığa tekrar tıklayıp kapat.</li>
+          <li><span class="ui">Common Attributes</span>'ı göster.</li>
+          <li><span class="ui">Transforms</span> başlığını aç; <span class="ui">rotation</span> kutusuna <code class="inline">45</code> yaz, <kbd>Enter</kbd>.
+            <span class="sonuc">Yazı 45 derece döner.</span> Değeri silip geri al.</li>
+          <li>Sağ üstten <span class="ui">Code</span>'a geç; koddaki nitelikleri Declared Attributes ile karşılaştır.</li>
         </ol>
       </div>
       <div class="table-wrap">
@@ -250,7 +302,7 @@
     <h2>Bölüm 3 · TextView'i kodla ekleme</h2>
 
     <section class="step" id="adim-8">
-      <div class="step-head"><span class="step-num">8</span><h3>XML yapısı</h3></div>
+      <div class="step-head"><span class="step-num">8</span><h3>XML yapısı</h3><span class="sure">3 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“TextView ifadesiyle görünüm tanımlanıyor ve her satırda bir nitelik belirtiliyor. Küçüktür işaretiyle açılıyor, slash büyüktür işaretiyle kapatılıyor.”</p>
@@ -262,17 +314,22 @@
     </section>
 
     <section class="step" id="adim-9">
-      <div class="step-head"><span class="step-num">9</span><h3>TextView'i kodla ekleme</h3></div>
+      <div class="step-head"><span class="step-num">9</span><h3>TextView'i kodla ekleme</h3><span class="sure">8 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><span class="ui">Split</span> modunda ilk TextView'in altına <code class="inline">TextView</code> yazıp <kbd>Tab</kbd>'a basın.</li>
-          <li>Genişlik ve yükseklik vermeden tasarımda görünümün görünmediğini gösterin.</li>
-          <li><code class="inline">layout_width</code> ve <code class="inline">layout_height</code>'a <code class="inline">wrap_content</code> yazın, <code class="inline">/&gt;</code> ile kapatın.</li>
-          <li><code class="inline">android:layout_marginStart</code> yazın (<kbd>Tab</kbd> ile tamamlanır), değeri <code class="inline">276dp</code> yapın.</li>
-          <li><code class="inline">android:layout_marginTop</code> yazın, değeri <code class="inline">300dp</code> yapın.</li>
-          <li><code class="inline">android:text="Kod olarak eklenen View"</code> yazın.</li>
-          <li>Görünümü sürükleyip kısıtlamalarını (sol, sağ, alt) ekleyin.</li>
+          <li>Sağ üstten <span class="ui">Split</span>'e tıkla.</li>
+          <li>İlk TextView'in <code class="inline">/&gt;</code>'ının sonuna tıkla, <kbd>Enter</kbd>.</li>
+          <li><code class="inline">TextView</code> yaz, <kbd>Tab</kbd>'a bas.
+            <span class="sonuc"><code class="inline">&lt;TextView</code> etiketi açılır.</span></li>
+          <li>Genişlik ve yükseklik yazmadan tasarıma bak.
+            <span class="sonuc">Yeni görünüm tasarımda görünmez, kod kırmızı işaretlenir.</span></li>
+          <li><code class="inline">android:layout_width="wrap_content"</code> ve <code class="inline">android:layout_height="wrap_content"</code> yaz; sona <code class="inline">/&gt;</code> koy.</li>
+          <li>Yeni satıra <code class="inline">android:layout_marginStart</code> yazmaya başla, öneriden seç (<kbd>Tab</kbd>), değer: <code class="inline">276dp</code>.</li>
+          <li>Yeni satıra <code class="inline">android:layout_marginTop</code>, değer: <code class="inline">300dp</code>.</li>
+          <li>Yeni satıra <code class="inline">android:text="Kod olarak eklenen View"</code>.
+            <span class="sonuc">Yazı tasarımda görünür.</span></li>
+          <li>Tasarımda yeni yazıya tıkla, tutamaçlarından sol, sağ ve alt kenara bağla.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -299,12 +356,13 @@
     <h2>Bölüm 4 · TextView nitelikleri</h2>
 
     <section class="step" id="adim-10">
-      <div class="step-head"><span class="step-num">10</span><h3>id niteliği</h3></div>
+      <div class="step-head"><span class="step-num">10</span><h3>id niteliği</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>İkinci TextView'in kodunu kopyalayıp altına yapıştırın.</li>
-          <li>Yeni kopyanın id'sini <code class="inline">textView3</code> yapın.</li>
+          <li>Koddaki ikinci TextView'in <code class="inline">&lt;TextView</code>'dan <code class="inline">/&gt;</code>'a kadar olan kısmını fareyle seç, <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+          <li><code class="inline">/&gt;</code>'ın sonuna tıkla, <kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+          <li>Yapıştırılan kopyadaki <code class="inline">@+id/textView2</code>'yi <code class="inline">@+id/textView3</code> yap.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -312,16 +370,23 @@
         <p class="say">“id, Java kodları ile görünümlerimiz çağrılırken kullanılacak isimdir. Her görünümün id'si farklı olmalı. Kopyaladığım görünümün id'sini textView3 olarak belirtiyorum.”</p>
       </div>
 <pre><code>        <span class="a">android:id</span>=<span class="v">"@+id/textView3"</span></code></pre>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“İki görünüme aynı id'yi verirsek ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Android Studio uyarı verir. Java'da o id ile görünüme ulaşmak istediğimizde hangisinin kastedildiği belirsizleşir. Bu yüzden her id benzersiz olmalı; tıpkı okul numarası gibi.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-11">
-      <div class="step-head"><span class="step-num">11</span><h3>textSize: yazı boyutu</h3></div>
+      <div class="step-head"><span class="step-num">11</span><h3>textSize: yazı boyutu</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><code class="inline">android:textSize="20dp"</code> yazın → küçük.</li>
-          <li><code class="inline">40dp</code> yapın → büyür.</li>
-          <li>Declared Attributes'ta <span class="ui">textSize</span>'ın göründüğünü gösterin. Oradan <code class="inline">50dp</code> yapın.</li>
+          <li>textView3'ün içinde yeni satıra <code class="inline">android:textSize="20dp"</code> yaz.
+            <span class="sonuc">Yazı küçük görünür.</span></li>
+          <li>Değeri <code class="inline">40dp</code> yap.
+            <span class="sonuc">Yazı büyür.</span></li>
+          <li>Tasarımda textView3'e tıkla; Attributes'ta <span class="ui">Declared Attributes</span> altında <span class="ui">textSize</span>'ın göründüğünü göster. Oradan <code class="inline">50dp</code> yap.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -333,15 +398,21 @@
         <span class="tag not">Not</span>
         <p>Videoda dp kullanılıyor. Android, yazı boyutu için <code class="inline">sp</code> kullanılmasını önerir (ör. <code class="inline">40sp</code>); dp yazınca Android Studio sarı uyarı verebilir. Ders 5'teki sp açıklamasını hatırlatın.</p>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Telefonun <span class="ui">Ayarlar → Ekran → Yazı tipi boyutu</span> ayarını büyüten yaşlı bir kullanıcı düşün. textSize <strong>sp</strong> ile verilirse uygulamadaki yazılar da onun için büyür; dp ile verilirse büyümez. Bu yüzden erişilebilirlik için yazılarda sp kullanılır.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-12">
-      <div class="step-head"><span class="step-num">12</span><h3>padding: iç boşluk</h3></div>
+      <div class="step-head"><span class="step-num">12</span><h3>padding: iç boşluk</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><code class="inline">android:padding="20dp"</code> yazın → metnin etrafındaki boşluk büyür.</li>
-          <li><code class="inline">0dp</code> yapın → boşluk kaybolur.</li>
+          <li>Yeni satıra <code class="inline">android:padding="20dp"</code> yaz.
+            <span class="sonuc">Tasarımda yazının çevresindeki boşluk (çerçeve ile yazı arası) büyür.</span></li>
+          <li>Değeri <code class="inline">0dp</code> yap.
+            <span class="sonuc">Boşluk kaybolur; çerçeve yazıya yapışır.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -353,10 +424,14 @@
         <span class="tag ek">Ek bilgi</span>
         <p><strong>margin:</strong> görünümün dışındaki boşluk (başka görünüme ya da kenara uzaklık). <strong>padding:</strong> görünümün içindeki boşluk (kenar ile içerik arası).</p>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>WhatsApp mesaj balonlarında yazı ile balonun kenarı arasındaki boşluk padding'dir; iki balon arasındaki boşluk ise margin'dir.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-13">
-      <div class="step-head"><span class="step-num">13</span><h3>textColor ve renk kodları</h3></div>
+      <div class="step-head"><span class="step-num">13</span><h3>textColor ve renk kodları</h3><span class="sure">8 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“textColor ile metnin rengini belirliyoruz. Renkleri 16'lık sayı sisteminde yazıyoruz. Önce diyez (#) işareti, sonra saydamlık, sonra RGB yani kırmızı, yeşil ve mavi oranları.”</p>
@@ -370,10 +445,17 @@
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><code class="inline">android:textColor="#FF00FF00"</code> yazın → yeşil.</li>
-          <li><code class="inline">#FFFF0000</code> yapın → kırmızı.</li>
-          <li>Baştaki iki haneyi <code class="inline">44</code> yapın (<code class="inline">#44FF0000</code>) → renk aynı kalır ama saydamlaşır. Geri alın.</li>
-          <li>Kod satırının solundaki renk kutusuna tıklayın. Açılan renk seçiciden saydamlığı ve renk oranlarını ayarlayın; kodun otomatik değiştiğini gösterin.</li>
+          <li>Yeni satıra <code class="inline">android:textColor="#FF00FF00"</code> yaz.
+            <span class="sonuc">Yazı yeşil olur.</span></li>
+          <li>Değeri <code class="inline">#FFFF0000</code> yap.
+            <span class="sonuc">Yazı kırmızı olur.</span></li>
+          <li>Baştaki iki haneyi <code class="inline">44</code> yap: <code class="inline">#44FF0000</code>.
+            <span class="sonuc">Renk aynı ama saydam (soluk) görünür.</span> <kbd>Ctrl</kbd>+<kbd>Z</kbd> ile geri al.</li>
+          <li>Kod satırının solundaki küçük renkli kareye tıkla.
+            <span class="konum">Kod editöründe satır numaralarının yanı</span>
+            <span class="sonuc">Renk seçici açılır.</span></li>
+          <li>Renk seçicide bir renk seç ve saydamlık çubuğunu kaydır.
+            <span class="sonuc">Koddaki renk kodu kendiliğinden değişir.</span></li>
         </ol>
       </div>
       <div class="table-wrap">
@@ -391,15 +473,27 @@
         <span class="tag ek">Ek bilgi</span>
         <p>Saydamlıkta <code class="inline">00</code> tamamen saydam (görünmez), <code class="inline">FF</code> tamamen opaktır. Saydamlık yazılmazsa (<code class="inline">#FF0000</code>) renk tam opak kabul edilir. Örnek: <code class="inline">#FF0000FF</code> mavi, <code class="inline">#FF000000</code> siyah, <code class="inline">#FFFFFFFF</code> beyaz.</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“#FF000000 hangi renktir? #FFFFFFFF?”</p>
+        <details><summary>Beklenen cevap</summary><p>#FF000000 siyah (kırmızı, yeşil, mavi hiç yok). #FFFFFFFF beyaz (hepsi tam).</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek · Sınıf etkinliği</span>
+        <p>Markaların renkleri de böyle kodlarla tanımlanır; örneğin WhatsApp'ın yeşili <code class="inline">#25D366</code> olarak bilinir.</p>
+        <p><strong>Etkinlik:</strong> Her öğrenci tuttuğu takımın ya da sevdiği markanın rengini textColor olarak yazsın. Örnek kodlar: sarı <code class="inline">#FFFFFF00</code>, lacivert <code class="inline">#FF000080</code>, turuncu <code class="inline">#FFFFA500</code>, mor <code class="inline">#FF800080</code>.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-14">
-      <div class="step-head"><span class="step-num">14</span><h3>textAllCaps: tümü büyük harf</h3></div>
+      <div class="step-head"><span class="step-num">14</span><h3>textAllCaps: tümü büyük harf</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><code class="inline">android:textAllCaps="true"</code> yazın → tüm harfler büyür.</li>
-          <li><code class="inline">false</code> yapın → normale döner.</li>
+          <li>Yeni satıra <code class="inline">android:textAllCaps="true"</code> yaz (true küçük harfle).
+            <span class="sonuc">Tüm harfler büyük olur.</span></li>
+          <li><code class="inline">false</code> yap.
+            <span class="sonuc">Normale döner.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -407,15 +501,22 @@
         <p class="say">“textAllCaps'e küçük harflerle true yazdığımızda tüm harfler büyüdü. false dediğimizde normale döndü.”</p>
       </div>
 <pre><code>        <span class="a">android:textAllCaps</span>=<span class="v">"true"</span></code></pre>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Ders 3'te düğmeye “Tıkla” yazmıştık ama ekranda “TIKLA” görünmüştü. Bunu nasıl düzeltiriz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Düğmenin textAllCaps niteliğini false yaparak. Düğmelerin varsayılan teması yazıları büyük harf gösterir.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-15">
-      <div class="step-head"><span class="step-num">15</span><h3>letterSpacing: harf aralığı</h3></div>
+      <div class="step-head"><span class="step-num">15</span><h3>letterSpacing: harf aralığı</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><code class="inline">android:letterSpacing="1"</code> yazın, sonra sırayla <code class="inline">2</code>, <code class="inline">3</code> yapın → harf aralığı gitgide artar.</li>
-          <li>Sırayla <code class="inline">0.5</code>, <code class="inline">0.1</code>, <code class="inline">0</code> yapın.</li>
+          <li>Yeni satıra <code class="inline">android:letterSpacing="1"</code> yaz.
+            <span class="sonuc">Harfler çok açılır.</span></li>
+          <li>Sırayla <code class="inline">2</code>, <code class="inline">3</code> yap; sonra <code class="inline">0.5</code>, <code class="inline">0.1</code>, <code class="inline">0</code>.
+            <span class="sonuc">Aralık önce artar, sonra azalarak normale döner.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -448,7 +549,7 @@
     </section>
 
     <section class="step" id="adim-16">
-      <div class="step-head"><span class="step-num">16</span><h3>Kapanış</h3></div>
+      <div class="step-head"><span class="step-num">16</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">5 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Bu dersimizde temel görünüm sınıflarından en çok kullanılan TextView'in en çok kullanılan niteliklerine değinmiş olduk. Gelecek derslerimizde görüşmek üzere.”</p>
@@ -468,6 +569,26 @@
             <tr><td><code class="inline">android:letterSpacing</code></td><td>Harf aralığı</td><td><code class="inline">0.1</code></td></tr>
           </tbody>
         </table>
+      </div>
+          <div class="block guncel">
+        <span class="tag guncel">Bonus görev</span>
+        <p>Kendi adını gösteren bir TextView yap:</p>
+        <ol>
+          <li><code class="inline">text</code>: adın ve soyadın</li>
+          <li><code class="inline">textSize</code>: <code class="inline">30sp</code></li>
+          <li><code class="inline">textColor</code>: takımının ya da sevdiğin rengin kodu</li>
+          <li><code class="inline">letterSpacing</code>: <code class="inline">0.1</code>, <code class="inline">padding</code>: <code class="inline">16dp</code></li>
+          <li>Kısıtlama ekle ve emülatörde çalıştır.</li>
+        </ol>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Java kodunda bir görünüme ulaşmak için hangi nitelik kullanılır?</li>
+          <li>#FFFF0000 renk kodunda ilk iki hane (FF) neyi belirtir?</li>
+          <li>Yazının çevresindeki iç boşluk hangi nitelikle verilir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. android:id · 2. Saydamlık (FF = tamamen opak) · 3. android:padding</p></details>
       </div>
     </section>
 
@@ -527,7 +648,7 @@
     </nav>
   </main>
 
-  <footer>Mobil Uygulamalar Dersi · Ders 6</footer>
+  <footer>Mobil Uygulamalar Dersi · Ders 6 · Eğitmen rehberi</footer>
   <script src="../assets/script.js"></script>
 </body>
 </html>

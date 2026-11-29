@@ -19,14 +19,27 @@
   </header>
 
   <main class="container">
-    <p class="eyebrow">Ders 5</p>
+    <p class="eyebrow">Ders 5 · Eğitmen rehberi</p>
     <h1>View Yerleştirme ve Ölçü Birimleri</h1>
-    <p class="lead">Görünümün tanımı, boyut değerleri (wrap_content, match_parent), ölçü birimleri ve görünümleri ekrana yerleştirmenin üç yöntemi.</p>
+    <p class="lead">Görünümün tanımı, boyut değerleri (wrap_content, match_parent), ölçü birimleri ve görünümleri ekrana yerleştirmenin üç yöntemi. Toplam süre: yaklaşık 2 ders saati.</p>
 
     <div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/jpQPOWhjul8" title="Ders 5 videosu: View yerleştirme" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=jpQPOWhjul8&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=5" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
 
     <div class="grid-2">
       <div class="card">
@@ -40,10 +53,12 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Gerekenler</h3>
-        <ul>
-          <li>Ders 4'teki <span class="ui">IlkUygulama</span> projesi</li>
-          <li>Sanal cihaz</li>
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 4'teki <span class="ui">IlkUygulama</span> projesini aç; CheckBox'lı tasarım dursun (2. adımda kullanılacak).</li>
+          <li>Emülatörün çalıştığını kontrol et.</li>
+          <li>7. adımdaki birim deneme tablosunun çıktısını yanına al.</li>
+          <li>Kendi telefonunda <span class="ui">Ayarlar → Ekran → Yazı tipi boyutu</span> yerini bul (6. adım etkinliği).</li>
         </ul>
       </div>
     </div>
@@ -51,6 +66,7 @@
     <div class="card toc">
       <h3>Ders akışı</h3>
       <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
         <li><a href="#adim-1">Görünüm (View) nedir?</a></li>
         <li><a href="#adim-2">Görünmez dikdörtgen</a></li>
         <li><a href="#adim-3">wrap_content ve match_parent</a></li>
@@ -63,21 +79,25 @@
         <li><a href="#adim-10">Yöntem 2: Palette ile sürükle-bırak</a></li>
         <li><a href="#adim-11">Çalıştırma ve üst üste binme sorunu</a></li>
         <li><a href="#adim-12">Yöntem 3: Java kodu</a></li>
-        <li><a href="#adim-13">Kapanış</a></li>
+        <li><a href="#adim-13">Kapanış ve çıkış bileti</a></li>
       </ol>
-      <ul class="legend" style="margin-top:14px">
-        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
-        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
-        <li><span class="tag not">Not</span> dikkat</li>
-        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
-      </ul>
     </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Aynı Instagram uygulaması 5 inçlik telefonda da 11 inçlik tablette de düzgün görünüyor. Düğmelerin ve yazıların boyutu nasıl ayarlanıyor olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Boyutlar santimetre gibi sabit ölçülerle değil; içeriğe göre (wrap_content), ekrana göre (match_parent) ya da ekran yoğunluğuna göre ölçeklenen birimlerle (dp, sp) verilir. Bugün bunları öğreneceğiz.</p></details>
+      </div>
+    </section>
 
     <!-- ===================== BÖLÜM 1 ===================== -->
     <h2>Bölüm 1 · Görünüm ve boyutu</h2>
 
     <section class="step" id="adim-1">
-      <div class="step-head"><span class="step-num">1</span><h3>Görünüm (View) nedir?</h3></div>
+      <div class="step-head"><span class="step-num">1</span><h3>Görünüm (View) nedir?</h3><span class="sure">4 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Mobil uygulamalar dersimize View, yani görünüm yerleştirme konusuyla devam ediyoruz. Görünüm yerleştirmek için temel olarak üç yöntem var; dersin sonunda bunları göreceğiz.”</p>
@@ -88,15 +108,22 @@
         <h3>Tanım</h3>
         <p style="margin:0"><strong>Görünüm (View):</strong> Kullanıcı arabiriminin temel yapı taşıdır; ekranda içerik gösteren dikdörtgendir.</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'da yuvarlak görünen profil resmi de bir dikdörtgen mi?”</p>
+        <details><summary>Beklenen cevap</summary><p>Evet. Görünüm her zaman dikdörtgendir; içindeki resim yuvarlak kırpılarak gösterilir. Dikdörtgenin köşeleri görünmez.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-2">
-      <div class="step-head"><span class="step-num">2</span><h3>Görünmez dikdörtgen</h3></div>
+      <div class="step-head"><span class="step-num">2</span><h3>Görünmez dikdörtgen</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Tasarım ekranında CheckBox'a tıklayın: etrafında bir dikdörtgen görünür.</li>
-          <li>Uygulamayı emülatörde gösterin: yalnızca yazı ve kutu görünür, dikdörtgen görünmez.</li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Tasarımdaki bir <span class="ui">CheckBox</span>'a tıkla.
+            <span class="sonuc">Onay kutusu ve yazısının çevresinde mavi bir dikdörtgen çerçeve görünür.</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır, emülatöre bak.
+            <span class="sonuc">Yalnızca kutu ve yazı görünür; dikdörtgen çerçeve yoktur.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -107,11 +134,15 @@
     </section>
 
     <section class="step" id="adim-3">
-      <div class="step-head"><span class="step-num">3</span><h3>wrap_content ve match_parent</h3></div>
+      <div class="step-head"><span class="step-num">3</span><h3>wrap_content ve match_parent</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>CheckBox seçiliyken Attributes panelinde <span class="ui">layout_width</span> ve <span class="ui">layout_height</span> değerlerini gösterin: ikisi de <span class="ui">wrap_content</span>.</li>
+          <li>CheckBox seçiliyken sağdaki <span class="ui">Attributes</span> panelinin en üstündeki <span class="ui">layout_width</span> ve <span class="ui">layout_height</span> kutularını göster.
+            <span class="konum">Tasarım haritasında 7, id kutusunun hemen altı</span>
+            <span class="sonuc">İkisinde de <span class="ui">wrap_content</span> yazar.</span></li>
+          <li><span class="ui">layout_width</span> kutusunun sağındaki açılır oka tıkla.
+            <span class="sonuc">Listede <span class="ui">wrap_content</span>, <span class="ui">match_parent</span> ve <span class="ui">0dp (match constraint)</span> seçenekleri görünür.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -129,16 +160,27 @@
           </tbody>
         </table>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p><strong>wrap_content:</strong> WhatsApp mesaj balonları; mesaj kısaysa balon küçük, uzunsa büyük. <strong>match_parent:</strong> ekranın soldan sağa tamamını kaplayan arama çubuğu ya da alttaki menü çubuğu.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“YouTube'da videonun başlık yazısı uzadıkça kapladığı alan da büyüyor. Bu hangi değere benziyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>wrap_content: içeriği kadar yer kaplar.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-4">
-      <div class="step-head"><span class="step-num">4</span><h3>Görünümleri silme</h3></div>
+      <div class="step-head"><span class="step-num">4</span><h3>Görünümleri silme</h3><span class="sure">2 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Bir görünümü seçip klavyeden <kbd>Delete</kbd> tuşuna basın.</li>
-          <li>Başka bir görünüme sağ tıklayıp <span class="ui">Delete</span>'i seçin.</li>
-          <li>Tüm görünümleri silin. Component Tree'de yalnızca <span class="ui">ConstraintLayout</span> kaldığını gösterin.</li>
+          <li>Tasarımda bir görünüme tıkla, klavyeden <kbd>Delete</kbd>'e bas.
+            <span class="sonuc">Görünüm silinir.</span></li>
+          <li>Başka bir görünüme <strong>sağ tıkla</strong> → açılan menüden <span class="ui">Delete</span>.</li>
+          <li>Kalan görünümleri de sil. Hızlı yol: <span class="ui">Component Tree</span>'de ilk görünüme tıkla, <kbd>Shift</kbd> basılıyken sonuncuya tıkla, <kbd>Delete</kbd>.
+            <span class="sonuc">Component Tree'de yalnızca <span class="ui">ConstraintLayout</span> kalır.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -149,16 +191,22 @@
     </section>
 
     <section class="step" id="adim-5">
-      <div class="step-head"><span class="step-num">5</span><h3>Boyut değerlerini deneme</h3></div>
+      <div class="step-head"><span class="step-num">5</span><h3>Boyut değerlerini deneme</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Palette'ten bir <span class="ui">TextView</span> ekleyin. Kırmızı ünlem işaretini gösterin.</li>
-          <li>Kenarlardaki yuvarlak tutamaçları üst kenara ve yan kenarlara sürükleyerek kısıtlamaları ekleyin.</li>
-          <li><span class="ui">layout_width</span>'i <span class="ui">match_parent</span> yapın: tüm genişliği kaplar.</li>
-          <li><span class="ui">layout_height</span>'i <span class="ui">match_parent</span> yapın: tüm ekranı kaplar.</li>
-          <li>İkisini tekrar <span class="ui">wrap_content</span> yapın: içeriği kadar yer kaplar.</li>
-          <li><span class="ui">text</span>'i <span class="ui">Merhaba Mobil Uygulama</span> yapın: içerik uzadıkça görünüm de genişler.</li>
+          <li>Palette → <span class="ui">Common</span> → <span class="ui">TextView</span>'i sürükleyip ekranın üst kısmına bırak.
+            <span class="sonuc">Component Tree'de kırmızı ünlem çıkar.</span></li>
+          <li>TextView'e tıkla; üst tutamacı ekranın üst kenarına, sol ve sağ tutamaçları yan kenarlara sürükle.
+            <span class="sonuc">Kırmızı ünlem kaybolur.</span></li>
+          <li>Attributes'ta <span class="ui">layout_width</span> → <span class="ui">match_parent</span>.
+            <span class="sonuc">TextView'in çerçevesi ekranın tüm genişliğini kaplar.</span></li>
+          <li><span class="ui">layout_height</span> → <span class="ui">match_parent</span>.
+            <span class="sonuc">Çerçeve tüm ekranı kaplar.</span></li>
+          <li>İkisini de tekrar <span class="ui">wrap_content</span> yap.
+            <span class="sonuc">Çerçeve yazının boyutuna küçülür.</span></li>
+          <li><span class="ui">text</span> kutusuna <span class="ui">Merhaba Mobil Uygulama</span> yaz, <kbd>Enter</kbd>.
+            <span class="sonuc">Yazı uzadığı için çerçeve de genişler.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -177,7 +225,7 @@
     <h2>Bölüm 2 · Ölçü birimleri</h2>
 
     <section class="step" id="adim-6">
-      <div class="step-head"><span class="step-num">6</span><h3>Ölçü birimleri</h3></div>
+      <div class="step-head"><span class="step-num">6</span><h3>Ölçü birimleri</h3><span class="sure">8 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“İstersek genişlik ve yüksekliğe sayı değerleri girebiliyoruz. Bu değerlerde birimler kullanıyoruz. Kullandığımız birim önemli.”</p>
@@ -203,13 +251,30 @@
           <li>dpi (dots per inch): ekranın bir inçindeki piksel (nokta) sayısı.</li>
         </ul>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Ekranı daha net (piksel yoğunluğu daha yüksek) bir telefonda 100px genişliğindeki düğme daha büyük mü görünür, daha küçük mü?”</p>
+        <details><summary>Beklenen cevap</summary><p>Daha küçük görünür; çünkü o ekranda pikseller daha küçüktür. Bu yüzden Android'de px yerine dp kullanırız: dp her ekranda yaklaşık aynı fiziksel boyutu verir.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek · sp ile dp farkı</span>
+        <p>Kendi telefonunda göster: <span class="ui">Ayarlar → Ekran → Yazı tipi boyutu</span>'nu büyüt, sonra WhatsApp'ı aç.</p>
+        <p>Mesaj yazıları büyür (sp ile verilmiştir). Düğmelerin ve resimlerin boyutu aynı kalır (dp ile verilmiştir). Ayarı geri al.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-7">
-      <div class="step-head"><span class="step-num">7</span><h3>Birimleri deneme</h3></div>
+      <div class="step-head"><span class="step-num">7</span><h3>Birimleri deneme</h3><span class="sure">10 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
-        <p>TextView seçiliyken Attributes panelinde <span class="ui">layout_width</span> ve <span class="ui">layout_height</span> alanlarına sırayla aşağıdaki değerleri yazın, her seferinde ekrandaki değişikliği gösterin.</p>
+        <ol>
+          <li>TextView'e tıkla.</li>
+          <li>Attributes'ta <span class="ui">layout_width</span> kutusunun içine tıkla, içindekini sil.
+            <span class="konum">Tasarım haritasında 7, en üstteki kutular</span></li>
+          <li>Tablodaki değeri yaz (sayı ile birim bitişik, ör. <code class="inline">100px</code>), <kbd>Enter</kbd>'a bas.
+            <span class="sonuc">Tasarımdaki çerçeve yeni boyuta geçer.</span></li>
+          <li>Tablodaki sırayla devam et; yükseklik satırlarında <span class="ui">layout_height</span> kutusunu kullan.</li>
+        </ol>
       </div>
       <div class="table-wrap">
         <table>
@@ -238,15 +303,24 @@
         <span class="tag not">Not</span>
         <p>Videoda pt denemesinde önce 3000, sonra 300 ve 100 yazılıyor. Ekranınıza sığacak bir değer seçin.</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor (5in denemesinden sonra)</span>
+        <p class="soru">“5in yazınca görünüm neden ekrandan taştı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Telefon ekranının genişliği genellikle 2,5–3 inçtir. 5 inç ekrandan geniştir.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-8">
-      <div class="step-head"><span class="step-num">8</span><h3>Birimleri Code modunda görme</h3></div>
+      <div class="step-head"><span class="step-num">8</span><h3>Birimleri Code modunda görme</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><span class="ui">Split</span> moduna geçin. <code class="inline">android:layout_width="60dp"</code> ve <code class="inline">android:layout_height="200sp"</code> satırlarını gösterin.</li>
-          <li>Kodda değeri değiştirin (ör. <code class="inline">2in</code>, <code class="inline">200px</code>, <code class="inline">20mm</code>) ve tasarımdaki değişikliği gösterin.</li>
+          <li>Sağ üstten <span class="ui">Split</span>'e tıkla.
+            <span class="konum">Tasarım haritasında 6</span></li>
+          <li>Koddaki <code class="inline">android:layout_width="60dp"</code> ve <code class="inline">android:layout_height="200sp"</code> satırlarını göster.</li>
+          <li>Koddaki <code class="inline">60dp</code>'yi silip <code class="inline">2in</code> yaz.
+            <span class="sonuc">Sağdaki tasarım hemen güncellenir.</span></li>
+          <li>Sırayla <code class="inline">200px</code>, <code class="inline">200mm</code>, <code class="inline">20mm</code> dene.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -279,16 +353,21 @@
     </div>
 
     <section class="step" id="adim-9">
-      <div class="step-head"><span class="step-num">9</span><h3>Yöntem 1: XML kodu</h3></div>
+      <div class="step-head"><span class="step-num">9</span><h3>Yöntem 1: XML kodu</h3><span class="sure">10 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><span class="ui">Code</span> moduna geçin. İlk TextView'in kapanış etiketinin (<code class="inline">/&gt;</code>) altına gelin.</li>
-          <li><code class="inline">&lt;TextView</code> yazmaya başlayın. Açılan öneri listesinden <span class="ui">TextView</span>'i seçin.</li>
-          <li>Android Studio genişlik ve yüksekliği sorar. <code class="inline">layout_width</code> ve <code class="inline">layout_height</code> değerlerini farklı birimlerle yazın.</li>
-          <li>Üst kenardan uzaklık için <code class="inline">android:layout_marginTop</code> yazın.</li>
-          <li>Metin için <code class="inline">android:text="İkinci görünümü yazdım"</code> yazın (küçük harflerle <code class="inline">android:text</code>, eşittir, tırnak içinde metin).</li>
-          <li><code class="inline">/&gt;</code> ile etiketi kapatın. <span class="ui">Design</span> moduna geçip ikinci görünümü gösterin.</li>
+          <li>Sağ üstten <span class="ui">Code</span>'a tıkla.</li>
+          <li>İlk TextView'in sonundaki <code class="inline">/&gt;</code>'ın sağına tıkla, <kbd>Enter</kbd> ile yeni satır aç.</li>
+          <li><code class="inline">&lt;TextView</code> yazmaya başla.
+            <span class="sonuc">Bir öneri listesi açılır.</span></li>
+          <li>Listeden <span class="ui">TextView</span>'i seç, <kbd>Enter</kbd>.
+            <span class="sonuc">Android Studio <code class="inline">layout_width</code> ve <code class="inline">layout_height</code> satırlarını kendisi ekler, imleç ilk değerin içinde bekler.</span></li>
+          <li>Genişlik için <code class="inline">330dp</code> yaz, <kbd>Tab</kbd>; yükseklik için <code class="inline">30mm</code> yaz.</li>
+          <li>Yeni satıra <code class="inline">android:layout_marginTop</code> yazmaya başla, öneriden seç, değer olarak <code class="inline">390dp</code> yaz.</li>
+          <li>Yeni satıra <code class="inline">android:text="İkinci görünümü yazdım"</code> yaz (küçük harflerle android:text, eşittir, tırnak içinde metin).</li>
+          <li>Etiketin <code class="inline">/&gt;</code> ile kapandığından emin ol. Sağ üstten <span class="ui">Design</span>'a geç.
+            <span class="sonuc">İkinci TextView tasarımda görünür.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -320,18 +399,26 @@
           </tbody>
         </table>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kodu yazarken bir tırnak işaretini ya da /&gt; işaretini unutursak ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Android Studio o satırı kırmızıyla işaretler ve tasarım ekranı hata verir; uygulama derlenmez. Hata mesajı genellikle eksik karakterin yerini gösterir.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-10">
-      <div class="step-head"><span class="step-num">10</span><h3>Yöntem 2: Palette ile sürükle-bırak</h3></div>
+      <div class="step-head"><span class="step-num">10</span><h3>Yöntem 2: Palette ile sürükle-bırak</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><span class="ui">Design</span> moduna geçin, Palette görünsün.</li>
-          <li><span class="ui">Common</span> grubundan <span class="ui">ImageView</span>'i sürükleyip tasarım ekranına bırakın.</li>
-          <li>Açılan resim seçme penceresinde hazır resimlerden birini seçin → <span class="ui">OK</span>.</li>
-          <li>Resmi tutamaçlarından çekerek biraz büyütün.</li>
-          <li>Attributes panelinde genişlik, yükseklik ve görünürlük (<span class="ui">visibility</span>) gibi nitelikleri gösterin.</li>
+          <li>Sağ üstten <span class="ui">Design</span>'a tıkla; Palette görünür olsun.</li>
+          <li>Palette → <span class="ui">Common</span> → <span class="ui">ImageView</span>'i sürükleyip tasarıma bırak.
+            <span class="sonuc"><span class="ui">Pick a Resource</span> (kaynak seç) penceresi açılır.</span></li>
+          <li>Penceredeki listeden bir resim seç (ör. <span class="ui">ic_launcher_foreground</span>) → <span class="ui">OK</span>.
+            <span class="sonuc">Resim tasarıma eklenir.</span></li>
+          <li>Resmin köşesindeki kare tutamaçtan çekerek büyüt.</li>
+          <li>Attributes'ta <span class="ui">layout_width</span>, <span class="ui">layout_height</span> ve <span class="ui">visibility</span>'yi göster. <span class="ui">visibility</span>'yi <span class="ui">invisible</span> yap, sonra <span class="ui">visible</span>'a geri al.
+            <span class="sonuc">Resim kaybolur, sonra geri gelir.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -353,14 +440,16 @@
     </section>
 
     <section class="step" id="adim-11">
-      <div class="step-head"><span class="step-num">11</span><h3>Çalıştırma ve üst üste binme sorunu</h3></div>
+      <div class="step-head"><span class="step-num">11</span><h3>Çalıştırma ve üst üste binme sorunu</h3><span class="sure">8 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li><kbd>Shift</kbd> + <kbd>F10</kbd> ile uygulamayı çalıştırın.</li>
-          <li>Emülatörde tüm görünümlerin sol üstte üst üste geldiğini gösterin.</li>
-          <li>Android Studio'ya dönün. Her görünüm için en az iki kısıtlama ekleyin: biri yatay (sol/sağ kenar), biri dikey (üst/alt kenar).</li>
-          <li><kbd>Shift</kbd> + <kbd>F10</kbd> ile tekrar çalıştırın: görünümler artık üst üste gelmez.</li>
+          <li><kbd>Shift</kbd>+<kbd>F10</kbd>'a bas (ya da yeşil ▶).
+            <span class="sonuc">Emülatörde tüm görünümler sol üst köşede üst üste görünür.</span></li>
+          <li>Android Studio'ya dön. Her görünümü seçip en az bir yatay (sol/sağ kenar) ve bir dikey (üst/alt kenar) tutamacı bağla. Hızlı yol: boş alana tıkla → <span class="ui">Infer Constraints</span>.
+            <span class="sonuc">Kırmızı ünlemler kaybolur.</span></li>
+          <li><kbd>Shift</kbd>+<kbd>F10</kbd> ile tekrar çalıştır.
+            <span class="sonuc">Görünümler artık tasarımdaki yerlerinde, üst üste değil.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -378,22 +467,41 @@
           </tbody>
         </table>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor (ilk çalıştırmadan sonra)</span>
+        <p class="soru">“Tasarım ekranında her şey yerindeydi; emülatörde neden üst üste bindi?”</p>
+        <details><summary>Beklenen cevap</summary><p>Tasarım ekranındaki konum yalnızca önizleme içindir. Kısıtlama verilmeyen görünüm, uygulama çalışınca nereye koyulacağını bilmez ve sol üst köşeye gider.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-12">
-      <div class="step-head"><span class="step-num">12</span><h3>Yöntem 3: Java kodu</h3></div>
+      <div class="step-head"><span class="step-num">12</span><h3>Yöntem 3: Java kodu</h3><span class="sure">2 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Görünümleri yerleştirmenin üçüncü yöntemi Java kodlarını kullanmak. Java kodlarıyla da istediğimiz görünümü ekrana yerleştirebiliyoruz. Bu konuyla ilgili örneklere programlama öğrendikten sonra geçelim; şimdi erken olur.”</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Görünümleri Java koduyla eklemek ne zaman gerekir? XML yetmez mi?”</p>
+        <details><summary>Beklenen cevap</summary><p>Kaç görünüm gerektiği uygulama çalışırken belli olduğunda gerekir. Örneğin sohbette her yeni mesaj için yeni bir balon eklemek. Bunu Java öğrenince yapacağız.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-13">
-      <div class="step-head"><span class="step-num">13</span><h3>Kapanış</h3></div>
+      <div class="step-head"><span class="step-num">13</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">5 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Görünümleri uygulamaya yerleştirmek için üç farklı yöntem kullanıyoruz: XML kodu, Palette panelinden sürükle-bırak ve Java kodu. Bu üçüyle de görünümleri uygulamamıza yerleştirebiliriz.”</p>
         <p class="say">“View yerleşimi konusu bu kadar. İzlediğiniz için teşekkür ediyorum.”</p>
+      </div>
+          <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>wrap_content ile match_parent arasındaki fark nedir?</li>
+          <li>Yazı boyutu için hangi birim önerilir?</li>
+          <li>Görünüm yerleştirmenin üç yöntemi nedir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. wrap_content içeriği kadar, match_parent bulunduğu alanın tamamı kadar yer kaplar · 2. sp · 3. XML kodu, Palette ile sürükle-bırak, Java kodu</p></details>
       </div>
     </section>
 
@@ -449,7 +557,7 @@
     </nav>
   </main>
 
-  <footer>Mobil Uygulamalar Dersi · Ders 5</footer>
+  <footer>Mobil Uygulamalar Dersi · Ders 5 · Eğitmen rehberi</footer>
   <script src="../assets/script.js"></script>
 </body>
 </html>

@@ -19,14 +19,27 @@
   </header>
 
   <main class="container">
-    <p class="eyebrow">Ders 4</p>
+    <p class="eyebrow">Ders 4 · Eğitmen rehberi</p>
     <h1>Ekran Tasarımı: View ve ViewGroup</h1>
-    <p class="lead">APK, mobil işletim sistemi arayüzü, uygulama ekranının bölümleri, kullanıcı arabirimi, görünümler (View) ve görünüm grupları (ViewGroup).</p>
+    <p class="lead">APK, mobil işletim sistemi arayüzü, uygulama ekranının bölümleri, kullanıcı arabirimi, görünümler (View) ve görünüm grupları (ViewGroup). Toplam süre: yaklaşık 2 ders saati.</p>
 
     <div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/s4KGbVpIoyQ" title="Ders 4 videosu: Ekran Tasarımı" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=s4KGbVpIoyQ&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=4" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
 
     <div class="grid-2">
       <div class="card">
@@ -40,10 +53,11 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Gerekenler</h3>
-        <ul>
-          <li>Ders 3'te oluşturulan <span class="ui">IlkUygulama</span> projesi</li>
-          <li>Sanal cihaz (Marshmallow, Android 6.0)</li>
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 3'teki <span class="ui">IlkUygulama</span> projesini aç, emülatörü bir kez çalıştır.</li>
+          <li>Telefon şemasını (7. adım) projeksiyonda açık tut.</li>
+          <li>Kendi telefonunu ekrana yansıtmaya ya da sınıfa göstermeye hazır ol.</li>
         </ul>
       </div>
     </div>
@@ -51,6 +65,7 @@
     <div class="card toc">
       <h3>Ders akışı</h3>
       <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
         <li><a href="#adim-1">Android, app ve APK</a></li>
         <li><a href="#adim-2">Emülatörü çalıştırma</a></li>
         <li><a href="#adim-3">Ana ekran</a></li>
@@ -64,21 +79,25 @@
         <li><a href="#adim-11">Örnek: CheckBox ve ProgressBar ekleme</a></li>
         <li><a href="#adim-12">View, widget, component</a></li>
         <li><a href="#adim-13">ViewGroup: görünmez kalıp</a></li>
-        <li><a href="#adim-14">Kapanış</a></li>
+        <li><a href="#adim-14">Kapanış ve çıkış bileti</a></li>
       </ol>
-      <ul class="legend" style="margin-top:14px">
-        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
-        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
-        <li><span class="tag not">Not</span> dikkat</li>
-        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
-      </ul>
     </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Telefonunuzun ekranının en üstünde ve en altında neler var? Bir uygulama açınca bunlar kayboluyor mu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Üstte saat, pil, bağlantı simgeleri (durum çubuğu); altta geri/ana ekran düğmeleri ya da kaydırma çizgisi (gezinti çubuğu) vardır. Bazı uygulamalarda (video, oyun) gizlenir. Bu derste ekranın bu bölümlerinin adlarını öğreneceğiz.</p></details>
+      </div>
+    </section>
 
     <!-- ===================== BÖLÜM 1 ===================== -->
     <h2>Bölüm 1 · Android ve uygulamalar</h2>
 
     <section class="step" id="adim-1">
-      <div class="step-head"><span class="step-num">1</span><h3>Android, app ve APK</h3></div>
+      <div class="step-head"><span class="step-num">1</span><h3>Android, app ve APK</h3><span class="sure">5 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Mobil uygulamalar dersimize ekran tasarımı konusuyla devam ediyoruz.”</p>
@@ -96,17 +115,30 @@
           </tbody>
         </table>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Google Play'den indirilen her uygulama aslında bir paket dosyasıdır; Play Store bunu sizin yerinize indirip kurar. Play Store dışındaki sitelerden indirilen <code class="inline">.apk</code> dosyalarını kurmak için telefon “bilinmeyen kaynaklardan yükleme” izni ister.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“İnternetten “ücretsiz” bir oyunun APK dosyasını indirip kurmak neden tehlikeli olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Dosya değiştirilmiş olabilir; içine virüs ya da bilgi çalan kod eklenmiş olabilir. Play Store uygulamaları denetler, rastgele siteler denetlemez.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-2">
-      <div class="step-head"><span class="step-num">2</span><h3>Emülatörü çalıştırma</h3></div>
+      <div class="step-head"><span class="step-num">2</span><h3>Emülatörü çalıştırma</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Android Studio'da <span class="ui">IlkUygulama</span> projesini açın.</li>
-          <li><span class="ui">Device Manager</span>'dan sanal cihazı <span class="ui">▶</span> ile çalıştırın.</li>
-          <li>Emülatör panelinden <span class="ui">View Mode → Window</span> seçip pencere hâline getirin, biraz büyütün.</li>
-          <li>Emülatörün ana ekranının görünmesini sağlayın.</li>
+          <li>Android Studio'da <span class="ui">IlkUygulama</span> projesini aç (<span class="ui">File → Open</span> ya da karşılama ekranındaki son projeler listesi).</li>
+          <li><span class="ui">Device Manager</span>'a tıkla, sanal cihazın satırındaki <span class="ui">▶</span>'e tıkla.
+            <span class="konum">Sağ dikey şerit (ana haritada 7)</span>
+            <span class="sonuc">Emülatör açılır.</span></li>
+          <li>Emülatör panelinin ayar menüsünden <span class="ui">View Mode → Window</span>.
+            <span class="sonuc">Emülatör ayrı pencere olur; kenarından çekip büyüt.</span></li>
+          <li>Emülatörde bir uygulama açıksa alttaki <span class="ui">○</span>'ya tıkla.
+            <span class="sonuc">Ana ekran görünür.</span></li>
         </ol>
       </div>
     </section>
@@ -131,7 +163,7 @@
     </div>
 
     <section class="step" id="adim-3">
-      <div class="step-head"><span class="step-num">3</span><h3>Ana ekran (Home screen)</h3></div>
+      <div class="step-head"><span class="step-num">3</span><h3>Ana ekran (Home screen)</h3><span class="sure">2 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
@@ -142,34 +174,49 @@
         <span class="tag anlat">Anlat</span>
         <p class="say">“Ana ekran, cihaz açıldığında kullanıcıyı karşılayan ekran olarak düşünülebilir. Bu yüzey özelleştirilebilir; arka planı ya da teması değiştirilebilir.”</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Sizin telefonunuzun ana ekranında neler var? Ana ekranı kişiselleştirmek için neler yapıyorsunuz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Duvar kâğıdı, uygulama simgeleri, saat/hava durumu gibi widget'lar. Duvar kâğıdı ve tema değiştirme, simgeleri taşıma, klasör yapma.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-4">
-      <div class="step-head"><span class="step-num">4</span><h3>Tüm uygulamalar ekranı (All apps)</h3></div>
+      <div class="step-head"><span class="step-num">4</span><h3>Tüm uygulamalar ekranı (All apps)</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Ana ekranın altındaki <span class="ui">Apps</span> simgesine (ortadaki yuvarlak simge) tıklayın.</li>
-          <li>Daha önce yaptığımız iki uygulamayı listede gösterin (<span class="ui">My Application</span> ve <span class="ui">IlkUygulama</span>).</li>
-          <li>Birine tıklayıp açın, sonra tekrar uygulamalara dönün.</li>
+          <li>Ana ekranın altındaki simge sırasının ortasındaki <span class="ui">Apps</span> (içinde noktalar olan yuvarlak) simgesine tıkla.
+            <span class="konum">Emülatör ekranının alt ortası</span>
+            <span class="sonuc">Tüm uygulamalar alfabetik listelenir.</span></li>
+          <li>Listede daha önce yaptığımız <span class="ui">My Application</span> ve <span class="ui">IlkUygulama</span>'yı göster.</li>
+          <li><span class="ui">IlkUygulama</span>'ya tıkla, açıldığını göster; <span class="ui">○</span> ile ana ekrana dön, tekrar Apps'e gir.</li>
         </ol>
       </div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Android 6.0 Marshmallow'da Apps dediğimiz, tüm uygulamalara ulaşabildiğimiz bir simge var. Bakın, daha önce yaptığımız iki uygulama da burada yer alıyor.”</p>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Yeni Android sürümlerinde Apps simgesi yoktur; ana ekranda <strong>alttan yukarı kaydırınca</strong> tüm uygulamalar açılır. Öğrencilere kendi telefonlarında göstermelerini iste.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-5">
-      <div class="step-head"><span class="step-num">5</span><h3>Son kullanılanlar ekranı (Recents screen)</h3></div>
+      <div class="step-head"><span class="step-num">5</span><h3>Son kullanılanlar ekranı (Recents screen)</h3><span class="sure">4 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Birkaç uygulama açın (ör. <span class="ui">IlkUygulama</span>, <span class="ui">Ayarlar</span>).</li>
-          <li>Alttaki gezinti çubuğunun sağındaki kare (<span class="ui">□</span>) düğmeye tıklayın.</li>
-          <li>Listeden bir uygulamaya tıklayıp açın.</li>
-          <li>Tekrar listeyi açın, bir uygulamayı <span class="ui">X</span> işaretiyle kapatın.</li>
-          <li>Ana ekrana dönün.</li>
+          <li><span class="ui">IlkUygulama</span>'yı ve <span class="ui">Settings</span> (Ayarlar) uygulamasını sırayla aç.</li>
+          <li>Gezinti çubuğunun sağındaki kare <span class="ui">□</span> düğmesine tıkla.
+            <span class="konum">Emülatör ekranının sağ altı</span>
+            <span class="sonuc">Açılan uygulamalar üst üste kartlar hâlinde görünür.</span></li>
+          <li>Bir karta tıkla.
+            <span class="sonuc">O uygulama açılır.</span></li>
+          <li>Tekrar <span class="ui">□</span>'ye bas, bir kartın sağ üstündeki <span class="ui">X</span>'e tıkla (ya da kartı yana kaydır).
+            <span class="sonuc">Kart kaybolur, uygulama kapanır.</span></li>
+          <li><span class="ui">○</span> ile ana ekrana dön.</li>
         </ol>
       </div>
       <div class="block anlat">
@@ -177,20 +224,35 @@
         <p class="say">“Recents screen, son kullanılan uygulamalar ekranı diyebiliriz. Taşınabilir cihazda son kullanılan uygulamaların listesinin görüntülendiği, istediğimizi açabildiğimiz ekran. Buradan istediğimiz uygulamayı X işaretine tıklayarak kapatabiliyoruz.”</p>
         <p class="say">“Temel olarak bu üç ekran var: ana ekran, tüm uygulamalar ve son kullanılanlar ekranı.”</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Sizin telefonunuzda altta üç düğme mi var, yoksa kaydırma hareketleri mi kullanıyorsunuz? Son kullanılanları nasıl açıyorsunuz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yeni telefonlarda genellikle hareketler kullanılır: alttan yukarı kaydırıp parmağı bir an bekletince son kullanılanlar ekranı açılır. Eski telefonlarda □ düğmesi vardır.</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-6">
-      <div class="step-head"><span class="step-num">6</span><h3>Kilit ekranı (Lock screen)</h3></div>
+      <div class="step-head"><span class="step-num">6</span><h3>Kilit ekranı (Lock screen)</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Emülatörün yan araç çubuğundaki güç (<span class="ui">Power</span>) düğmesiyle ekranı kapatın, tekrar basıp açın: kilit ekranı gelir.</li>
-          <li>Ekranı yukarı kaydırarak kilidi açın.</li>
+          <li>Emülatörün sağındaki dikey araç çubuğunda en üstteki <span class="ui">Power</span> (güç) düğmesine tıkla.
+            <span class="konum">Emülatör penceresinin sağ kenarındaki ince çubuk</span>
+            <span class="sonuc">Ekran kararır.</span></li>
+          <li>Power'a tekrar tıkla.
+            <span class="sonuc">Kilit ekranı görünür: saat ve bildirimler.</span></li>
+          <li>Ekranda fareye basılı tutup yukarı sürükle.
+            <span class="sonuc">Kilit açılır.</span></li>
         </ol>
       </div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Bunların dışında saati, bildirimleri ve mesajları gösteren lock screen, yani kilit ekranımız var. Burası da farklı bir ekran olarak düşünülebilir.”</p>
+      </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kilit ekranında WhatsApp mesajlarının içeriğinin görünmesi neden risk olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Telefon masada dururken başkaları özel mesajları okuyabilir. Bu yüzden Ayarlar → Bildirimler bölümünden kilit ekranında içerik gizlenebilir.</p></details>
       </div>
     </section>
 
@@ -198,7 +260,7 @@
     <h2>Bölüm 3 · Uygulama ekranının yapısı</h2>
 
     <section class="step" id="adim-7">
-      <div class="step-head"><span class="step-num">7</span><h3>Uygulama ekranının bölümleri</h3></div>
+      <div class="step-head"><span class="step-num">7</span><h3>Uygulama ekranının bölümleri</h3><span class="sure">8 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
@@ -279,10 +341,19 @@
         <span class="tag ek">Ek bilgi</span>
         <p>Marshmallow'daki gezinti çubuğu düğmeleri: <span class="ui">◁</span> geri (Back), <span class="ui">○</span> ana ekran (Home), <span class="ui">□</span> son kullanılanlar (Recents).</p>
       </div>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Durum çubuğundaki simgelerden hangilerini tanıyorsunuz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Saat, pil, Wi-Fi, mobil veri sinyali, Bluetooth, sessiz mod, alarm, yeni bildirim simgeleri.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>YouTube'da videoyu tam ekrana aldığınızda durum çubuğu ve gezinti çubuğu gizlenir. Ders 2'de gördüğümüz Fullscreen Activity bunu yapar.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-8">
-      <div class="step-head"><span class="step-num">8</span><h3>Activity, ViewGroup ve View</h3></div>
+      <div class="step-head"><span class="step-num">8</span><h3>Activity, ViewGroup ve View</h3><span class="sure">6 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
@@ -306,15 +377,27 @@
           </tbody>
         </table>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Instagram'da bir gönderi: ekranın tamamı bir <strong>Activity</strong>; gönderiyi saran kutu bir <strong>ViewGroup</strong>; içindeki profil resmi (ImageView), kullanıcı adı (TextView) ve beğen düğmesi (Button) birer <strong>View</strong>.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“WhatsApp'ın sohbet ekranında hangi View'leri görüyorsunuz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Mesaj yazma kutusu (EditText), gönder düğmesi (Button / ImageButton), kişinin profil resmi (ImageView), kişinin adı ve mesajlar (TextView).</p></details>
+      </div>
     </section>
 
     <section class="step" id="adim-9">
-      <div class="step-head"><span class="step-num">9</span><h3>Component Tree'de görme</h3></div>
+      <div class="step-head"><span class="step-num">9</span><h3>Component Tree'de görme</h3><span class="sure">3 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Emülatörü kapatın ya da küçültün.</li>
-          <li><span class="ui">activity_main.xml</span>'i açın, <span class="ui">Component Tree</span> panelini gösterin.</li>
+          <li>Emülatör penceresini simge durumuna küçült.</li>
+          <li><span class="ui">activity_main.xml</span> sekmesine tıkla, sağ üstten <span class="ui">Design</span>.</li>
+          <li><span class="ui">Component Tree</span>'yi göster.
+            <span class="konum">Sol alt panel (tasarım haritasında 2)</span>
+            <span class="sonuc">En üstte ConstraintLayout, altında textView ve button görünür.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -331,7 +414,7 @@
     <h2>Bölüm 4 · Kullanıcı arabirimi ve görünümler</h2>
 
     <section class="step" id="adim-10">
-      <div class="step-head"><span class="step-num">10</span><h3>Kullanıcı arabirimi ve hazır görünümler</h3></div>
+      <div class="step-head"><span class="step-num">10</span><h3>Kullanıcı arabirimi ve hazır görünümler</h3><span class="sure">4 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“View'leri şöyle tanımlayabiliriz: Bir mobil uygulamada kullanıcıyla tüm etkileşim kullanıcı arabirimi, yani User Interface (UI) üzerinden sağlanır.”</p>
@@ -340,7 +423,7 @@
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Palette panelindeki kategorileri gösterin.</li>
+          <li>Palette'teki kategorilere sırayla tıkla (tasarım haritasında 1).</li>
         </ol>
       </div>
       <div class="table-wrap">
@@ -355,15 +438,21 @@
     </section>
 
     <section class="step" id="adim-11">
-      <div class="step-head"><span class="step-num">11</span><h3>Örnek: CheckBox ve ProgressBar ekleme</h3></div>
+      <div class="step-head"><span class="step-num">11</span><h3>Örnek: CheckBox ve ProgressBar ekleme</h3><span class="sure">12 dk</span></div>
       <div class="block goster">
         <span class="tag goster">Göster</span>
         <ol>
-          <li>Tasarım ekranındaki <span class="ui">Tıkla</span> düğmesini (Button) gösterin.</li>
-          <li><span class="ui">Buttons</span> grubundan <span class="ui">CheckBox</span>'ı (onay kutusu) sürükleyip yerleştirin. Bir tane daha yerleştirin.</li>
-          <li><span class="ui">Widgets</span> grubundan <span class="ui">ProgressBar</span>'ı (dairesel) sürükleyip yerleştirin.</li>
-          <li>Aynı gruptan <span class="ui">ProgressBar (Horizontal)</span>'ı (yatay) sürükleyip yerleştirin.</li>
-          <li>Kısıtlamaları eklemek için <span class="ui">Infer Constraints</span> simgesine tıklayın (Ders 3).</li>
+          <li>Tasarımdaki <span class="ui">TIKLA</span> düğmesini göster.</li>
+          <li>Palette'te <span class="ui">Buttons</span>'a tıkla. <span class="ui">CheckBox</span>'a basılı tut, düğmenin altına sürükle, bırak.
+            <span class="sonuc">Yanında “CheckBox” yazan bir onay kutusu eklenir.</span></li>
+          <li>Bir <span class="ui">CheckBox</span> daha sürükleyip ilkinin altına bırak.</li>
+          <li>Palette'te <span class="ui">Widgets</span>'a tıkla. <span class="ui">ProgressBar</span>'ı (dairesel) sürükleyip bırak.</li>
+          <li>Aynı gruptan <span class="ui">ProgressBar (Horizontal)</span>'ı (yatay) sürükleyip bırak.</li>
+          <li>Hiçbir görünüm seçili değilken (boş alana tıkla) kısıtlama araç çubuğundaki <span class="ui">Infer Constraints</span>'e tıkla.
+            <span class="konum">Tasarım haritasında 4, sihirli değnek simgesi</span>
+            <span class="sonuc">Tüm görünümlere kısıtlama eklenir, kırmızı ünlemler kaybolur.</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır.
+            <span class="sonuc">Emülatörde onay kutularına tıklanabilir; dairesel ilerleme çubuğu döner.</span></li>
         </ol>
       </div>
       <div class="block anlat">
@@ -463,10 +552,27 @@
         <span class="tag not">Not</span>
         <p>Vurgulu etiketler bu derste eklenen görünümlerdir. Kısıtlama ve boşluk değerleri, görünümleri nereye bıraktığınıza göre sizde farklı olur. <code class="inline">android:progress="50"</code> satırı yatay çubuğun yarısını dolu gösterir; videoda yoktur, isteğe bağlıdır.</p>
       </div>
+          <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>CheckBox: kayıt formlarındaki “Beni hatırla” ve “Sözleşmeyi okudum, kabul ediyorum” kutuları. ProgressBar: dosya indirirken dolan çubuk, sayfa yüklenirken dönen halka.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir sınav uygulamasında çoktan seçmeli bir soru için CheckBox kullanmak doğru olur mu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. CheckBox birden fazla seçeneğin işaretlenmesine izin verir. Tek cevaplı sorular için RadioButton kullanılır (Palette → Buttons).</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Bonus görev (hızlı bitirenler için)</span>
+        <ol>
+          <li>İlk CheckBox'ı seç, Attributes'ta <span class="ui">text</span>'i <code class="inline">Sözleşmeyi okudum</code> yap.</li>
+          <li>Yatay ProgressBar'ı seç, Attributes'ta <span class="ui">progress</span>'i bul, <code class="inline">75</code> yaz.</li>
+          <li>Çalıştır ve sonucu göster.</li>
+        </ol>
+      </div>
     </section>
 
     <section class="step" id="adim-12">
-      <div class="step-head"><span class="step-num">12</span><h3>View, widget, component</h3></div>
+      <div class="step-head"><span class="step-num">12</span><h3>View, widget, component</h3><span class="sure">2 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Bahsettiğim View'ler dışında widget, yani araçlar, ve component, yani bileşenler kelimeleri de görünümleri ifade etmek için kullanılabiliyor.”</p>
@@ -485,7 +591,7 @@
     </section>
 
     <section class="step" id="adim-13">
-      <div class="step-head"><span class="step-num">13</span><h3>ViewGroup: görünmez kalıp</h3></div>
+      <div class="step-head"><span class="step-num">13</span><h3>ViewGroup: görünmez kalıp</h3><span class="sure">8 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Görünümler, görünmez kalıp niteliğindeki kapsayıcıların içine yerleştirilir. Bu kapsayıcılara biz yerleşim diyoruz. Bu görünmez kalıba ViewGroup ya da layout ismi verebiliyoruz.”</p>
@@ -532,14 +638,32 @@
         </svg>
       </div>
       <p class="source">Mavi: ViewGroup (yerleşim, kapsayıcı) · Yeşil: View (görünüm)</p>
+          <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Component Tree'de ConstraintLayout'u silersek içindeki görünümlere ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hepsi onunla birlikte silinir; çünkü içindeki görünümler ona aittir. Kutuyu atınca içindekiler de gider.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Benzetme: Çekmece (ViewGroup) içinde kalem kutusu (iç ViewGroup), onun içinde kalemler (View). Çekmeceyi taşıyınca içindekilerin hepsi taşınır.</p>
+      </div>
     </section>
 
     <section class="step" id="adim-14">
-      <div class="step-head"><span class="step-num">14</span><h3>Kapanış</h3></div>
+      <div class="step-head"><span class="step-num">14</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">5 dk</span></div>
       <div class="block anlat">
         <span class="tag anlat">Anlat</span>
         <p class="say">“Bu derste app ve APK kavramlarını, mobil işletim sistemi arayüzünün bölümlerini ve uygulama ekranının yapısını öğrendik. View ve ViewGroup kavramlarını tanıdık, CheckBox ve ProgressBar yerleştirdik.”</p>
         <p class="say">“İzlediğiniz için teşekkür ediyorum. Sonraki derslerde görüşmek üzere.”</p>
+      </div>
+          <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Android uygulama dosyalarının uzantısı nedir?</li>
+          <li>Ekranın en üstündeki saat ve pilin bulunduğu alanın adı nedir?</li>
+          <li>Görünümleri içinde tutan görünmez kapsayıcıya ne ad verilir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. .apk · 2. Durum çubuğu (status bar) · 3. ViewGroup (yerleşim, layout)</p></details>
       </div>
     </section>
 
@@ -599,7 +723,7 @@
     </nav>
   </main>
 
-  <footer>Mobil Uygulamalar Dersi · Ders 4</footer>
+  <footer>Mobil Uygulamalar Dersi · Ders 4 · Eğitmen rehberi</footer>
   <script src="../assets/script.js"></script>
 </body>
 </html>
