@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 11 · Yerleşimler (Layout)</title>
+  <meta name="description" content="Eğitmen rehberi: ConstraintLayout, LinearLayout (yatay/dikey), RelativeLayout ve FrameLayout; Convert view ile yerleşim değiştirme, layout_gravity.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 11 · Eğitmen rehberi</p>
+    <h1>Yerleşimler (ViewGroup / Layout)</h1>
+    <p class="lead">ConstraintLayout, LinearLayout (yatay/dikey), RelativeLayout ve FrameLayout; Convert view ile yerleşim değiştirme, layout_gravity. Toplam süre: yaklaşık 2 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/SdJPZSBYkfQ" title="Ders 11 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=SdJPZSBYkfQ&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=11" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Yerleşimin (layout) görevini açıklar.</li>
+          <li>Component Tree'den yerleşim türünü değiştirir (Convert view).</li>
+          <li>ConstraintLayout, LinearLayout, RelativeLayout ve FrameLayout farklarını açıklar.</li>
+          <li>FrameLayout'ta layout_gravity ile görünüm konumlandırır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 9'da eklenen <code class="inline">meb_logo</code> resminin projede olduğunu kontrol et (ImageView için).</li>
+          <li>Tahtaya dört yerleşimin küçük çizimlerini hazırla (yan yana, alt alta, birbirine bağlı, üst üste).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Yerleşimler ve Convert view</a></li>
+        <li><a href="#adim-2">ConstraintLayout</a></li>
+        <li><a href="#adim-3">LinearLayout (yatay ve dikey)</a></li>
+        <li><a href="#adim-4">RelativeLayout</a></li>
+        <li><a href="#adim-5">FrameLayout ve layout_gravity</a></li>
+        <li><a href="#adim-6">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir sınıftaki sıraları kaç farklı şekilde dizebiliriz? (yan yana, alt alta, U şeklinde, gruplar hâlinde)”</p>
+        <details><summary>Beklenen cevap</summary><p>Birçok şekilde. Ekrandaki görünümleri dizmenin de farklı yolları var; bunlara yerleşim (layout) diyoruz. Bugün dört yerleşimi deneyeceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Yerleşim nedir?</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Yerleşimler ve Convert view</h3><span class="sure">8 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Yerleşim (layout), görünümlerin ekranda nasıl konumlandırılacağını kontrol eden kapsayıcıdır. Alt görünümler TextView, Button ya da ImageView gibi görünümlerdir.”</p>
+        <p class="say">“Kullanıcı arayüzü tasarlamak için Android SDK bize yerleşimler sağlar. En çok kullanılanlar: ConstraintLayout yani kısıtlamalı yerleşim, LinearLayout yani doğrusal yerleşim (yatay ve dikey), RelativeLayout yani bağıl yerleşim ve FrameLayout yani çerçeve yerleşim.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Design</span> → Palette → <span class="ui">Layouts</span> grubunu aç; listedeki yerleşimleri göster.<span class="konum">Tasarım haritasında 1</span></li>
+          <li><span class="ui">Component Tree</span> kapalıysa sol kenardaki <span class="ui">Component Tree</span> sekmesine tıklayıp aç.<span class="konum">Tasarım haritasında 2</span></li>
+          <li>En üstteki <span class="ui">ConstraintLayout</span> satırına <strong>sağ tıkla</strong> → <span class="ui">Convert view...</span>.<span class="sonuc">Yerleşim türlerinin listelendiği küçük bir pencere açılır.</span></li>
+          <li>Listeyi göster, şimdilik <span class="ui">Cancel</span>.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Yerleşim</th><th>Türkçesi</th><th>Görünümleri nasıl dizer?</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">ConstraintLayout</code></td><td>Kısıtlamalı yerleşim</td><td>Kenarlara ve birbirine kısıtlamalarla bağlayarak, istenen yere</td></tr>
+<tr><td><code class="inline">LinearLayout</code></td><td>Doğrusal yerleşim</td><td>Tek satırda yan yana (horizontal) ya da tek sütunda alt alta (vertical)</td></tr>
+<tr><td><code class="inline">RelativeLayout</code></td><td>Bağıl yerleşim</td><td>Kenarlara ya da birbirine göre (altında, sağında...)</td></tr>
+<tr><td><code class="inline">FrameLayout</code></td><td>Çerçeve yerleşim</td><td>Üst üste; konum layout_gravity ile verilir</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>RelativeLayout Palette'in Layouts listesinde görünmeyebilir (Legacy grubundadır); Convert view penceresinde bulunur.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Dört yerleşim</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>ConstraintLayout</h3><span class="sure">12 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ConstraintLayout en yeni ve en çok kullanılan yerleşimdir. Esnek olduğu için alt görünümleri istenilen yere konumlandırır ve çoğu ihtiyacı karşılar.”</p>
+        <p class="say">“Basit kısıtlamalarla, bileşenleri iç içe koymadan hızlı ve kolay arayüz tasarlanabilir. Tüm ekranı başka bir yerleşime gerek duymadan sürükle-bırakla tasarlayabiliyoruz.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Hello World!'ü sil. Palette → <span class="ui">Common</span>'dan <span class="ui">TextView</span>, <span class="ui">Button</span> ve <span class="ui">ImageView</span> (resim: <span class="ui">meb_logo</span>) ekle.</li>
+          <li>TextView'in üst ve sol tutamaçlarını kenarlara bağla.<span class="sonuc">Kırmızı ünlem sarı üçgene döner: hatadan uyarıya geçtik.</span></li>
+          <li><span class="ui">Clear All Constraints</span> → ardından <span class="ui">Infer Constraints</span>.<span class="sonuc">Hepsine otomatik kısıtlama eklenir.</span></li>
+          <li>Beğenmediğin bir kısıtlama çizgisinin ucuna tıklayıp <kbd>Delete</kbd> ile sil; tutamacı elle başka yere (ör. TextView'i ImageView'in altına) bağla.</li>
+          <li><span class="ui">Split</span> ile kodu göster: ConstraintLayout içinde 3 görünüm ve kısıtlama satırları; en sonda <code class="inline">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code>.</li>
+          <li>Çalıştır.<span class="sonuc">Görünümler tasarımdaki yerlerinde.</span></li>
+        </ol>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>ConstraintLayout 2017'de yayınlanan bir AndroidX kütüphanesidir; Android sürümünden bağımsız olarak eski telefonlarda da çalışır. (Videoda Android 7 ile geldiği söyleniyor; aynı döneme denk gelir.)</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'ın profil sayfasını düşünün: profil fotoğrafı solda, takipçi sayıları sağında, altında isim. Bu tasarım için hangi yerleşim en uygun?”</p>
+        <details><summary>Beklenen cevap</summary><p>ConstraintLayout: her öğeyi birbirine ve kenarlara bağlayarak tek yerleşimle yapılabilir.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>LinearLayout (yatay ve dikey)</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tüm görünümleri seçip sil (Component Tree'de ilkine tıkla, <kbd>Shift</kbd> ile sonuncuya tıkla, <kbd>Delete</kbd>).</li>
+          <li>Component Tree'de <span class="ui">ConstraintLayout</span>'a sağ tıkla → <span class="ui">Convert view...</span> → <span class="ui">LinearLayout</span> → <span class="ui">Apply</span>.<span class="sonuc">Kökte <span class="ui">LinearLayout (horizontal)</span> yazar.</span></li>
+          <li>Sırayla <span class="ui">TextView</span>, <span class="ui">Button</span>, <span class="ui">ImageView</span> ve bir <span class="ui">TextView</span> daha sürükle.<span class="sonuc">Hepsi tek satırda yan yana dizilir.</span></li>
+          <li>Component Tree'de <span class="ui">LinearLayout</span>'a sağ tıkla → <span class="ui">LinearLayout</span> → <span class="ui">Convert orientation to vertical</span>.<span class="sonuc">Görünümler alt alta dizilir.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“LinearLayout, alt görünümleri tek bir satıra yan yana ya da tek bir sütuna alt alta yerleştirir. Horizontal yatay, vertical dikeydir.”</p>
+        <p class="say">“Unutmayalım: yerleşimleri iç içe de kullanabiliyoruz; ConstraintLayout'un içinde LinearLayout gibi.”</p>
+      </div>
+      <p class="code-title">LinearLayout (dikey) kodu</p>
+<pre><code><span class="t">&lt;LinearLayout</span> <span class="a">xmlns:android</span>=<span class="v">"http://schemas.android.com/apk/res/android"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"match_parent"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"match_parent"</span>
+    <span class="hl"><span class="a">android:orientation</span>=<span class="v">"vertical"</span><span class="t">&gt;</span></span>
+
+    <span class="t">&lt;TextView</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:text</span>=<span class="v">"TextView"</span> <span class="t">/&gt;</span>
+
+    <span class="t">&lt;Button</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:text</span>=<span class="v">"Button"</span> <span class="t">/&gt;</span>
+
+<span class="t">&lt;/LinearLayout</span><span class="t">&gt;</span></code></pre>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Telefonun Ayarlar menüsü (alt alta satırlar) dikey LinearLayout'a; alttaki “Ana sayfa · Ara · Profil” menüsü yatay LinearLayout'a benzer.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Yatay LinearLayout'a çok fazla düğme eklersek ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Tek satırda dizildikleri için sonuncular ekranın dışına taşar, görünmez. Bu yüzden çok öğe için dikey yerleşim ya da kaydırılabilir yapı kullanılır.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>RelativeLayout</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Görünümleri sil. Kök yerleşime sağ tıkla → <span class="ui">Convert view...</span> → <span class="ui">RelativeLayout</span> → <span class="ui">Apply</span>.</li>
+          <li>Bir TextView, bir Button ve bir ImageView (meb_logo) sürükle.<span class="sonuc">Bırakılan yere göre kenar uzaklıkları otomatik ayarlanır.</span></li>
+          <li>ImageView'i sürükleyip butonun altına yaklaştır; yeşil yardımcı çizgi çıkınca bırak.<span class="sonuc">Resim butona bağlanır.</span></li>
+          <li>Butonu taşı.<span class="sonuc">Ona bağlı resim de onunla birlikte yer değiştirir.</span></li>
+          <li>Çalıştır.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“RelativeLayout, ConstraintLayout'a benzer. Alt görünümler kenar uzaklıklarına göre yerleştirilebildiği gibi birbirine bağlı olarak da yerleştirilebilir. Butonu taşıdığımızda ona bağlı resim de yer değiştiriyor.”</p>
+      </div>
+      <p class="code-title">RelativeLayout'ta birbirine bağlı görünüm (örnek)</p>
+<pre><code><span class="t">&lt;ImageView</span>
+    <span class="a">android:id</span>=<span class="v">"@+id/imageView"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:layout_below</span>=<span class="v">"@+id/button"</span></span>
+    <span class="a">android:layout_marginTop</span>=<span class="v">"16dp"</span>
+    <span class="a">app:srcCompat</span>=<span class="v">"@drawable/meb_logo"</span> <span class="t">/&gt;</span></code></pre>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>FrameLayout ve layout_gravity</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Görünümleri sil. Kök yerleşime sağ tıkla → <span class="ui">Convert view...</span> → <span class="ui">FrameLayout</span> → <span class="ui">Apply</span>.</li>
+          <li>Bir TextView, bir Button ve bir ImageView sürükle.<span class="sonuc">Hepsi sol üstte üst üste biner.</span></li>
+          <li>ImageView'i seç; Attributes'ta <span class="ui">layout_gravity</span>'nin yanındaki bayrak simgesine tıkla, <span class="ui">center</span>'ı işaretle → <span class="ui">Apply</span>.<span class="sonuc">Resim ekranın ortasına gider.</span></li>
+          <li>Button'ı seç; <span class="ui">layout_gravity</span> → <span class="ui">top</span> ve <span class="ui">end</span> (ya da <span class="ui">right</span>).<span class="sonuc">Düğme sağ üst köşeye gider.</span></li>
+          <li>TextView'i seç; <span class="ui">layout_gravity</span> → <span class="ui">bottom</span> ve <span class="ui">start</span> (ya da <span class="ui">left</span>).<span class="sonuc">Yazı sol alt köşeye gider.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“FrameLayout, alt görünümleri en basit şekilde düzenleyen yerleşimdir. Görünümlerin konumu android:layout_gravity niteliğiyle verilir. Bu nitelik atanmazsa görünümler üst üste biner.”</p>
+      </div>
+      <p class="code-title">FrameLayout içinde konumlandırma</p>
+<pre><code><span class="t">&lt;ImageView</span>
+    <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:layout_gravity</span>=<span class="v">"center"</span></span>
+    <span class="a">app:srcCompat</span>=<span class="v">"@drawable/meb_logo"</span> <span class="t">/&gt;</span>
+
+<span class="t">&lt;Button</span>
+    <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:layout_gravity</span>=<span class="v">"top|end"</span></span>
+    <span class="a">android:text</span>=<span class="v">"Button"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Video oynatıcılar: videonun üzerinde ortada oynat düğmesi, sağ altta tam ekran düğmesi durur. Bu “üst üste ama farklı köşelerde” düzen FrameLayout mantığıdır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“FrameLayout'ta layout_gravity vermezsek görünümler nerede durur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hepsi sol üst köşede üst üste biner.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Yerleşimler ve görünümler konusu bu şekilde. Bir sonraki dersimizde Java kodlamaya başlayacağız.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Görünümleri tek satırda yan yana dizen yerleşim hangisidir?</li>
+          <li>Yerleşim türü hangi panelden, nasıl değiştirilir?</li>
+          <li>FrameLayout'ta görünüm hangi nitelikle konumlandırılır?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. LinearLayout (horizontal) · 2. Component Tree'de köke sağ tık → Convert view · 3. android:layout_gravity</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. Yerleşim (layout) nedir?</summary><p>Görünümlerin ekranda nasıl konumlanacağını kontrol eden kapsayıcıdır.</p></details>
+    <details><summary>2. En çok kullanılan yerleşim hangisidir, neden?</summary><p>ConstraintLayout; esnek ve çoğu ihtiyacı tek başına karşılar.</p></details>
+    <details><summary>3. LinearLayout'un iki yönü nedir?</summary><p>horizontal (yatay) ve vertical (dikey).</p></details>
+    <details><summary>4. RelativeLayout'un özelliği nedir?</summary><p>Görünümler kenarlara ya da birbirine göre yerleştirilir.</p></details>
+    <details><summary>5. FrameLayout'ta layout_gravity verilmezse ne olur?</summary><p>Görünümler üst üste biner.</p></details>
+    <details><summary>6. Yerleşimler iç içe kullanılabilir mi?</summary><p>Evet.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-10.html">← Ders 10</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 12 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 11 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

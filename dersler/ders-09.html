@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 9 · ImageView</title>
+  <meta name="description" content="Eğitmen rehberi: Resim gösteren ImageView görünümü, projeye kendi resmini ekleme ve maxHeight, maxWidth, srcCompat, scaleType, tint nitelikleri.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 9 · Eğitmen rehberi</p>
+    <h1>Temel View Sınıfları 4: ImageView</h1>
+    <p class="lead">Resim gösteren ImageView görünümü, projeye kendi resmini ekleme ve maxHeight, maxWidth, srcCompat, scaleType, tint nitelikleri. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/4OCFir0Wz5Q" title="Ders 9 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=4OCFir0Wz5Q&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=9" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>ImageView ile hazır bir resim gösterir.</li>
+          <li>Projeye kendi resmini (drawable) ekler.</li>
+          <li>scaleType değerlerinin farkını açıklar.</li>
+          <li>maxHeight, maxWidth ve tint niteliklerini kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Emülatörü başlat.</li>
+          <li>Kullanılacak resmi (ör. okul ya da MEB logosu, PNG) bilgisayara indir; dosya adını küçük harf ve Türkçe karaktersiz yap: <code class="inline">meb_logo.png</code>.</li>
+          <li>scaleType denemeleri için bu sayfadaki tabloyu yanında bulundur.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">ImageView nedir?</a></li>
+        <li><a href="#adim-2">Hazır resimle ImageView ekleme</a></li>
+        <li><a href="#adim-3">Resmi drawable klasörüne kopyalama</a></li>
+        <li><a href="#adim-4">Kendi resmini gösterme</a></li>
+        <li><a href="#adim-5">maxHeight, maxWidth ve srcCompat</a></li>
+        <li><a href="#adim-6">scaleType: resmi kutuya sığdırma</a></li>
+        <li><a href="#adim-7">tint: resmi renklendirme</a></li>
+        <li><a href="#adim-8">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'da bir fotoğrafı profil resmi yaparken neden “kırp” ekranı çıkıyor? Fotoğraf kutuya nasıl sığdırılıyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>Resim ile kutunun oranları farklı olduğu için resim ya kırpılır, ya küçültülür ya da kutuya göre esnetilir. Android'de bunu ImageView'in scaleType niteliği belirler; bugün deneyeceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · ImageView ekleme</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>ImageView nedir?</h3><span class="sure">3 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize temel görünüm sınıfları 4 konusuyla devam ediyoruz. Bu dersimizde ImageView'e değineceğiz.”</p>
+        <p class="say">“ImageView, kullanıcı arayüzünde resim gösterilmesi gerektiğinde kullanılan görünümdür.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Instagram'daki gönderi fotoğrafları, WhatsApp'taki profil resimleri, e-ticaret uygulamalarındaki ürün resimleri birer ImageView ile gösterilir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Hazır resimle ImageView ekleme</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Palette'te <span class="ui">Common</span> grubuna tıkla.<span class="konum">Tasarım haritasında 1</span></li>
+          <li>Listede 3. sıradaki <span class="ui">ImageView</span>'i sürükleyip ekrana bırak.<span class="sonuc"><span class="ui">Pick a Resource</span> (resim seç) penceresi açılır.</span></li>
+          <li>Listeden hazır bir resim seç (ör. <span class="ui">ic_launcher_foreground</span> ya da arama kutusuna <code class="inline">star</code> yazıp yıldız) → <span class="ui">OK</span>.<span class="sonuc">Resim tasarıma eklenir.</span></li>
+          <li>Kısıtlama araç çubuğundaki <span class="ui">Infer Constraints</span>'e tıkla.<span class="konum">Tasarım haritasında 4</span><span class="sonuc">Kırmızı ünlem kaybolur.</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır.<span class="sonuc">Emülatörde resim görünür.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ImageView'i yerleştirdikten sonra bizden resim seçmemizi istiyor. ConstraintLayout'ta olduğumuz için en az iki kısıtlama belirtmemiz gerekiyor; Infer Constraints ile bunu yapıyoruz.”</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Kendi resmini ekleme</h2>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Resmi drawable klasörüne kopyalama</h3><span class="sure">8 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Peki dışarıdan, kendi istediğimiz bir resmi uygulamamızda göstermek istersek ne yapmamız gerekiyor? Örneğin Milli Eğitim'in logosunu yerleştirelim.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Bilgisayardaki resim dosyasına sağ tıkla → <span class="ui">Kopyala</span> (ya da tarayıcıda resme sağ tıkla → <span class="ui">Resmi kopyala</span>).</li>
+          <li>Sol paneldeki <span class="ui">Project</span>'i aç; <span class="ui">app → res → drawable</span> klasörünü bul.<span class="konum">Ana haritada 5</span></li>
+          <li><span class="ui">drawable</span> klasörüne sağ tıkla → <span class="ui">Paste</span> (ya da <kbd>Ctrl</kbd>+<kbd>V</kbd>).<span class="sonuc">Hangi klasöre konacağını soran pencere çıkarsa <span class="ui">drawable</span>'ı seç (<span class="ui">drawable-v24</span> değil) → OK.</span></li>
+          <li>Dosya adı penceresinde adın <code class="inline">meb_logo.png</code> gibi olduğunu kontrol et → <span class="ui">OK</span>.<span class="sonuc"><span class="ui">drawable</span> klasöründe <span class="ui">meb_logo.png</span> görünür.</span></li>
+        </ol>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Android'de kaynak dosya adları <strong>yalnızca küçük harf, rakam ve alt çizgi</strong> içerebilir ve harfle başlamalıdır. <code class="inline">MEB logo.png</code> gibi büyük harfli ya da boşluklu bir ad derleme hatası verir; <code class="inline">meb_logo.png</code> yazın.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“İnternette bulduğumuz her resmi uygulamamızda kullanabilir miyiz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. Resimlerin telif hakkı vardır. Kendi çektiğimiz resimleri, kullanım izni verilen (ücretsiz lisanslı) resimleri ya da kurumun izin verdiği logoları kullanmalıyız.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kendi resmini gösterme</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Palette → <span class="ui">Common</span> → <span class="ui">ImageView</span>'i TextView'in altına sürükle.</li>
+          <li>Resim penceresinde <span class="ui">meb_logo</span>'yu seç → <span class="ui">OK</span>.</li>
+          <li><span class="ui">Infer Constraints</span> → yeşil <span class="ui">▶</span>.<span class="sonuc">Emülatörde iki resim birlikte görünür.</span></li>
+          <li>Hello World! yazısını seçip <kbd>Delete</kbd> ile sil, tekrar <span class="ui">Infer Constraints</span> ve çalıştır.<span class="sonuc">Yazı artık ekranda yok.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“İster hazır resimleri ister kendi seçtiğimiz resimleri uygulamamıza yerleştirebiliyoruz.”</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 3 · ImageView nitelikleri</h2>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>maxHeight, maxWidth ve srcCompat</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağ üstten <span class="ui">Split</span>. Palette ve Component Tree'yi kapatıp kod alanını genişlet.</li>
+          <li>Logo ImageView'inin içine yeni satır aç, <code class="inline">android:maxHeight</code> yaz, öneriden seç, değer: <code class="inline">100dp</code>.</li>
+          <li>Yeni satıra <code class="inline">android:maxWidth</code>, değer: <code class="inline">100dp</code>.</li>
+          <li><code class="inline">app:srcCompat</code> satırını göster: resmin kaynağı burada yazılıdır.</li>
+        </ol>
+      </div>
+      <p class="code-title">Logo ImageView (örnek)</p>
+<pre><code><span class="t">&lt;ImageView</span>
+    <span class="a">android:id</span>=<span class="v">"@+id/imageView2"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:adjustViewBounds</span>=<span class="v">"true"</span></span>
+    <span class="hl"><span class="a">android:maxWidth</span>=<span class="v">"100dp"</span></span>
+    <span class="hl"><span class="a">android:maxHeight</span>=<span class="v">"100dp"</span></span>
+    <span class="hl"><span class="a">app:srcCompat</span>=<span class="v">"@drawable/meb_logo"</span></span>
+    <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+    <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+    <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“maxHeight resmin olabilecek en büyük yüksekliğini, maxWidth en büyük genişliğini belirler. srcCompat ile drawable klasöründeki meb_logo resmini göster dedik; resmi kodla da seçebiliyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>maxWidth ve maxHeight'ın etkili olması için <code class="inline">android:adjustViewBounds="true"</code> satırı da gerekir. Videoda bu satır yok; resim küçülmüyorsa ekle.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>scaleType: resmi kutuya sığdırma</h3><span class="sure">12 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Çok kullanacağımız nitelik android:scaleType. Resmin, ImageView'in çerçevesi içinde nasıl ölçekleneceğini ve nereye yerleşeceğini belirler.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>ImageView'in genişlik ve yüksekliğini farklı yap (ör. <code class="inline">layout_width="300dp"</code>, <code class="inline">layout_height="150dp"</code>) ki farklar görünsün.</li>
+          <li>Yeni satıra <code class="inline">android:scaleType</code> yaz, <kbd>Tab</kbd>; öneri listesinden <code class="inline">center</code>'ı seç.<span class="sonuc">Resim çerçevenin ortasında, ölçeklenmeden durur.</span></li>
+          <li>Değeri sırayla tablodaki değerlerle değiştir; her seferinde tasarımdaki değişikliği göster.</li>
+          <li>Sonra emülatörde çalıştırıp en beğendiğin değeri göster.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Değer</th><th>Ne yapar?</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">center</code></td><td>Resmi ortaya koyar, ölçekleme yapmaz.</td></tr>
+<tr><td><code class="inline">centerCrop</code></td><td>Resmi oranını koruyarak eşit büyütür, çerçeveyi tamamen doldurur, taşan kısmı keser.</td></tr>
+<tr><td><code class="inline">centerInside</code></td><td>Resmi ortalar; gerekirse küçültür, kenarları çerçeveye taşmaz.</td></tr>
+<tr><td><code class="inline">fitCenter</code></td><td>Oranı koruyarak çerçeveye sığdırır, ortalar (varsayılan).</td></tr>
+<tr><td><code class="inline">fitStart</code></td><td>Oranı koruyarak sığdırır, başa (üst/sol) yaslar.</td></tr>
+<tr><td><code class="inline">fitEnd</code></td><td>Oranı koruyarak sığdırır, sona (alt/sağ) yaslar.</td></tr>
+<tr><td><code class="inline">fitXY</code></td><td>Oranı bozarak çerçevenin tamamını doldurur.</td></tr>
+<tr><td><code class="inline">matrix</code></td><td>Resmi kendi boyutlarıyla, görüntü matrisine göre çizer.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'da kare kutuda gösterilen yatay bir fotoğrafın kenarları kesiliyor. Bu hangi scaleType'a benziyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>centerCrop: kutuyu tamamen doldurur, taşan kenarları keser. fitXY olsaydı fotoğraf ezilmiş/uzamış görünürdü.</p></details>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda “center yazınca kısıtlama vermeden resim ortaya geldi” deniyor. scaleType resmi yalnızca ImageView'in çerçevesi içinde konumlar; ImageView'in ekrandaki yerini her zaman kısıtlamalar belirler.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>tint: resmi renklendirme</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Hazır resimli (yıldız) ImageView'e yeni satır: <code class="inline">android:tint="#FFFF0000"</code>.<span class="sonuc">Resim kırmızıya boyanır.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“android:tint ile resmi renklendirebiliyoruz. Bunun dışında matrix gibi değerler de var. ImageView konumuz bu kadar.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Uygulamalardaki simgeler (kalp, ev, arama) çoğu zaman tek bir resimdir; seçilince tint ile renkleri değişir. Instagram'da beğenilen kalbin kırmızı olması gibi.</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Yeni sürümlerde <code class="inline">app:tint</code> kullanılması önerilebilir; Android Studio uyarı verirse öneriyi kabul et.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ImageView ile hazır ve kendi resimlerimizi gösterdik; scaleType ile resmi kutuya nasıl sığdıracağımızı gördük. Dersimizi dinlediğiniz için teşekkür ediyorum.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Kendi resmimizi hangi klasöre koyarız?</li>
+          <li>Resim dosya adında hangi karakterler kullanılabilir?</li>
+          <li>Resmi oranını bozarak kutuya tamamen dolduran scaleType hangisidir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. res/drawable · 2. Küçük harf, rakam, alt çizgi · 3. fitXY</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. ImageView ne işe yarar?</summary><p>Kullanıcı arayüzünde resim gösterir.</p></details>
+    <details><summary>2. Projeye eklenen resimler hangi klasöre konur?</summary><p>res/drawable</p></details>
+    <details><summary>3. Resim dosya adları nasıl olmalıdır?</summary><p>Küçük harf, rakam ve alt çizgi; harfle başlamalı.</p></details>
+    <details><summary>4. Resmin kaynağı hangi nitelikte yazılır?</summary><p><code class="inline">app:srcCompat</code> (ya da <code class="inline">android:src</code>)</p></details>
+    <details><summary>5. maxHeight ve maxWidth ne belirler?</summary><p>Resmin en büyük yüksekliğini ve genişliğini.</p></details>
+    <details><summary>6. centerCrop ile fitXY farkı nedir?</summary><p>centerCrop oranı koruyup taşan kısmı keser; fitXY oranı bozarak doldurur.</p></details>
+    <details><summary>7. tint ne işe yarar?</summary><p>Resmi renklendirir.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-08.html">← Ders 8</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 10 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 9 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

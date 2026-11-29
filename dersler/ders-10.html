@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 10 · CheckBox ve ProgressBar</title>
+  <meta name="description" content="Eğitmen rehberi: Onay kutusu (CheckBox) ve checked niteliği, RadioButton farkı; ilerleme çubuğu (ProgressBar) ve max, progress, indeterminate nitelikleri.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 10 · Eğitmen rehberi</p>
+    <h1>Temel View Sınıfları 5: CheckBox ve ProgressBar</h1>
+    <p class="lead">Onay kutusu (CheckBox) ve checked niteliği, RadioButton farkı; ilerleme çubuğu (ProgressBar) ve max, progress, indeterminate nitelikleri. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/NcvoaYBlK1Y" title="Ders 10 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=NcvoaYBlK1Y&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=10" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>CheckBox ekler ve checked niteliğini kullanır.</li>
+          <li>CheckBox ile RadioButton farkını açıklar.</li>
+          <li>ProgressBar türlerini tanır.</li>
+          <li>max, progress ve indeterminate niteliklerini kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Emülatörü başlat.</li>
+          <li>Bir anket ya da kayıt formu örneğini (telefonda) göstermeye hazır ol.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">CheckBox nedir?</a></li>
+        <li><a href="#adim-2">İki CheckBox ekleme</a></li>
+        <li><a href="#adim-3">checked niteliği</a></li>
+        <li><a href="#adim-4">CheckBox ile RadioButton farkı</a></li>
+        <li><a href="#adim-5">İki tür ProgressBar</a></li>
+        <li><a href="#adim-6">min/max, progress nitelikleri</a></li>
+        <li><a href="#adim-7">Belirli ve belirsiz ilerleme</a></li>
+        <li><a href="#adim-8">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir siteye üye olurken “Sözleşmeyi okudum” kutusunu işaretlemeden “Kayıt ol” düğmesi neden çalışmaz? Bir dosya inerken ne kadar kaldığını nereden anlarsınız?”</p>
+        <details><summary>Beklenen cevap</summary><p>Uygulama onay kutusunun işaretli olup olmadığını kontrol eder (CheckBox). İndirme durumunu da dolan bir çubuk gösterir (ProgressBar). Bugün bu iki görünümü öğreneceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · CheckBox (onay kutusu)</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>CheckBox nedir?</h3><span class="sure">3 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu dersimizde iki görünümden bahsedeceğiz: CheckBox yani onay kutusu ve ProgressBar yani ilerleme çubuğu. Bunlardan sonra görünümler konusunu bitirip yerleşimler, yani ViewGroup konusuna geçeceğiz.”</p>
+        <p class="say">“Onay kutuları, kullanıcıya seçenekler sunarak bunlardan istenilenlerin seçilmesini sağlayan görünüm türüdür.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>İki CheckBox ekleme</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Design</span> modunda Palette → <span class="ui">Buttons</span> grubuna tıkla.<span class="konum">Tasarım haritasında 1</span></li>
+          <li><span class="ui">CheckBox</span>'ı iki kez sürükleyip alt alta bırak.<span class="sonuc">Component Tree'de kırmızı ünlemler görünür.</span></li>
+          <li>İlk CheckBox'ı seç; Attributes'ta <span class="ui">text</span>: <code class="inline">Bilişim Teknolojileri Alanı</code>.</li>
+          <li>İkinci CheckBox'ın <span class="ui">text</span>'i: <code class="inline">Yazılım Geliştirme Dalı</code>.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span>.<span class="sonuc">Kırmızı ünlemler sarıya döner (Hardcoded text uyarısı).</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır; emülatörde kutuları işaretleyip kaldır.<span class="sonuc">İkisi aynı anda işaretlenebilir.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>checked niteliği</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağ üstten <span class="ui">Split</span>. İlk CheckBox'a yeni satır: <code class="inline">android:checked="true"</code>.<span class="sonuc">Tasarımda kutu işaretli görünür.</span></li>
+          <li>İkinci CheckBox'a da aynısını yaz.</li>
+          <li>Çalıştır.<span class="sonuc">Uygulama açıldığında iki kutu da işaretli gelir.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">CheckBox (örnek)</p>
+<pre><code><span class="t">&lt;CheckBox</span>
+    <span class="a">android:id</span>=<span class="v">"@+id/checkBox"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:checked</span>=<span class="v">"true"</span></span>
+    <span class="a">android:text</span>=<span class="v">"Bilişim Teknolojileri Alanı"</span>
+    <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+    <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“TextView'de kullandığımız niteliklerin çoğu CheckBox'ta da var. En çok kullanacağımız android:checked: kutunun işaretli gelmesi istenirse true, istenmezse false değeri atanır.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bir uygulama ilk açıldığında “Bildirimlere izin ver” kutusunun hazır işaretli gelmesi checked="true" ile yapılır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>CheckBox ile RadioButton farkı</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Onay kutularını özellikle anketlerde, çok seçmeli durumlarda kolayca kullanabiliyoruz.”</p>
+        <p class="say">“RadioButton'dan farkı şu: RadioButton'da tek seçenek seçilebiliyor, onay kutularında birden fazla seçenek seçilebiliyor. Onay kutusundaki seçime göre Java kodlarında değerlendirmeler yapabiliyoruz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>CheckBox</th><th>RadioButton</th></tr></thead>
+          <tbody>
+<tr><td>Kaç seçenek seçilir?</td><td>Birden fazla</td><td>Yalnızca bir (RadioGroup içinde)</td></tr>
+<tr><td>Örnek</td><td>“İlgi alanlarınız: Spor, Müzik, Kitap”</td><td>“Cinsiyet”, sınavda tek cevaplı soru</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir yemek uygulamasında pizzaya ekstra malzeme seçerken CheckBox mı RadioButton mı kullanılır? Pizza boyutu (küçük/orta/büyük) seçerken?”</p>
+        <details><summary>Beklenen cevap</summary><p>Ekstra malzemeler için CheckBox (birden fazla seçilebilir). Boyut için RadioButton (yalnızca biri seçilir).</p></details>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarımdaki CheckBox'ları seçip <kbd>Delete</kbd> ile sil.</li>
+        </ol>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · ProgressBar (ilerleme çubuğu)</h2>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>İki tür ProgressBar</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Design</span> → Palette → <span class="ui">Widgets</span>.</li>
+          <li><span class="ui">ProgressBar</span> (dairesel) ve <span class="ui">ProgressBar (Horizontal)</span> (yatay çizgi) görünümlerini sürükleyip bırak.</li>
+          <li><span class="ui">Infer Constraints</span> → çalıştır.<span class="sonuc">Dairesel olan sürekli döner; yatay olan boş bir çizgi olarak görünür.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ProgressBar, yapılan işlemin ilerleme durumunu göstermek için kullanılan işaretler olarak tanımlanabilir. İki türü var: biri yuvarlak dönen daire, biri düz çizgi şeklinde. Düz çizginin içi doldurulacak şekilde ayarlanabiliyor.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Yuvarlak dönen halka: sayfa yüklenirken çıkan bekleme simgesi. Yatay çubuk: YouTube videosunun izlenme çubuğu, uygulama güncellemesi indirilirken dolan çubuk.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>min/max, progress nitelikleri</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Split</span> moduna geç.</li>
+          <li>Yatay ProgressBar'a yeni satırlar ekle: <code class="inline">android:max="100"</code> ve <code class="inline">android:progress="40"</code>.<span class="sonuc">Çubuğun %40'ı dolar.</span></li>
+          <li><code class="inline">progress</code> değerini <code class="inline">75</code> yap.<span class="sonuc">Çubuk daha çok dolar.</span></li>
+          <li>Dairesel ProgressBar'a <code class="inline">android:minHeight="100dp"</code> ve <code class="inline">android:minWidth="100dp"</code> yaz.</li>
+        </ol>
+      </div>
+      <p class="code-title">Yatay ProgressBar (örnek)</p>
+<pre><code><span class="t">&lt;ProgressBar</span>
+    <span class="a">android:id</span>=<span class="v">"@+id/progressBar2"</span>
+    <span class="a">style</span>=<span class="v">"?android:attr/progressBarStyleHorizontal"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"200dp"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+    <span class="hl"><span class="a">android:max</span>=<span class="v">"100"</span></span>
+    <span class="hl"><span class="a">android:progress</span>=<span class="v">"75"</span></span>
+    <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+    <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+    <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nitelik</th><th>Ne yapar?</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">android:minHeight</code></td><td>Görünümün en düşük yüksekliği</td></tr>
+<tr><td><code class="inline">android:minWidth</code></td><td>Görünümün en düşük genişliği</td></tr>
+<tr><td><code class="inline">android:max</code></td><td>Çubuğun en yüksek değeri (ör. 100)</td></tr>
+<tr><td><code class="inline">android:progress</code></td><td>0 ile max arasında, ilerlemenin ne kadar olduğu</td></tr>
+<tr><td><code class="inline">android:indeterminate</code></td><td>true: belirsiz ilerleme (sürekli hareket eder)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“max="200" ve progress="50" olsaydı çubuğun ne kadarı dolardı?”</p>
+        <details><summary>Beklenen cevap</summary><p>50/200 = %25'i dolar.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Belirli ve belirsiz ilerleme</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Yatay ProgressBar'daki <code class="inline">progress</code> satırını sil, yerine <code class="inline">android:indeterminate="true"</code> yaz.</li>
+          <li>Çalıştır.<span class="sonuc">Yatay çubukta da sürekli kayan bir hareket görünür; dolma oranı yoktur.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ProgressBar'larda ilerlemeyi göstermek için determinate yani belirli ve indeterminate yani belirsiz kullanım vardır. İsterseniz belirli, isterseniz belirsiz versiyonunu kullanabilirsiniz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tür</th><th>Ne zaman?</th><th>Örnek</th></tr></thead>
+          <tbody>
+<tr><td>Belirli (determinate)</td><td>İşin ne kadar süreceği biliniyorsa</td><td>Dosya indirme: %40, %75...</td></tr>
+<tr><td>Belirsiz (indeterminate)</td><td>Ne kadar süreceği bilinmiyorsa</td><td>Sunucudan cevap beklerken dönen halka</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu iki görünümü de bitirdik; görünümler konusu sona erdi. Bir sonraki dersimizde ViewGroup, yani yerleşimler konusunda görüşmek üzere.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>CheckBox'ın işaretli gelmesi için hangi nitelik kullanılır?</li>
+          <li>Tek seçenek seçilebilen görünüm hangisidir?</li>
+          <li>Ne kadar süreceği bilinmeyen işlemlerde ProgressBar hangi nitelikle ayarlanır?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. android:checked="true" · 2. RadioButton · 3. android:indeterminate="true"</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. CheckBox ne işe yarar?</summary><p>Kullanıcının seçenekler arasından istediklerini seçmesini sağlar.</p></details>
+    <details><summary>2. checked niteliği hangi değerleri alır?</summary><p>true (işaretli) ya da false (işaretsiz).</p></details>
+    <details><summary>3. CheckBox ile RadioButton farkı nedir?</summary><p>CheckBox'ta birden fazla, RadioButton'da tek seçenek seçilir.</p></details>
+    <details><summary>4. ProgressBar ne işe yarar?</summary><p>Yapılan işlemin ilerleme durumunu gösterir.</p></details>
+    <details><summary>5. max ve progress niteliklerinin görevi nedir?</summary><p>max en yüksek değeri, progress mevcut ilerlemeyi belirtir.</p></details>
+    <details><summary>6. Belirli ve belirsiz ilerleme farkı nedir?</summary><p>Belirlide ilerleme oranı gösterilir; belirsizde (indeterminate) yalnızca işlemin sürdüğü gösterilir.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-09.html">← Ders 9</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 11 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 10 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
