@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 17 · Hata Türleri ve Logcat</title>
+  <meta name="description" content="Eğitmen rehberi: Yazım hatası (syntax error), çalışma zamanı hatası (runtime error), mantık hatası (logic error) ve Log.v, Log.d, Log.i, Log.w, Log.e ile Logcat'te mesaj izleme.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 17 · Eğitmen rehberi</p>
+    <h1>Hata Ayıklama 1: Hata Türleri ve Log Seviyeleri</h1>
+    <p class="lead">Yazım hatası (syntax error), çalışma zamanı hatası (runtime error), mantık hatası (logic error) ve Log.v, Log.d, Log.i, Log.w, Log.e ile Logcat'te mesaj izleme. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/playlist?list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW" target="_blank" rel="noopener">oynatma listesindeki 17. video</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Üç hata türünü örnekle açıklar.</li>
+          <li>Yazım hatasını Android Studio önerileriyle düzeltir.</li>
+          <li>İşlem önceliğinden kaynaklanan mantık hatasını bulur.</li>
+          <li>Beş log seviyesini kullanır ve Logcat'te filtreler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Herhangi bir projede MainActivity.java'yı aç.</li>
+          <li>Logcat panelinin yerini bul (ana haritada 9).</li>
+          <li>“Bir şeyin çalışıp yanlış sonuç verdiği” bir günlük hayat örneği düşün (ör. yanlış ayarlanmış alarm).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Yazım hatası (syntax error)</a></li>
+        <li><a href="#adim-2">Çalışma zamanı hatası (runtime error)</a></li>
+        <li><a href="#adim-3">Mantık hatası (logic error)</a></li>
+        <li><a href="#adim-4">Beş log seviyesi</a></li>
+        <li><a href="#adim-5">Logcat'te filtreleme</a></li>
+        <li><a href="#adim-6">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir tarifte “1 kaşık tuz” yerine “1 kase tuz” yazılmış olsa, yemek yapılır mı? Yapılırsa nasıl olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yemek yapılır ama tadı berbat olur: her şey “çalışır” ama sonuç yanlıştır. Programlamada bunun adı mantık hatasıdır ve bulması en zor hatadır. Bugün üç hata türünü göreceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Üç hata türü</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Yazım hatası (syntax error)</h3><span class="sure">6 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulama geliştirirken çeşitli hatalardan dolayı uygulama istenen şekilde çalışmayabilir. Bu hataları genelde üçe ayırırız.”</p>
+        <p class="say">“Birincisi yazım hatası: kodların ya da değişkenlerin yanlış yazılmasından kaynaklanır. İngilizcesi syntax error.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>'yı aç. <code class="inline">onCreate</code> içinde <code class="inline">setContentView</code> kelimesindeki bir t harfini sil.<span class="sonuc">Kelime kırmızı çizilir.</span></li>
+          <li>Kırmızı kelimenin üzerine gel ya da <kbd>Alt</kbd>+<kbd>Enter</kbd>'a bas.<span class="sonuc">Hata açıklaması ve düzeltme önerileri görünür.</span></li>
+          <li>Öneriyi seç ya da harfi geri yaz.<span class="sonuc">Kırmızılık kaybolur.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“En kolay bulunan hata yazım hatasıdır; çünkü editör bunu program çalışmadan bizi otomatik uyarır.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Çalışma zamanı hatası (runtime error)</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">setContentView(...)</code> satırının altına <code class="inline">System.out.println(10 / 0);</code> yaz.<span class="sonuc">Yazım hatası yok; kod kırmızı değil (en fazla sarı uyarı).</span></li>
+          <li>Yeşil ▶ ile çalıştır.<span class="sonuc">Uygulama açılır açılmaz kapanır ya da “uygulama durduruldu” uyarısı çıkar.</span></li>
+          <li><span class="ui">Logcat</span>'i aç (ana haritada 9).<span class="sonuc">Kırmızı satırlarda <code class="inline">java.lang.ArithmeticException: divide by zero</code> yazar.</span></li>
+          <li>Satırı sil.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Çalışma zamanı hatası program çalışmaya başladıktan sonra ortaya çıkar. Burada yazım hatası yok ama sıfıra bölme yapılamadığı için program çalışırken hata veriyor. İngilizcesi runtime error.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir hesap makinesi uygulamasında kullanıcı sıfıra bölmeye çalışırsa uygulama kapanmalı mı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. İyi bir uygulama bunu önceden kontrol edip “Sıfıra bölünemez” gibi bir mesaj gösterir. Bunu if komutuyla yapmayı öğreneceğiz.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Mantık hatası (logic error)</h3><span class="sure">8 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor (önce)</span>
+        <p class="soru">“Notları 50, 50, 50 olan öğrencinin ortalaması kaçtır? Şimdi bilgisayara hesaplatalım.”</p>
+        <details><summary>Beklenen cevap</summary><p>50. Bilgisayarın 116 bulması sınıfı şaşırtır; tam bu an mantık hatasını anlatmak için iyidir.</p></details>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">System.out.println(50 + 50 + 50 / 3);</code> yaz → çalıştır.</li>
+          <li>Logcat'te <code class="inline">System.out</code> satırına bak.<span class="sonuc">116 yazar.</span></li>
+          <li>Satırı <code class="inline">System.out.println((50 + 50 + 50) / 3);</code> yap → çalıştır.<span class="sonuc">50 yazar.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">Mantık hatası ve düzeltmesi</p>
+<pre><code>System.out.println(50 + 50 + 50 / 3);     // 116  (YANLIŞ: önce 50/3=16 bölünür)
+System.out.println((50 + 50 + 50) / 3);   // 50   (DOĞRU)</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mantık hatası bulunması en zor hatadır. Program hata vermeden çalışır ama sonuç yanlıştır. İşlem önceliğinde önce bölme yapıldığı için 50/3 = 16 bulunuyor, 50 + 50 + 16 = 116 oluyor. Parantez ekleyince doğru sonucu buluyoruz.”</p>
+        <p class="say">“Mantık hatalarını kodları tek tek tarayarak çözebiliriz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hata türü</th><th>İngilizcesi</th><th>Ne zaman fark edilir?</th><th>Örnek</th></tr></thead>
+          <tbody>
+<tr><td>Yazım hatası</td><td>Syntax error</td><td>Kod yazılırken (kırmızı çizgi)</td><td><code class="inline">setConentView</code></td></tr>
+<tr><td>Çalışma zamanı hatası</td><td>Runtime error</td><td>Program çalışırken (uygulama kapanır)</td><td><code class="inline">10 / 0</code></td></tr>
+<tr><td>Mantık hatası</td><td>Logic error</td><td>Sonuç kontrol edilince</td><td><code class="inline">50 + 50 + 50 / 3</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>GPS uygulamasının sizi yanlış sokağa yönlendirmesi, bir oyunda puanın yanlış toplanması mantık hatasıdır: uygulama çalışır ama sonuç yanlıştır.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Log seviyeleri ve Logcat</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Beş log seviyesi</h3><span class="sure">12 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Çalışma zamanı hatalarını gidermek için debug, yani hata ayıklama yapabiliriz. Burada böcek simgesi hata ayıklama simgesidir.”</p>
+        <p class="say">“Logcat'e bilgi yazdırmak için Log komutunu kullanıyoruz: ayrıntı (verbose), hata ayıklama (debug), bilgi (info), uyarı (warn) ve hata (error).”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">onCreate</code> içine aşağıdaki kodu yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Yeşil ▶ ile çalıştır.</li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java → onCreate içine</p>
+<pre><code>System.out.println(5 + 10);
+Log.v("Ayrıntı", "İki sayı toplandı.");
+
+System.out.println(5 * 10);
+Log.d("Hata ayıklama", "İki sayının çarpımı");
+
+System.out.println(10 / 5);
+Log.i("Bilgi", "Bölme işlemi");
+
+System.out.println(10 - 5);
+Log.w("Uyarı", "Çıkarma işlemi");
+
+System.out.println(10 % 5);
+Log.e("Hata", "Mod işlemi");</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Komut</th><th>Seviye</th><th>Logcat'teki harf</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">Log.v</code></td><td>Ayrıntı (verbose)</td><td>V</td></tr>
+<tr><td><code class="inline">Log.d</code></td><td>Hata ayıklama (debug)</td><td>D</td></tr>
+<tr><td><code class="inline">Log.i</code></td><td>Bilgi (info)</td><td>I</td></tr>
+<tr><td><code class="inline">Log.w</code></td><td>Uyarı (warn)</td><td>W</td></tr>
+<tr><td><code class="inline">Log.e</code></td><td>Hata (error)</td><td>E</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Logcat'te filtreleme</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Logcat</span>'i aç. Üstteki açılır kutudan çalışan emülatörü ve uygulamanı seçili olduğunu kontrol et.</li>
+          <li>Mesajlarımızın farklı renklerde göründüğünü göster (hata satırı kırmızı).</li>
+          <li>Filtre kutusuna <code class="inline">level:error</code> yaz.<span class="sonuc">Yalnızca “Hata: Mod işlemi” satırı kalır.</span></li>
+          <li><code class="inline">level:warn</code> yaz.<span class="sonuc">Uyarı ve daha önemli satırlar kalır.</span></li>
+          <li><code class="inline">tag:Bilgi</code> yaz.<span class="sonuc">Yalnızca “Bilgi: Bölme işlemi” kalır.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Logcat'te istediğimiz kategorideki mesajları, hataları, uyarıları listeleyebiliyoruz. Mesajlarımızı ve yapılan işlemleri buradan takip edebiliyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Eski sürümlerde (videodaki gibi) Logcat'in üstünde seviye seçmek için <span class="ui">Verbose / Debug / Info / Warn / Error</span> açılır kutusu vardır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir uygulama satışa çıktığında yazılımcı Log.e mesajlarını neden önemser?”</p>
+        <details><summary>Beklenen cevap</summary><p>Log.e gerçek hataları gösterir; kullanıcı bir sorun yaşadığında hatanın nerede olduğunu bulmayı kolaylaştırır.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulama geliştirirken karşımıza çıkacak hata türlerini ve hataların nasıl takip edileceğini gördük.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Editörün kırmızı çizgiyle gösterdiği hata hangi türdür?</li>
+          <li>Program çalışır ama yanlış sonuç verirse buna ne denir?</li>
+          <li>Hata seviyesinde log yazdıran komut hangisidir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. Yazım hatası (syntax error) · 2. Mantık hatası (logic error) · 3. Log.e</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. Üç hata türü nedir?</summary><p>Yazım hatası, çalışma zamanı hatası, mantık hatası.</p></details>
+    <details><summary>2. Bulunması en kolay ve en zor hata hangileridir?</summary><p>En kolay yazım hatası, en zor mantık hatası.</p></details>
+    <details><summary>3. 10 / 0 neden çalışma zamanı hatasıdır?</summary><p>Yazım olarak doğrudur ama program çalışırken sıfıra bölme yapılamadığı için hata verir.</p></details>
+    <details><summary>4. 50 + 50 + 50 / 3 neden 116 çıkar?</summary><p>Bölme toplamadan önce yapılır: 50/3 = 16, 50 + 50 + 16 = 116.</p></details>
+    <details><summary>5. Log seviyeleri nelerdir?</summary><p>Verbose (v), Debug (d), Info (i), Warn (w), Error (e).</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-16.html">← Ders 16</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 18 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 17 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

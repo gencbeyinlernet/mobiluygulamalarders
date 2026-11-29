@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 19 · if Karar Yapısı</title>
+  <meta name="description" content="Eğitmen rehberi: Android Studio Hedgehog arayüzündeki değişiklikler; if komutu ile girilen notun 100'den büyük olup olmadığını kontrol edip Toast ile ekranda mesaj gösterme.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 19 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 1: if Komutu ve Toast</h1>
+    <p class="lead">Android Studio Hedgehog arayüzündeki değişiklikler; if komutu ile girilen notun 100'den büyük olup olmadığını kontrol edip Toast ile ekranda mesaj gösterme. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/fZhVAJ1yMFo" title="Ders 19 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=fZhVAJ1yMFo&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=19" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Yeni Android Studio arayüzünde menülere ve panellere ulaşır.</li>
+          <li>if komutunun yapısını açıklar.</li>
+          <li>EditText'ten alınan sayıyı if ile kontrol eder.</li>
+          <li>Toast ile ekranda mesaj gösterir.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Android Studio sürümünü kontrol et (Help → About).</li>
+          <li>Uygulamayı önceden bir kez dene.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Android Studio Hedgehog arayüzü</a></li>
+        <li><a href="#adim-2">if komutunun yapısı</a></li>
+        <li><a href="#adim-3">Ekran tasarımı</a></li>
+        <li><a href="#adim-4">Kodlama: if ve Toast</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“e-Okul'a bir öğretmen yanlışlıkla 110 not girerse ne olmalı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Sistem kabul etmemeli ve uyarı vermeli. Bunun için program “not 100'den büyük mü?” diye karar verir. Karar vermeyi sağlayan komut if'tir.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Yeni arayüz</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Android Studio Hedgehog arayüzü</h3><span class="sure">6 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kasım ayında Android Studio'nun yeni bir sürümü geldi: Hedgehog, yani kirpi. Karşılama ekranında çok değişiklik yok ama çalışma alanında ve menülerde değişiklikler var.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">KararYap</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li>Sol üstteki <span class="ui">☰</span> simgesine tıkla.<span class="konum">Ana haritada 1</span><span class="sonuc"><span class="ui">File, Edit, View</span> gibi menüler alt menü olarak açılır.</span></li>
+          <li>Sol dikey şeritteki simgeleri göster: <span class="ui">Build</span>, <span class="ui">Logcat</span>, <span class="ui">Problems</span>, <span class="ui">App Quality Insights</span>, <span class="ui">Terminal</span>, <span class="ui">Version Control</span>.<span class="konum">Ana haritada 9</span></li>
+          <li>Sağdaki emülatör panelinin adının <span class="ui">Running Devices</span> olduğunu göster (ana haritada 8).</li>
+          <li>Yeşil ▶ (çalıştır) ve böcek (hata ayıkla) simgelerini göster.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Eskiden altta yatay duran paneller artık ekranın solunda dikey olarak yer alıyor. Emülatörün adı Running Devices oldu. Kodlama için MainActivity, ekran tasarımı için activity_main.xml kullanmaya devam ediyoruz.”</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · if komutu</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>if komutunun yapısı</h3><span class="sure">6 dk</span></div>
+      <p class="code-title">if yapısı</p>
+<pre><code>if (koşul) {
+    // koşul true ise çalışacak komutlar
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if, belirli koşullar sağlandığında istediğimiz kodları çalıştırmak için kullandığımız karar verme komutudur.”</p>
+        <p class="say">“else kullanmadan yalnızca if kullandığımızda, koşulun sonucu true ise süslü parantez içindeki komutlar çalışır; false ise hiçbir şey yapılmaz.”</p>
+        <p class="say">“Tek komut varsa süslü parantez kullanmaya gerek yok; iki veya daha fazla komut çalıştırılacaksa mutlaka süslü parantez kullanırız.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Telefonun pil seviyesi %20'nin altına düşünce “Pil zayıf” uyarısı çıkar: <code class="inline">if (pil &lt; 20) { uyarıGöster(); }</code></p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Ekran tasarımı</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Plain Text</span>'i sürükle; <span class="ui">text</span>'teki <code class="inline">Name</code>'i sil.</li>
+          <li>Palette → <span class="ui">Buttons</span> → <span class="ui">Button</span>'ı sürükle.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+          <li>Düğmeyi seç; Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">Kontrol Et</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">kontrolEt</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">kontrolEt</code> metodu çalışacak.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kodlama: if ve Toast</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>'ya geç. Sınıfın içine <code class="inline">EditText nesne1;</code> ve <code class="inline">Button nesne2;</code> yaz.</li>
+          <li><code class="inline">onCreate</code> içine iki <code class="inline">findViewById</code> satırını yaz. <code class="inline">R.id.</code> yazınca çıkan listeden id'leri seç.</li>
+          <li>Aşağıdaki <code class="inline">kontrolEt</code> metodunu yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Yeşil ▶ ile çalıştır. 110 yaz → KONTROL ET.<span class="sonuc">Ekranın altında “100'den büyük not olamaz” mesajı çıkar.</span></li>
+          <li>90 yaz → KONTROL ET.<span class="sonuc">Hiçbir şey olmaz (koşul false).</span></li>
+          <li>200 yaz → KONTROL ET.<span class="sonuc">Mesaj yine çıkar.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    EditText nesne1;
+    Button nesne2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.editTextText);
+        nesne2 = findViewById(R.id.button);
+    }
+
+    public void kontrolEt(View view) {
+        int sayi = Integer.parseInt(nesne1.getText().toString());
+        <span class="hl">if (sayi &gt; 100) {</span>
+            <span class="hl">Toast.makeText(this, "100'den büyük not olamaz", Toast.LENGTH_LONG).show();</span>
+        <span class="hl">}</span>
+    }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parça</th><th>Anlamı</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">Toast.makeText(...)</code></td><td>Ekranın altında kısa süreli mesaj oluşturur.</td></tr>
+<tr><td><code class="inline">this</code> / <code class="inline">MainActivity.this</code></td><td>Mesajın gösterileceği aktivite (bulunduğumuz ekran).</td></tr>
+<tr><td><code class="inline">"..."</code></td><td>Gösterilecek mesaj.</td></tr>
+<tr><td><code class="inline">Toast.LENGTH_LONG</code> / <code class="inline">LENGTH_SHORT</code></td><td>Mesajın ekranda kalma süresi: uzun / kısa.</td></tr>
+<tr><td><code class="inline">.show()</code></td><td>Mesajı gösterir. Unutulursa mesaj çıkmaz!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ekrandaki EditText ve Button'a Java'dan ulaşmak için bu sınıflardan nesne oluşturup findViewById ile bağlıyoruz.”</p>
+        <p class="say">“Kullanıcının girdiği değeri tam sayıya çevirip sayi değişkenine alıyoruz. if ile 100'den büyük mü diye soruyoruz; büyükse Toast komutuyla ekranda mesaj gösteriyoruz. İlk defa mobil uygulamanın ekranında mesaj veren bir komut kullandık.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç. Yeni şablonda <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da bulunur; onları silme, kendi satırlarını <code class="inline">setContentView</code>'dan sonra ekle. <code class="inline">package</code> satırı da sende farklıdır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kutuyu boş bırakıp düğmeye basarsak ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Uygulama kapanır (çöker). Boş metin sayıya çevrilemez; Logcat'te kırmızı <code class="inline">NumberFormatException</code> hatası görünür. İstersen sınıfta deneyip Logcat'te hatayı göster. Bunu önlemeyi ileride göreceğiz.</p></details>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>EditText'e <code class="inline">android:inputType="number"</code> verirsen kullanıcı yalnızca rakam girebilir; harf girildiğinde oluşacak çökme önlenir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if komutuna bu şekilde başladık.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>if'in koşulu false olursa ne olur?</li>
+          <li>Toast mesajının görünmesi için sonuna ne yazılmalıdır?</li>
+          <li>Notun negatif olmasını engellemek için hangi koşulu yazarsınız?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. Süslü parantez içindeki komutlar çalışmaz · 2. .show() · 3. if (sayi < 0) { ... }</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. if komutu ne işe yarar?</summary><p>Koşul true ise belirtilen komutları çalıştırır.</p></details>
+    <details><summary>2. Süslü parantez ne zaman zorunludur?</summary><p>İki veya daha fazla komut çalıştırılacaksa.</p></details>
+    <details><summary>3. Toast nedir?</summary><p>Ekranın altında kısa süre görünen mesajdır.</p></details>
+    <details><summary>4. LENGTH_LONG ile LENGTH_SHORT farkı nedir?</summary><p>Mesajın ekranda kalma süresi: uzun / kısa.</p></details>
+    <details><summary>5. Hedgehog sürümünde File, Edit menüleri nerededir?</summary><p>Sol üstteki ☰ (ana menü) simgesinin içinde.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-18.html">← Ders 18</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 20 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 19 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

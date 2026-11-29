@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 20 · if Örneği: İki Sayı</title>
+  <meta name="description" content="Eğitmen rehberi: Kullanıcının girdiği iki sayıyı üç ayrı if ile karşılaştırıp büyük olanı ya da eşitliği Toast ile gösteren uygulama.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 20 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 2: İki Sayıyı Karşılaştırma</h1>
+    <p class="lead">Kullanıcının girdiği iki sayıyı üç ayrı if ile karşılaştırıp büyük olanı ya da eşitliği Toast ile gösteren uygulama. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/EnG7B2PUAW8" title="Ders 20 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=EnG7B2PUAW8&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=20" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>İki EditText'ten sayı alır.</li>
+          <li>Üç durumu (büyük, küçük, eşit) ayrı if'lerle kontrol eder.</li>
+          <li>Toast'ta <code class="inline">MainActivity.this</code> kullanımını açıklar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 19'daki kodu yanında tut; bu ders onun üzerine kurulur.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Proje ve ekran tasarımı</a></li>
+        <li><a href="#adim-2">Nesneler ve üç if</a></li>
+        <li><a href="#adim-3">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir yarışma uygulamasında iki oyuncunun puanı karşılaştırılıyor. Kaç farklı sonuç olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Üç: birinci büyük, ikinci büyük ya da puanlar eşit. Programda bu üç durumu ayrı ayrı kontrol etmeliyiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Ekran</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Proje ve ekran tasarımı</h3><span class="sure">10 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu örnekte kullanıcının girdiği iki sayıyı karşılaştırıp büyük olanı ekrana yazdıracağız.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">IkiSayiKarsilastir</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Plain Text</span>'i iki kez sürükle (alt alta). İkisinin de <span class="ui">text</span>'indeki <code class="inline">Name</code>'i sil.</li>
+          <li>Altına bir <span class="ui">Button</span> ekle.</li>
+          <li>Düğmeyi seç; Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">Karşılaştır</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">kontrol</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">kontrol</code> metodu çalışacak.</span></li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda Infer Constraints en son yapılıyor: “Kısıtlamaları belirtmezsek görünümler sol üstte üst üste biner ve karmaşa olur.”</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Kodlama</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Nesneler ve üç if</h3><span class="sure">18 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>'da sınıfın içine <code class="inline">EditText nesne1, nesne2;</code> yaz.</li>
+          <li><code class="inline">onCreate</code> içinde ikisini <code class="inline">findViewById</code> ile bağla.</li>
+          <li><code class="inline">kontrol</code> metodunu yaz; önce iki sayıyı al, sonra üç if'i yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Çalıştır: 50 ve 25 → KARŞILAŞTIR.<span class="sonuc">“Birinci sayı büyük”</span></li>
+          <li>25 ve 75 → <span class="sonuc">“İkinci sayı büyük”</span></li>
+          <li>75 ve 75 → <span class="sonuc">“Sayılar eşit”</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    EditText nesne1, nesne2;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.editTextText);
+        nesne2 = findViewById(R.id.editTextText2);
+    }
+
+    public void kontrol(View view) {
+        int sayi1 = Integer.parseInt(nesne1.getText().toString());
+        int sayi2 = Integer.parseInt(nesne2.getText().toString());
+
+        if (sayi1 &gt; sayi2) {
+            Toast.makeText(MainActivity.this, "Birinci sayı büyük", Toast.LENGTH_LONG).show();
+        }
+        if (sayi2 &gt; sayi1) {
+            Toast.makeText(MainActivity.this, "İkinci sayı büyük", Toast.LENGTH_LONG).show();
+        }
+        if (sayi1 == sayi2) {
+            Toast.makeText(MainActivity.this, "Sayılar eşit", Toast.LENGTH_LONG).show();
+        }
+    }
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Butonla ilgili nesne oluşturmamıza gerek yok; butondan bilgi almıyoruz, sadece tıklanınca metot çalışıyor.”</p>
+        <p class="say">“Toast'ta mesajın gösterileceği yer olarak sadece this ya da MainActivity.this yazabiliriz; ikisi de bu ekranı gösterir.”</p>
+        <p class="say">“Eşitlik kontrolünde tek eşittir değil, çift eşittir kullanıyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç. Yeni şablonda <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da bulunur; onları silme, kendi satırlarını <code class="inline">setContentView</code>'dan sonra ekle. <code class="inline">package</code> satırı da sende farklıdır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bu üç if'i yazarken bir durumu unutsaydık (ör. eşitlik) ne olurdu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Eşit sayılar girildiğinde hiçbir mesaj çıkmazdı. Bir sonraki derste else ile “geri kalan her durum”u yakalamayı öğreneceğiz.</p></details>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kutuyu boş bırakıp düğmeye basarsak ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Uygulama kapanır (çöker). Boş metin sayıya çevrilemez; Logcat'te kırmızı <code class="inline">NumberFormatException</code> hatası görünür. İstersen sınıfta deneyip Logcat'te hatayı göster. Bunu önlemeyi ileride göreceğiz.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if komutu uygulamamız bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>İki sayının eşit olup olmadığını hangi operatörle sorarız?</li>
+          <li>Toast'ta this yerine ne yazılabilir?</li>
+          <li>sayi1 = 3, sayi2 = 3 iken hangi mesaj çıkar?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. == · 2. MainActivity.this · 3. “Sayılar eşit”</p></details>
+      </div>
+    </section>
+
+    <h2>Bonus görev</h2>
+    <section class="step">
+      <div class="block guncel">
+        <span class="tag guncel">Hızlı bitirenler için</span>
+        <p>Üçüncü bir EditText ekleyin ve üç sayıdan en büyüğünü bulan uygulamayı yazın. İpucu: <code class="inline">if (sayi1 &gt; sayi2 &amp;&amp; sayi1 &gt; sayi3)</code> — Ders 16'daki && operatörü.</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. İki sayının karşılaştırılmasında kaç durum vardır?</summary><p>Üç: birinci büyük, ikinci büyük, eşit.</p></details>
+    <details><summary>2. Butona neden nesne oluşturmadık?</summary><p>Butondan bilgi almıyoruz; tıklanınca onClick ile metot çalışıyor.</p></details>
+    <details><summary>3. MainActivity.this ne anlama gelir?</summary><p>Mesajın bu aktivitede (ekranda) gösterileceğini belirtir.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-19.html">← Ders 19</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 21 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 20 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

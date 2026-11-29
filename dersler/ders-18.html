@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 18 · Breakpoint ile Hata Ayıklama</title>
+  <meta name="description" content="Eğitmen rehberi: Girilen sayıya 2 ekleyen bir uygulama; findViewById, getText, Integer.parseInt, setText; adım adım Log mesajları ve breakpoint (kesme noktası) ile Debug.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 18 · Eğitmen rehberi</p>
+    <h1>Hata Ayıklama 2: Uygulamada Log ve Breakpoint</h1>
+    <p class="lead">Girilen sayıya 2 ekleyen bir uygulama; findViewById, getText, Integer.parseInt, setText; adım adım Log mesajları ve breakpoint (kesme noktası) ile Debug. Toplam süre: yaklaşık 2 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/BLytveDznvs" title="Ders 18 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=BLytveDznvs&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=18" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>EditText'ten değer alıp TextView'e sonuç yazar.</li>
+          <li>findViewById ile görünüme Java'dan ulaşır.</li>
+          <li>Kodun adımlarını Log mesajlarıyla izler.</li>
+          <li>Breakpoint koyup uygulamayı Debug modunda adım adım çalıştırır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Uygulamayı ders öncesi bir kez kendin yaz ve çalıştır.</li>
+          <li>Debug (böcek) düğmesinin yerini bul: yeşil ▶'in yanında.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Proje ve ekran tasarımı</a></li>
+        <li><a href="#adim-2">TAG sabiti ve onCreate</a></li>
+        <li><a href="#adim-3">islemYap metodu</a></li>
+        <li><a href="#adim-4">Kesme noktası koyma ve Debug</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir araba arıza yaptığında usta motoru çalıştırıp parça parça dinler. Bir uygulama yanlış çalışınca yazılımcı ne yapar?”</p>
+        <details><summary>Beklenen cevap</summary><p>Kodu adım adım çalıştırıp her adımda değişkenlerin değerine bakar. Bunun için uygulamayı istediğimiz satırda durduran kesme noktası (breakpoint) kullanılır. Bugün deneyeceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Uygulama ekranı</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Proje ve ekran tasarımı</h3><span class="sure">10 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“İleri düzey hata ayıklama için temel bir işlevi olan basit bir uygulama geliştireceğiz. Ekranda bir EditText, bir Button ve bir TextView olacak. EditText'e girdiğimiz sayıya butona tıklayınca 2 ekleyip TextView'de göstereceğiz.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">HataAyiklama</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Plain Text</span>'i üste sürükle. Attributes'ta <span class="ui">text</span> kutusundaki <code class="inline">Name</code>'i sil.</li>
+          <li>Altına <span class="ui">Button</span>, onun altına <span class="ui">TextView</span> sürükle.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+          <li>Düğmeyi seç; Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">İşlem Yap</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">islemYap</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">islemYap</code> metodu çalışacak.</span></li>
+          <li><span class="ui">Split</span>'e geç; üç görünümün <code class="inline">android:id</code> değerlerini tahtaya yaz.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Görünümlerle ilgili en önemli hususlardan biri id'lerdir. Kodlamada görünümlere ulaşmak için bu id'leri kullanacağız.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Kodlama ve log</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>TAG sabiti ve onCreate</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>'ya geç.</li>
+          <li>Sınıfın içine, <code class="inline">onCreate</code>'in üstüne: <code class="inline">private static final String TAG = "Etiket";</code></li>
+          <li><code class="inline">onCreate</code> içine, <code class="inline">setContentView</code>'dan sonra: <code class="inline">Log.d(TAG, "Hata ayıklama");</code></li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Etiketi bir sabite alıyoruz; böylece bütün loglarda aynı etiketi kullanabiliriz. private, yalnızca bu sınıftan ulaşılabilir demek. final sabit olduğunu belirtir; sabitleri büyük harfle yazıyoruz.”</p>
+        <p class="say">“onCreate, uygulama oluşturulurken ilk çalışan metottur.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>islemYap metodu</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">onCreate</code>'in kapanış <code class="inline">}</code>'ından sonra aşağıdaki <code class="inline">islemYap</code> metodunu yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Yeşil ▶ ile çalıştır. Kutuya 2 yaz → İŞLEM YAP.<span class="sonuc">TextView'de 4 yazar.</span></li>
+          <li>10 yaz → İŞLEM YAP.<span class="sonuc">12 yazar.</span></li>
+          <li>Logcat'te filtre: <code class="inline">tag:Etiket</code>.<span class="sonuc">Her adımın mesajı sırayla görünür.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "Etiket";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        Log.d(TAG, "Hata ayıklama");
+    }
+
+    public void islemYap(View view) {
+        Log.i(TAG, "Düğmeye tıklandı");
+
+        EditText duzenle = findViewById(R.id.editTextText);
+        TextView metin = findViewById(R.id.textView);
+        Log.i(TAG, "EditText ve TextView tanımlandı");
+
+        String s1 = duzenle.getText().toString();
+        Log.i(TAG, "EditText metni alındı");
+
+        int sayi1 = Integer.parseInt(s1);
+        Log.i(TAG, "Yazı sayıya çevrildi");
+
+        sayi1 = sayi1 + 2;
+        Log.i(TAG, "Sayıya 2 eklendi");
+
+        metin.setText(String.valueOf(sayi1));
+    }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kod</th><th>Anlamı</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">findViewById(R.id.textView)</code></td><td>Ekrandaki görünümü id'si ile bulup Java'daki nesneye bağlar.</td></tr>
+<tr><td><code class="inline">duzenle.getText().toString()</code></td><td>EditText'e yazılan metni alır, String'e çevirir.</td></tr>
+<tr><td><code class="inline">Integer.parseInt(s1)</code></td><td>Metni (“10”) tam sayıya (10) çevirir.</td></tr>
+<tr><td><code class="inline">String.valueOf(sayi1)</code></td><td>Sayıyı metne çevirir.</td></tr>
+<tr><td><code class="inline">metin.setText(...)</code></td><td>TextView'in yazısını değiştirir.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ekrandaki tüm görünümler birer sınıftır. EditText'ten bilgi alıp TextView'e bilgi göndermek için bu sınıflardan nesneler oluşturuyoruz ve findViewById ile ekrandaki görünümlere bağlıyoruz.”</p>
+        <p class="say">“EditText'teki değer metindir; üzerine 2 ekleyebilmek için önce sayıya çeviriyoruz. TextView'e yazarken de tekrar metne çeviriyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yeni şablonda <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da bulunur; onları silme, kendi satırlarını <code class="inline">setContentView</code>'dan sonra ekle. <code class="inline">package</code> satırı da sende farklıdır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">““10” + 2 ile 10 + 2 aynı sonucu verir mi?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. “10” + 2 metin birleştirir ve “102” olur; 10 + 2 ise 12'dir. Bu yüzden parseInt ile önce sayıya çeviriyoruz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 3 · Breakpoint ile adım adım çalıştırma</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kesme noktası koyma ve Debug</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">Log.i(TAG, "Yazı sayıya çevrildi");</code> satırının numarasının hemen soluna (boş şeride) tıkla.<span class="sonuc">Satır numarasının yanında kırmızı bir nokta çıkar, satır kırmızıya boyanır.</span></li>
+          <li>Üst çubukta yeşil ▶'in yanındaki böcek simgesine (<span class="ui">Debug 'app'</span>) tıkla. Kısayol: <kbd>Shift</kbd>+<kbd>F9</kbd>.<span class="sonuc">Uygulama hata ayıklama modunda açılır.</span></li>
+          <li>Emülatörde kutuya 12 yaz → İŞLEM YAP.<span class="sonuc">Uygulama donar; Android Studio kırmızı noktalı satırda durur, alta <span class="ui">Debug</span> paneli açılır.</span></li>
+          <li><span class="ui">Debug</span> panelindeki <span class="ui">Variables</span> bölümünde <code class="inline">s1 = "12"</code> ve <code class="inline">sayi1 = 12</code> değerlerini göster.</li>
+          <li><span class="ui">Step Over</span> (<kbd>F8</kbd>) ile bir satır ilerle; <code class="inline">sayi1</code>'in 14 olduğu satıra kadar ilerle.<span class="sonuc">Variables'ta sayi1 = 14 görünür.</span></li>
+          <li><span class="ui">Resume Program</span> (<kbd>F9</kbd>) ile devam et.<span class="sonuc">Emülatörde 14 yazar.</span></li>
+          <li>Kırmızı noktaya tekrar tıklayarak kesme noktasını kaldır.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Uygulamamızla ilgili bir problem varsa satıra bir kırmızı nokta, yani kesme noktası (breakpoint) ekleyip Debug ile çalıştırırız. Uygulama o satıra kadar çalışır ve durur.”</p>
+        <p class="say">“İstersek çalışmaya devam edebilir, satır satır ilerleyip her adımda değişkenlerin değerlerini görebiliriz. Kesme noktasını tıklayarak kaldırabiliriz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Düğme</th><th>Kısayol</th><th>Ne yapar?</th></tr></thead>
+          <tbody>
+<tr><td>Debug 'app' (böcek)</td><td><kbd>Shift</kbd>+<kbd>F9</kbd></td><td>Uygulamayı hata ayıklama modunda başlatır</td></tr>
+<tr><td>Step Over</td><td><kbd>F8</kbd></td><td>Bir sonraki satıra geçer</td></tr>
+<tr><td>Resume Program</td><td><kbd>F9</kbd></td><td>Bir sonraki kesme noktasına kadar çalışmaya devam eder</td></tr>
+<tr><td>Stop</td><td><kbd>Ctrl</kbd>+<kbd>F2</kbd></td><td>Hata ayıklamayı durdurur</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Futboldaki VAR gibi: maçı (programı) istediğin anda durdurup kare kare (satır satır) izler, ne olduğuna bakarsın.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Program durduğunda değişkenlerin değerini görmek, Log yazdırmaktan neden daha pratik olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Her değişken için ayrı Log satırı yazmaya gerek kalmaz; o anda tüm değişkenlerin değerleri tek ekranda görünür.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Log mesajlarıyla ve kesme noktasıyla hata ayıklama işlemlerini yapmış olduk.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Ekrandaki bir görünüme Java'dan hangi metotla ulaşırız?</li>
+          <li>Metni tam sayıya çeviren kod nedir?</li>
+          <li>Debug modunda bir satır ilerlemenin kısayolu nedir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. findViewById · 2. Integer.parseInt() · 3. F8 (Step Over)</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. findViewById ne işe yarar?</summary><p>Ekrandaki görünümü id'si ile bulup Java nesnesine bağlar.</p></details>
+    <details><summary>2. getText().toString() ne yapar?</summary><p>EditText'teki metni String olarak alır.</p></details>
+    <details><summary>3. TextView'e sayı yazarken neden String.valueOf kullanılır?</summary><p>setText metin bekler; sayı metne çevrilir.</p></details>
+    <details><summary>4. Breakpoint nedir?</summary><p>Uygulamanın Debug modunda duracağı satırı belirleyen kesme noktası.</p></details>
+    <details><summary>5. Debug modunda değişkenlerin değeri nerede görünür?</summary><p>Debug panelindeki Variables bölümünde.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-17.html">← Ders 17</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 19 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 18 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

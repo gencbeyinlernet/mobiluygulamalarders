@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 21 · if-else: Giriş Ekranı</title>
+  <meta name="description" content="Eğitmen rehberi: if-else yapısı; kullanıcı adı ve şifre kontrolü yapan giriş ekranı, String karşılaştırmada equals kullanımı.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 21 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 3: if-else ile Giriş (Login) Ekranı</h1>
+    <p class="lead">if-else yapısı; kullanıcı adı ve şifre kontrolü yapan giriş ekranı, String karşılaştırmada equals kullanımı. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/p9MP4D5xtUA" title="Ders 21 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=p9MP4D5xtUA&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=21" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>if-else yapısını açıklar.</li>
+          <li>Password kutusu ve hint kullanır.</li>
+          <li>String değerleri equals ile karşılaştırır.</li>
+          <li>&& ile iki koşulu birlikte kontrol eder.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 16'daki && konusunu hatırlat.</li>
+          <li>Uygulamayı önceden bir kez dene; kullanıcı adındaki büyük/küçük harf ve boşluğa dikkat et.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">if ile if-else farkı</a></li>
+        <li><a href="#adim-2">Ekran tasarımı</a></li>
+        <li><a href="#adim-3">Kodlama: equals ve if-else</a></li>
+        <li><a href="#adim-4">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'a yanlış şifreyle girmeye çalışınca ne olur? Doğru şifreyle?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yanlışsa “şifre hatalı” uyarısı, doğruysa ana sayfa gelir. Her zaman iki sonuçtan biri olur: if (doğruysa) ... else (değilse) ... Bugün basit bir giriş ekranı yapacağız.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · if-else</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>if ile if-else farkı</h3><span class="sure">6 dk</span></div>
+      <p class="code-title">if-else yapısı</p>
+<pre><code>if (koşul) {
+    // koşul true ise çalışır
+} else {
+    // koşul false ise çalışır
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Önceki derslerimizde yalnızca if kullandık. Koşul true ise süslü parantez içindeki komutlar çalışıyor, değilse hiçbir şey yapılmıyordu.”</p>
+        <p class="say">“else eklediğimizde if iki durumlu oluyor: koşul true ise if bloğu, false ise else bloğu çalışır.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bankamatik: şifre doğruysa (if) menüyü göster, değilse (else) “Şifre hatalı” yaz. Her durumda bir tepki verilir.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Giriş ekranı</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Ekran tasarımı</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">LoginEkran</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Plain Text</span>'i sürükle; <span class="ui">text</span>'teki <code class="inline">Name</code>'i sil; <span class="ui">hint</span>: <code class="inline">Kullanıcı adını giriniz</code>.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Password</span>'ü altına sürükle; <span class="ui">hint</span>: <code class="inline">Şifrenizi giriniz</code>.<span class="sonuc">Bu kutuya yazılanlar nokta olarak görünecek (inputType textPassword).</span></li>
+          <li>Altına <span class="ui">Button</span>: Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">Kontrol Et</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">kontrol</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">kontrol</code> metodu çalışacak.</span></li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Kodlama: equals ve if-else</h3><span class="sure">18 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>: <code class="inline">EditText nesne1, nesne2;</code> ve iki <code class="inline">final String</code> sabitini yaz.</li>
+          <li><code class="inline">onCreate</code>'te nesneleri bağla (ikincisi Password kutusunun id'si).</li>
+          <li><code class="inline">kontrol</code> metodunu yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Çalıştır. Rastgele bir ad ve 34 yaz → KONTROL ET.<span class="sonuc">“Kullanıcı girişi başarısız”</span></li>
+          <li><code class="inline">İbrahim Bilgin</code> ve <code class="inline">1234</code> yaz → KONTROL ET.<span class="sonuc">“Kullanıcı girişi başarılı”</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    EditText nesne1, nesne2;
+    final String kullaniciAdi = "İbrahim Bilgin";
+    final String sifre = "1234";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.editTextText);
+        nesne2 = findViewById(R.id.editTextTextPassword);
+    }
+
+    public void kontrol(View view) {
+        String kullaniciGiris = nesne1.getText().toString();
+        String sifreGiris = nesne2.getText().toString();
+
+        <span class="hl">if (kullaniciAdi.equals(kullaniciGiris) &amp;&amp; sifre.equals(sifreGiris)) {</span>
+            <span class="hl">Toast.makeText(this, "Kullanıcı girişi başarılı", Toast.LENGTH_LONG).show();</span>
+        <span class="hl">} else {</span>
+            <span class="hl">Toast.makeText(this, "Kullanıcı girişi başarısız", Toast.LENGTH_LONG).show();</span>
+        <span class="hl">}</span>
+    }
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kullanıcı adı ve şifre metin olduğu için sayıya çevirmiyoruz; ikisi de String.”</p>
+        <p class="say">“Önceki derste sayıları çift eşittir ile karşılaştırmıştık. Ama String karşılaştırmada çift eşittir kullanmıyoruz; onun yerine equals metodunu kullanıyoruz.”</p>
+        <p class="say">“Kullanıcı adı eşitse ve şifre eşitse giriş başarılı; değilse, yani else bloğunda, giriş başarısız mesajı veriyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Kullanıcı adındaki büyük-küçük harfe ve boşluğa dikkat: <code class="inline">ibrahim bilgin</code> yazılırsa giriş başarısız olur. Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Gerçek uygulamalarda şifre neden bu şekilde kodun içine yazılmaz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Kod incelenirse şifre görülür. Gerçek uygulamalar şifreleri sunucuda, şifrelenmiş (karma/hash) olarak saklar ve kontrolü orada yapar.</p></details>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Büyük-küçük harf farkını önemsemeden karşılaştırmak için <code class="inline">equalsIgnoreCase</code> kullanılabilir (kullanıcı adı için uygundur, şifre için değil).</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if-else komutunun kullanımı bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>else bloğu ne zaman çalışır?</li>
+          <li>İki String'i karşılaştırmak için ne kullanılır?</li>
+          <li>Şifre kutusu Palette'te hangi adla bulunur?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. if koşulu false olduğunda · 2. equals · 3. Password</p></details>
+      </div>
+    </section>
+
+    <h2>Bonus görev</h2>
+    <section class="step">
+      <div class="block guncel">
+        <span class="tag guncel">Hızlı bitirenler için</span>
+        <p>Yanlış girişlerde hangi bilginin hatalı olduğunu söyleyin: kullanıcı adı doğru ama şifre yanlışsa “Şifre hatalı”, kullanıcı adı yanlışsa “Kullanıcı bulunamadı”. İpucu: else içinde bir if daha.</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. if-else yapısı kaç durumludur?</summary><p>İki: koşul true ise if bloğu, false ise else bloğu çalışır.</p></details>
+    <details><summary>2. String karşılaştırmada neden == yerine equals kullanılır?</summary><p>equals metinlerin içeriğini karşılaştırır; == String için güvenilir sonuç vermez.</p></details>
+    <details><summary>3. Giriş kontrolünde neden && kullandık?</summary><p>Kullanıcı adı ve şifrenin ikisinin de doğru olması gerekir.</p></details>
+    <details><summary>4. Password kutusunun inputType değeri nedir?</summary><p>textPassword</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-20.html">← Ders 20</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 22 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 21 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
