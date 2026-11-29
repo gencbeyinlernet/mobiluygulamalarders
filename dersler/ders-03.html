@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 3 · Android Studio Tasarım Ekranı</title>
+  <meta name="description" content="Android Studio tasarım ekranı: Device Manager, Palette, Component Tree, Attributes, görünüm modları, tasarım araç çubukları, kısıtlamalar ve proje klasör yapısı.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 3</p>
+    <h1>Android Studio Tasarım Ekranı</h1>
+    <p class="lead">Önemli düğmeler ve paneller, görünümleri yerleştirme ve kısıtlamalar, tasarım araç çubukları ve proje klasör yapısı.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/mzmWCxCsuao" title="Ders 3 videosu: Android Studio Tasarım Ekranı" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=mzmWCxCsuao&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=4" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Tasarım ekranındaki panelleri ve düğmeleri tanır.</li>
+          <li>Palette'ten görünüm sürükleyip yerleştirir.</li>
+          <li>Kısıtlama (constraint) ekler ve kaldırır.</li>
+          <li>Attributes panelinden özellik değiştirir.</li>
+          <li>Proje klasörlerinin görevlerini açıklar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gerekenler</h3>
+        <ul>
+          <li>Android Studio ve sanal cihaz (Ders 1)</li>
+          <li>Yaşam döngüsü bilgisi (Ders 2)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#adim-1">Tekrar: yaşam döngüsü metotları</a></li>
+        <li><a href="#adim-2">Yeni proje oluşturma</a></li>
+        <li><a href="#adim-3">Projenin yüklenmesini bekleme</a></li>
+        <li><a href="#adim-4">Device Manager</a></li>
+        <li><a href="#adim-5">Run düğmesi ve açık dosyalar</a></li>
+        <li><a href="#adim-6">Project paneli</a></li>
+        <li><a href="#adim-7">Palette paneli</a></li>
+        <li><a href="#adim-8">Sürükle-bırak ve kısıtlamalar</a></li>
+        <li><a href="#adim-9">Component Tree</a></li>
+        <li><a href="#adim-10">Attributes paneli</a></li>
+        <li><a href="#adim-11">Code, Split, Design modları</a></li>
+        <li><a href="#adim-12">Pan ve zoom kontrolleri</a></li>
+        <li><a href="#adim-13">Tasarım araç çubuğu</a></li>
+        <li><a href="#adim-14">Kısıtlama araç çubuğu</a></li>
+        <li><a href="#adim-15">manifests klasörü</a></li>
+        <li><a href="#adim-16">java klasörü</a></li>
+        <li><a href="#adim-17">res klasörü</a></li>
+        <li><a href="#adim-18">Kapanış</a></li>
+      </ol>
+      <ul class="legend" style="margin-top:14px">
+        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
+        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Tekrar</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Tekrar: yaşam döngüsü metotları</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize Android Studio tasarım ekranı konusuyla devam ediyoruz. Konuya geçmeden önce geçen dersimizde anlattığımız aktivite yaşam döngüsündeki metotlara kısaca değinmek istiyorum.”</p>
+        <p class="say">“Bir aktivite çalıştırıldığı andan itibaren çeşitli durumlarla karşılaşıyor: Oluşturuldu, Başlatıldı, Sürdürüldü, Duraklatıldı, Durduruldu ve Yok edildi. Bu durumların her biri için bir metot çağrılıyor. Bu, Java kodu yazarken bizim için çok önemli olacak.”</p>
+        <p class="say">“Durduruldu durumundan Başlatıldı durumuna geçtiğimizde ise onRestart metodunun çağrıldığını unutmayalım.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Durum</th><th>Çağrılan metot</th></tr></thead>
+          <tbody>
+            <tr><td>Oluşturuldu (Created)</td><td><code class="inline">onCreate()</code></td></tr>
+            <tr><td>Başlatıldı (Started)</td><td><code class="inline">onStart()</code></td></tr>
+            <tr><td>Sürdürüldü (Resumed)</td><td><code class="inline">onResume()</code></td></tr>
+            <tr><td>Duraklatıldı (Paused)</td><td><code class="inline">onPause()</code></td></tr>
+            <tr><td>Durduruldu (Stopped)</td><td><code class="inline">onStop()</code></td></tr>
+            <tr><td>Yok edildi (Destroyed)</td><td><code class="inline">onDestroy()</code></td></tr>
+            <tr><td>Durduruldu → Başlatıldı</td><td><code class="inline">onRestart()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Ders 2'deki <a href="ders-02.html#adim-11">yaşam döngüsü diyagramını</a> ekrana yansıtın.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · Yeni proje</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Yeni proje oluşturma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Android Studio'yu çalıştırın. Hiç projeniz yoksa doğrudan karşılama (Welcome) ekranı gelir.</li>
+          <li><span class="ui">New Project</span> → <span class="ui">Phone and Tablet</span> → <span class="ui">Empty Activity</span> → <span class="ui">Next</span>.</li>
+          <li><span class="ui">Name</span>: Türkçe karakter kullanmadan <span class="ui">IlkUygulama</span> yazın.</li>
+          <li><span class="ui">Package name</span>: otomatik oluşur; dokunmayın.</li>
+          <li><span class="ui">Save location</span>: dokunmayın.</li>
+          <li><span class="ui">Language</span>: <span class="ui">Java</span>.</li>
+          <li><span class="ui">Minimum SDK</span>: <span class="ui">API 21: Android 5.0 (Lollipop)</span> → %98,8 cihazda çalışır.</li>
+          <li><span class="ui">Finish</span>.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Uygulamaya Türkçe karakter kullanmadan isim verebilirsiniz.”</p>
+        <p class="say">“Package name otomatik olarak oluşturuluyor. Uygulamamızı yayınlarken önem arz eden bir ayar; şimdilik müdahale etmeye gerek yok.”</p>
+        <p class="say">“Save location, projeyi hangi klasöre kaydedeceğimizi belirlediğimiz yer. Buraya da dokunmuyoruz.”</p>
+        <p class="say">“Java ile programlama yapacağımız için Language kısmında Java'yı seçiyoruz. Bu önemli.”</p>
+        <p class="say">“Minimum SDK ile uygulamamızın hangi API düzeyinden itibaren cihazlara hitap edeceğini belirliyoruz. API ne kadar düşük olursa uygulamamız o kadar çok cihazda çalışır. API düzeyini yükselttikçe daha çok özellik kullanabiliriz ama uygulamamızı çalıştıracak cihaz sayısı azalır.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yeni Android Studio sürümlerinde Java için <span class="ui">Empty Views Activity</span> seçilir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Projenin yüklenmesini bekleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Proje panelinde dosyaların <span class="ui">Loading...</span> yazısını gösterin.</li>
+          <li>Üstteki <span class="ui">Run</span> (yeşil üçgen) bölümünün yeşil olmasını bekleyin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ekranımızda çeşitli bölümler, paneller var. Bu panelleri iyi kullanabilmemiz gerekiyor. Önce önemli düğmelerden ve panellerden bahsedeceğiz. Sonra yavaş yavaş yerleşimlere ve görünümlere değinerek konularımıza devam edeceğiz.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · Önemli düğmeler ve paneller</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Device Manager</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağ kenardaki <span class="ui">Device Manager</span> düğmesine tıklayın.</li>
+          <li>Ders 1'de oluşturulan sanal cihazı gösterin: 5.4 inç ekran, API 23, Android 6.0 (Marshmallow).</li>
+          <li>Cihaz satırındaki düğmeleri gösterin:
+            <ul>
+              <li><span class="ui">▶</span>: sanal cihazı çalıştırır.</li>
+              <li><span class="ui">✎</span> (Edit): cihaz ayarlarını düzenler.</li>
+              <li><span class="ui">⋮</span> menüsü: <span class="ui">Wipe Data</span> (içindeki verileri silme, sıfırlama), <span class="ui">Duplicate</span> (çoğaltma), <span class="ui">Delete</span> (silme).</li>
+            </ul>
+          </li>
+          <li>Panelin sağ üstündeki çizgi (<span class="ui">—</span>, Hide) simgesiyle paneli kapatın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Device Manager önemli düğmelerden biri. Sanal cihazımızı buradan oluşturuyoruz, çalıştırıyoruz ve düzenliyoruz. İçindeki verileri silebiliyor, cihazı çoğaltabiliyor ya da silebiliyoruz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Run düğmesi ve açık dosyalar</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Üst araç çubuğundaki yeşil üçgeni (<span class="ui">Run</span>) gösterin.</li>
+          <li>Açık iki dosyayı gösterin: <span class="ui">MainActivity.java</span> ve <span class="ui">activity_main.xml</span>.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Projemizi, uygulamamızı çalıştırmak için Run menüsünü ya da buradaki yeşil üçgeni kullanıyoruz.”</p>
+        <p class="say">“Ekranda iki dosya görünüyor: MainActivity.java, Java kodlarını yazacağımız dosya. activity_main.xml ise uygulamamızın ekran görünümünü tasarlayacağımız dosya.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Project paneli</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Soldaki proje dosyaları panelini çizgi (<span class="ui">—</span>) simgesiyle kapatın.</li>
+          <li>Sol kenardaki <span class="ui">Project</span> yazısına tıklayarak tekrar açın, sonra yeniden kapatın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Proje dosyalarını şimdilik kapatıyorum. Çizgiden kapatabilir, Project'e tıklayarak tekrar açabilirsiniz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yeni sürümlerin arayüzünde (New UI) paneller kenarlardaki simgelerle açılıp kapanır; panel adları aynıdır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Palette paneli</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Palette bölümünde uygulamamıza yerleştirebileceğimiz görünümler var. Biz bunlara view ya da view group diyoruz.”</p>
+        <p class="say">“Layouts, yani yerleşimler önemli. Çünkü view'leri ya da view group'ları hep temel bir yerleşimin içine yerleştiririz.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Palette'in kategorilerine tek tek tıklayıp içlerini gösterin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kategori</th><th>İçinde ne var?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Common</span></td><td>Sık kullanılan, ortak görünümler</td></tr>
+            <tr><td><span class="ui">Text</span></td><td>Metin görünümlerinin çeşitleri</td></tr>
+            <tr><td><span class="ui">Buttons</span></td><td>Düğme çeşitleri</td></tr>
+            <tr><td><span class="ui">Widgets</span></td><td>Araç (widget) türleri</td></tr>
+            <tr><td><span class="ui">Layouts</span></td><td>Yerleşimler. Görünümler hep bir yerleşimin içine yerleştirilir.</td></tr>
+            <tr><td><span class="ui">Containers</span></td><td>İçerikler, kapsayıcılar</td></tr>
+            <tr><td><span class="ui">Helpers</span></td><td>Yardımcılar</td></tr>
+            <tr><td><span class="ui">Google</span></td><td>AdView ve MapView. Kullanmak için indirilmesi gerekir.</td></tr>
+            <tr><td><span class="ui">Legacy</span></td><td>Eski bileşenler (ör. GridLayout, ListView)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p><strong>View:</strong> ekranda görünen tek bir öğe (TextView, Button gibi). <strong>ViewGroup:</strong> başka görünümleri içinde tutan kapsayıcı (Layout'lar gibi).</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Sürükle-bırak ve kısıtlamalar (constraints)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Common</span> kategorisine dönün.</li>
+          <li>Bir <span class="ui">Button</span>'ı sürükleyip tasarım ekranına bırakın.</li>
+          <li>Kırmızı ünlem işaretini gösterin.</li>
+          <li>Düğmenin kenarlarındaki yuvarlak tutamaçlardan oklarla ekranın kenarlarına bağlayın; düğmeyi ortalayın.</li>
+          <li>Alttaki yazıyı (TextView) düğmeye göre, sağ ve sol kenara bağlayarak ayarlayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Sürükle-bırak yöntemiyle bir butonu uygulamamıza yerleştirdik. Burada kırmızı bir ünlem görüyorsunuz; bunun sebebi butonu tam olarak yerleştirmememiz. Oklarla butonu yerleştirebiliyor ve ortalayabiliyoruz.”</p>
+        <p class="say">“Nesne tabanlı programlamada, C#'ta form ekranımız vardı. Herhangi bir bileşeni alıp istediğimiz yere yerleştirebiliyorduk. Mobil uygulamalarda bu şekilde olmuyor. Sürükle-bırakla yerleştiriyoruz, sonra kısıtlamalarımız var. Butonu bu kısıtlamalara uygun olarak yerleştirmemiz gerekiyor.”</p>
+        <p class="say">“Görünümlerimizi Palette'i kullanarak yerleştiriyor, sağ kenar ve sol kenar gibi kısıtlamalarla konumlandırıyoruz.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>ConstraintLayout içindeki her görünümün en az bir yatay ve bir dikey kısıtlaması olmalıdır. Kısıtlama yoksa tasarım ekranında doğru yerde görünse bile uygulama çalışınca görünüm sol üst köşeye kayar.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>Component Tree (bileşen ağacı)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sol alttaki <span class="ui">Component Tree</span> panelini gösterin.</li>
+          <li>En üstte <span class="ui">ConstraintLayout</span>, içinde <span class="ui">TextView</span> ve <span class="ui">Button</span> olduğunu gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Component Tree, tasarım ekranındaki bileşenlerin hiyerarşisini gösterir. Şu an mobil uygulamamın temelinde ConstraintLayout diye bir yerleşim var. Bu yerleşimin içinde TextView ve Button olmak üzere iki görünüm yer alıyor. Buradan takip edebiliyoruz.”</p>
+      </div>
+<pre class="tree">ConstraintLayout
+├── TextView
+└── Button</pre>
+    </section>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>Attributes (özellikler) paneli</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarım ekranında düğmeye tıklayıp seçin. Sağdaki <span class="ui">Attributes</span> panelinde düğmenin özelliklerinin geldiğini gösterin.</li>
+          <li><span class="ui">text</span> özelliğini <span class="ui">Tıkla</span> yapın, <kbd>Enter</kbd>.</li>
+          <li>TextView'i seçin. <span class="ui">text</span> özelliğini <span class="ui">Merhaba Dünya</span> yapın, <kbd>Enter</kbd>.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Attributes bölümünü kullanarak herhangi bir nesnenin özelliklerini değiştirebiliyoruz. Butonu seçtim, butonla ilgili özellikler geldi. Butonun üzerindeki yazıyı ‘Tıkla’ olarak değiştirelim.”</p>
+        <p class="say">“TextView'i seçtiğimde özellikler yine değişiyor. Buraya da ‘Merhaba Dünya’ yazalım. Bu şekilde görünümlerimizin özelliklerini buradan değiştiriyoruz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>Code, Split ve Design modları</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağ üstteki üç görünüm modunu sırayla seçin: <span class="ui">Code</span>, <span class="ui">Split</span>, <span class="ui">Design</span>.</li>
+          <li><span class="ui">Code</span> modunda XML kodunu gösterin: <span class="ui">ConstraintLayout</span> açılıyor, içinde TextView ve Button var, sonra ConstraintLayout kapanıyor.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mod</th><th>Ne gösterir?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Code</span></td><td>Yalnızca XML kodları</td></tr>
+            <tr><td><span class="ui">Split</span></td><td>Bölmeli: hem kod hem tasarım ekranı</td></tr>
+            <tr><td><span class="ui">Design</span></td><td>Yalnızca tasarım; kodlar görünmez</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="code-title">app/src/main/res/layout/activity_main.xml (örnek, Code modu)</p>
+<pre><code><span class="t">&lt;?xml</span> <span class="a">version</span>=<span class="v">"1.0"</span> <span class="a">encoding</span>=<span class="v">"utf-8"</span><span class="t">?&gt;</span>
+<span class="t">&lt;androidx.constraintlayout.widget.ConstraintLayout</span> <span class="a">xmlns:android</span>=<span class="v">"http://schemas.android.com/apk/res/android"</span>
+    <span class="a">xmlns:app</span>=<span class="v">"http://schemas.android.com/apk/res-auto"</span>
+    <span class="a">xmlns:tools</span>=<span class="v">"http://schemas.android.com/tools"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"match_parent"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"match_parent"</span>
+    <span class="a">tools:context</span>=<span class="v">".MainActivity"</span><span class="t">&gt;</span>
+
+    <span class="t">&lt;TextView</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/textView"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="hl"><span class="a">android:text</span>=<span class="v">"Merhaba Dünya"</span></span>
+        <span class="a">app:layout_constraintBottom_toBottomOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span>
+
+    <span class="t">&lt;Button</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/button"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"32dp"</span>
+        <span class="hl"><span class="a">android:text</span>=<span class="v">"Tıkla"</span></span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/textView"</span> <span class="t">/&gt;</span>
+
+<span class="t">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Kısıtlama satırları (<code class="inline">layout_constraint...</code>) ve <code class="inline">marginTop</code> değeri, düğmeyi nereye bağladığınıza göre sizde farklı olur. Vurgulu satırlar Attributes panelinde değiştirdiğimiz <code class="inline">text</code> özellikleridir.</p>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Code modunda XML kodlarını görüyoruz. Yerleşimimiz ConstraintLayout; içinde TextView ve Button yer alıyor ve sonra ConstraintLayout'u kapatmışız.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>Pan ve zoom kontrolleri</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarım ekranının sağ altındaki kontrolleri gösterin.</li>
+          <li><span class="ui">+</span> ile büyütün, <span class="ui">−</span> ile küçültün.</li>
+          <li><span class="ui">1:1</span> ile gerçek boyuta, <span class="ui">Zoom to Fit Screen</span> ile ekrana sığdırın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Pan ve zoom kontrolleriyle tasarımımızı büyütebilir, küçültebilir, birebir boyuta ya da ekran boyutuna getirebiliriz.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 4 ===================== -->
+    <h2>Bölüm 4 · Tasarım araç çubukları</h2>
+
+    <section class="step" id="adim-13">
+      <div class="step-head"><span class="step-num">13</span><h3>Tasarım araç çubuğu (üst satır)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarım ekranının üstündeki simgeleri soldan sağa tek tek deneyin (tablo).</li>
+          <li><span class="ui">Orientation</span> ile önce yatay (Landscape), sonra tekrar dikey (Portrait) yapın.</li>
+          <li><span class="ui">Night Mode</span> ile gece moduna geçip tekrar gündüz moduna dönün.</li>
+          <li><span class="ui">Device for Preview</span>'dan farklı bir cihaz seçin, sonra kendi sanal cihazınızı seçin.</li>
+          <li><span class="ui">API Version for Preview</span>'da 32 seçiliyken 23'ü seçin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Simge</th><th>Ne işe yarar?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Select Design Surface</span></td><td>Çalışma alanında yalnızca Design, yalnızca Blueprint ya da ikisini birden gösterir. Yatay ya da dikey yan yana dizilebilir.</td></tr>
+            <tr><td><span class="ui">Orientation for Preview</span></td><td>Önizlemenin yönü: dikey (Portrait) ya da yatay (Landscape). Uygulamanın yatayda nasıl görüneceğini gösterir.</td></tr>
+            <tr><td><span class="ui">Night Mode</span></td><td>Gece modu / gündüz modu önizlemesi</td></tr>
+            <tr><td><span class="ui">Device for Preview</span></td><td>Cihaz tipi (cep telefonu, tablet, akıllı TV, akıllı saat) ile ekranın boyut ve yoğunluğu. Hazır cihazlar ya da kendi sanal cihazımız seçilebilir.</td></tr>
+            <tr><td><span class="ui">API Version for Preview</span></td><td>Önizleme için API sürümü (ör. 32 yerine 23)</td></tr>
+            <tr><td><span class="ui">Theme for Preview</span></td><td>Önizlemede gösterilecek kullanıcı arayüzü teması</td></tr>
+            <tr><td><span class="ui">Locale for Preview</span></td><td>Önizleme dili</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Çalışma alanımızda hem Design hem Blueprint görünüyor. Design tasarım bölümü, bu da Blueprint yani taslak bölümü. İkisi arasında farklar var, ilerleyen derslerde değineceğiz.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p><strong>Design:</strong> uygulamanın gerçek görünümüne yakın önizleme. <strong>Blueprint:</strong> yalnızca görünümlerin çerçevelerini ve kısıtlamalarını gösteren taslak.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-14">
+      <div class="step-head"><span class="step-num">14</span><h3>Kısıtlama araç çubuğu (alt satır)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">View Options</span> (göz simgesi) → <span class="ui">Show System UI</span>'ı açın: üstte wifi, pil ve <span class="ui">IlkUygulama</span> başlığı görünür. Tekrar kapatın.</li>
+          <li>Düğmeyi üst, sol ve sağ kenara bağlayın. <span class="ui">Clear All Constraints</span> simgesine tıklayın: kısıtlamalar kalkar.</li>
+          <li><span class="ui">Infer Constraints</span> (sihirli değnek) simgesine tıklayın: kısıtlamalar otomatik eklenir. Sonra tekrar temizleyin.</li>
+          <li><span class="ui">Guidelines</span> simgesinden yatay ve dikey kılavuz çizgisi ekleyin; birini seçip kaldırın.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Simge</th><th>Ne işe yarar?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">View Options</span></td><td>Görünüm seçenekleri: tüm kısıtlamaları göster (Show All Constraints), kenar boşluklarını göster (Show Margins), seçilmemiş görünümleri soldur (Fade Unselected Views), canlı görüntü (Live Rendering), sistem arayüzünü göster (Show System UI), ipuçlarını aç/kapat.</td></tr>
+            <tr><td><span class="ui">Enable/Disable Autoconnection to Parent</span></td><td>Açıkken, ön izleme alanına sürüklenen görünümlerin kısıtlamaları otomatik yapılandırılır. Bileşenin hangi kısıtlamalara sahip olması gerektiği tahmin edilir.</td></tr>
+            <tr><td><span class="ui">Default Margins</span></td><td>Varsayılan kenar boşluğu</td></tr>
+            <tr><td><span class="ui">Clear All Constraints</span></td><td>Tüm kısıtlamaları kaldırır.</td></tr>
+            <tr><td><span class="ui">Infer Constraints</span></td><td>Görünümlerin hangi kenarlara bağlanacağını otomatik belirler. Çok kullanacağımız, çok önemli bir simge.</td></tr>
+            <tr><td><span class="ui">Guidelines</span></td><td>Tasarım ekranına yatay ve dikey kılavuz çizgileri (cetveller) ekler.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Show System UI'ı seçtiğimizde sistem arayüzü, yani wifi, pil ve uygulamanın adı görünüyor.”</p>
+        <p class="say">“Hatırlarsanız görünümleri üst kenara, yan kenarlara bağlamıştık. Otomatik bağlantı açıksa bunu kendisi yapıyor.”</p>
+        <p class="say">“Clear All Constraints dediğimizde tüm kısıtlamaları kaldırmış oluyoruz; yeniden bağlayabiliyoruz.”</p>
+        <p class="say">“Şu simge, Infer Constraints, çok önemli. Seçtiğimiz görünümün kenar çizgilerinin nereye bağlanacağını otomatik belirliyor. Tıklıyorum, bakın iki yere bağladı. Bu çok işimize yarayacak.”</p>
+        <p class="say">“Guidelines simgesini kullanarak yatay ve dikey kılavuz çizgilerini tasarım ekranına yerleştirebiliyor, kaldırabiliyoruz.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 5 ===================== -->
+    <h2>Bölüm 5 · Proje klasör yapısı</h2>
+
+    <div class="block goster">
+      <span class="tag goster">Göster</span>
+      <ol>
+        <li><span class="ui">Project</span> panelini tekrar açın ve aşağıdaki yapıyı gösterin.</li>
+      </ol>
+    </div>
+<pre class="tree">app
+├── manifests
+│   └── AndroidManifest.xml      ← proje ayarları, izinler
+├── java
+│   └── com.example.ilkuygulama
+│       └── MainActivity         ← Java kodları
+└── res                          ← kaynaklar
+    ├── drawable                 ← resimler
+    ├── layout
+    │   └── activity_main.xml    ← tasarım
+    ├── mipmap                   ← uygulama simgeleri
+    └── values                   ← sabit değerler
+        ├── colors.xml
+        ├── strings.xml
+        └── themes</pre>
+    <p class="source">Paket adı (<code class="inline">com.example.ilkuygulama</code>) sizin projenizde farklı olabilir.</p>
+
+    <section class="step" id="adim-15">
+      <div class="step-head"><span class="step-num">15</span><h3>manifests klasörü</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">manifests</span> klasörünü açın, <span class="ui">AndroidManifest.xml</span>'e çift tıklayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“manifests dizini içinde AndroidManifest.xml dosyası yer alıyor. Gördüğünüz üzere bu dosyada proje ayar parametrelerini, izinleri, servisleri ve kütüphaneleri belirtebiliyoruz.”</p>
+      </div>
+
+      <p class="code-title">app/src/main/AndroidManifest.xml (temel kısımlar)</p>
+<pre><code><span class="t">&lt;?xml</span> <span class="a">version</span>=<span class="v">"1.0"</span> <span class="a">encoding</span>=<span class="v">"utf-8"</span><span class="t">?&gt;</span>
+<span class="t">&lt;manifest</span> <span class="a">xmlns:android</span>=<span class="v">"http://schemas.android.com/apk/res/android"</span>
+    <span class="a">xmlns:tools</span>=<span class="v">"http://schemas.android.com/tools"</span><span class="t">&gt;</span>
+
+    <span class="t">&lt;application</span>
+        <span class="a">android:allowBackup</span>=<span class="v">"true"</span>
+        <span class="a">android:icon</span>=<span class="v">"@mipmap/ic_launcher"</span>
+        <span class="a">android:label</span>=<span class="v">"@string/app_name"</span>
+        <span class="a">android:roundIcon</span>=<span class="v">"@mipmap/ic_launcher_round"</span>
+        <span class="a">android:supportsRtl</span>=<span class="v">"true"</span>
+        <span class="a">android:theme</span>=<span class="v">"@style/Theme.IlkUygulama"</span><span class="t">&gt;</span>
+        <span class="t">&lt;activity</span>
+            <span class="a">android:name</span>=<span class="v">".MainActivity"</span>
+            <span class="a">android:exported</span>=<span class="v">"true"</span><span class="t">&gt;</span>
+            <span class="t">&lt;intent-filter&gt;</span>
+                <span class="t">&lt;action</span> <span class="a">android:name</span>=<span class="v">"android.intent.action.MAIN"</span> <span class="t">/&gt;</span>
+
+                <span class="t">&lt;category</span> <span class="a">android:name</span>=<span class="v">"android.intent.category.LAUNCHER"</span> <span class="t">/&gt;</span>
+            <span class="t">&lt;/intent-filter&gt;</span>
+        <span class="t">&lt;/activity&gt;</span>
+    <span class="t">&lt;/application&gt;</span>
+
+<span class="t">&lt;/manifest&gt;</span></code></pre>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <ul>
+          <li><code class="inline">android:label</code>: uygulamanın adı (<code class="inline">strings.xml</code>'deki <code class="inline">app_name</code>).</li>
+          <li><code class="inline">android:icon</code>: uygulama simgesi (<code class="inline">mipmap</code> klasöründen).</li>
+          <li><code class="inline">MAIN</code> ve <code class="inline">LAUNCHER</code>: uygulama açılınca ilk bu aktivite (MainActivity) açılır.</li>
+          <li>İzin örneği: internet kullanan bir uygulama <code class="inline">&lt;application&gt;</code> etiketinin üstüne <code class="inline">&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code> satırını ekler.</li>
+          <li>Android Studio sürümüne göre dosyada birkaç satır daha bulunabilir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="adim-16">
+      <div class="step-head"><span class="step-num">16</span><h3>java klasörü</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">java</span> → paket klasörü (ör. <span class="ui">com.example.ilkuygulama</span>) → <span class="ui">MainActivity</span>'ye çift tıklayın: Java kod ekranı açılır.</li>
+          <li><span class="ui">res</span> → <span class="ui">layout</span> → <span class="ui">activity_main.xml</span>'e çift tıklayın: tasarım ekranı açılır.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Java dizininin içinde Java programlama dilinde yazılmış kaynak kodlar yer alıyor. MainActivity burada otomatik olarak oluşturuluyor.”</p>
+        <p class="say">“Bunlar aktivitelerdir. İçlerinde geliştirilecek uygulamanın ne yapacağını belirten kodlar bulunur. Bu kodları ilerleyen derslerimizde Java öğrendikten sonra yazabileceğiz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-17">
+      <div class="step-head"><span class="step-num">17</span><h3>res (resource) klasörü</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">res</span> klasörünü açın, alt klasörleri tek tek gösterin.</li>
+          <li><span class="ui">values</span> klasörünü açın: <span class="ui">colors.xml</span>, <span class="ui">strings.xml</span>, <span class="ui">themes</span>.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“res, yani resource, kaynak dosyalarımızın bulunduğu dizin. Java kod dosyaları dışında projenin ihtiyaç duyduğu resim, müzik, video gibi dosyalar burada yer alır.”</p>
+        <p class="say">“Uygulamada kullanılacak resimler en üstteki drawable dizininde yer alır. Resimlerimizi buraya ekleriz.”</p>
+        <p class="say">“Uygulamanın nasıl görüneceğini belirten dosyalar layout dizininde. Tasarım ekranımız da burada.”</p>
+        <p class="say">“Temel değerleri tutan values dizini bizim için önemli. İlerideki uygulamalarda temel değerleri burada saklayacağız; bunu unutmayalım.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Klasör / dosya</th><th>İçinde ne var?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">drawable</span></td><td>Uygulamada kullanılacak resimler</td></tr>
+            <tr><td><span class="ui">layout</span></td><td>Uygulamanın nasıl görüneceğini belirten tasarım (yerleşim) dosyaları</td></tr>
+            <tr><td><span class="ui">values</span></td><td>Temel değerler</td></tr>
+            <tr><td>&nbsp;&nbsp;↳ <code class="inline">colors.xml</code></td><td>Renkler</td></tr>
+            <tr><td>&nbsp;&nbsp;↳ <code class="inline">strings.xml</code></td><td>Metin değerleri</td></tr>
+            <tr><td>&nbsp;&nbsp;↳ <code class="inline">arrays.xml</code></td><td>Diziler (gerektiğinde eklenir)</td></tr>
+            <tr><td>&nbsp;&nbsp;↳ <code class="inline">dimens.xml</code></td><td>Boyutlar (gerektiğinde eklenir)</td></tr>
+            <tr><td>&nbsp;&nbsp;↳ <code class="inline">themes</code> / styles</td><td>Stiller, tema</td></tr>
+            <tr><td><span class="ui">mipmap</span> <small>(ek bilgi)</small></td><td>Uygulama simgeleri</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="code-title">app/src/main/res/values/strings.xml</p>
+<pre><code><span class="t">&lt;resources&gt;</span>
+    <span class="t">&lt;string</span> <span class="a">name</span>=<span class="v">"app_name"</span><span class="t">&gt;</span>IlkUygulama<span class="t">&lt;/string&gt;</span>
+<span class="t">&lt;/resources&gt;</span></code></pre>
+    </section>
+
+    <section class="step" id="adim-18">
+      <div class="step-head"><span class="step-num">18</span><h3>Kapanış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu derste Android Studio tasarım ekranındaki önemli düğmeleri ve panelleri, görünümleri yerleştirmeyi, kısıtlamaları, tasarım araç çubuklarını ve proje klasörlerini tanıdık.”</p>
+        <p class="say">“Android Studio tasarım ekranıyla ilgili anlatacaklarımız şimdilik bu kadar. Bir sonraki dersimizde görüşmek üzere.”</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details>
+      <summary>1. Durduruldu durumundan Başlatıldı durumuna geçerken hangi metot çağrılır?</summary>
+      <p><code class="inline">onRestart()</code></p>
+    </details>
+    <details>
+      <summary>2. Minimum SDK düşük seçilirse ne olur?</summary>
+      <p>Uygulama daha çok cihazda çalışır ama kullanılabilecek özellikler azalır.</p>
+    </details>
+    <details>
+      <summary>3. Device Manager'da sanal cihazla ilgili hangi işlemler yapılabilir?</summary>
+      <p>Oluşturma, çalıştırma, düzenleme, verileri silme (Wipe Data), çoğaltma (Duplicate) ve silme (Delete).</p>
+    </details>
+    <details>
+      <summary>4. Palette paneli ne işe yarar?</summary>
+      <p>Uygulamaya yerleştirilebilecek görünümleri (view) ve görünüm gruplarını (view group) kategoriler hâlinde listeler.</p>
+    </details>
+    <details>
+      <summary>5. Bir düğmeyi sürükleyip bıraktığımızda neden kırmızı ünlem çıkar?</summary>
+      <p>Düğmeye kısıtlama (constraint) verilmediği, yani tam olarak yerleştirilmediği için.</p>
+    </details>
+    <details>
+      <summary>6. Component Tree neyi gösterir?</summary>
+      <p>Tasarım ekranındaki bileşenlerin hiyerarşisini (ör. ConstraintLayout içinde TextView ve Button).</p>
+    </details>
+    <details>
+      <summary>7. Bir görünümün yazısını hangi panelden değiştiririz?</summary>
+      <p>Attributes (özellikler) panelinden, <code class="inline">text</code> özelliğiyle.</p>
+    </details>
+    <details>
+      <summary>8. Code, Split ve Design modlarının farkı nedir?</summary>
+      <p>Code: yalnızca XML kodu. Split: kod ve tasarım birlikte. Design: yalnızca tasarım.</p>
+    </details>
+    <details>
+      <summary>9. Infer Constraints ne işe yarar?</summary>
+      <p>Görünümlerin kenarlarının nereye bağlanacağını, yani kısıtlamaları otomatik belirler.</p>
+    </details>
+    <details>
+      <summary>10. AndroidManifest.xml dosyasında neler belirtilir?</summary>
+      <p>Proje ayar parametreleri, izinler, servisler ve kütüphaneler.</p>
+    </details>
+    <details>
+      <summary>11. Uygulamada kullanılacak resimler hangi klasöre eklenir?</summary>
+      <p><code class="inline">res/drawable</code></p>
+    </details>
+    <details>
+      <summary>12. values klasöründeki colors.xml ve strings.xml ne tutar?</summary>
+      <p>colors.xml renkleri, strings.xml metin değerlerini tutar.</p>
+    </details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-02.html">← Ders 2: Activity</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 4 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 3</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

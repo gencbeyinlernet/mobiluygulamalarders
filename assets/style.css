@@ -299,6 +299,8 @@ pre .hl { background: var(--code-hl); border-radius: 3px; outline: 1px solid rgb
 }
 .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
 
+pre.tree { padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
 /* Tablolar */
 .table-wrap { overflow-x: auto; margin: 10px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: var(--surface); }
