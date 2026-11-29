@@ -62,7 +62,7 @@ body {
   line-height: 1.65;
 }
 
-a { color: var(--anlat); }
+a { color: var(--anlat); overflow-wrap: anywhere; }
 
 img, iframe { max-width: 100%; }
 
@@ -265,6 +265,7 @@ code.inline {
   font-size: 0.85rem;
   color: var(--muted);
   margin: 16px 0 6px;
+  overflow-wrap: anywhere;
 }
 pre {
   position: relative;
@@ -338,6 +339,19 @@ a.lesson-card:hover { border-color: var(--accent); }
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
 
 footer { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 24px 16px 40px; }
+
+/* Diyagram */
+.diagram { overflow-x: auto; margin: 12px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.diagram svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.lc-box { fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; }
+.lc-box.end { stroke: var(--not); stroke-dasharray: 6 4; }
+.lc-tr { fill: var(--text); font: 700 17px system-ui, sans-serif; }
+.lc-en { fill: var(--muted); font: 13px system-ui, sans-serif; }
+.lc-m { fill: var(--accent); font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
+.lc-line { stroke: var(--muted); stroke-width: 2; fill: none; }
+.lc-head { fill: var(--muted); }
+.lc-label { fill: var(--muted); font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
+.lc-start { fill: var(--muted); font: 13px system-ui, sans-serif; }
 
 /* Yazdırma */
 @media print {

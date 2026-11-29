@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 2 · Activity ve Yaşam Döngüsü</title>
+  <meta name="description" content="Android Studio karşılama ekranı, proje şablonları, Basic Activity örneği, aktivite türleri ve aktivite yaşam döngüsü.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 2</p>
+    <h1>Activity ve Aktivite Yaşam Döngüsü</h1>
+    <p class="lead">Android Studio karşılama ekranı, proje şablonları, Basic Activity örneği, aktivite türleri, yaşam döngüsü durumları ve metotları.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/NwK90A-rC6c" title="Ders 2 videosu: Activity" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=NwK90A-rC6c&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=2" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Karşılama ekranındaki seçenekleri açıklar.</li>
+          <li>Proje şablonlarını ve aktivite türlerini tanır.</li>
+          <li>Basic Activity ile proje oluşturup çalıştırır.</li>
+          <li>Aktivite yaşam döngüsü durumlarını sıralar.</li>
+          <li>Her duruma karşılık gelen metodu söyler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gerekenler</h3>
+        <ul>
+          <li>Android Studio ve JDK kurulu bilgisayar (Ders 1)</li>
+          <li>Ders 1'de oluşturulan sanal cihaz (emülatör)</li>
+          <li>Yaşam döngüsü diyagramı (bu sayfada, projeksiyonla gösterilebilir)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#adim-1">Giriş ve tekrar</a></li>
+        <li><a href="#adim-2">Karşılama ekranındaki 3 seçenek</a></li>
+        <li><a href="#adim-3">Proje şablonu kategorileri</a></li>
+        <li><a href="#adim-4">Basic Activity ile proje oluşturma</a></li>
+        <li><a href="#adim-5">Proje dosyalarını tanıma</a></li>
+        <li><a href="#adim-6">Basic Activity uygulamasını çalıştırma</a></li>
+        <li><a href="#adim-7">Projeyi kapatma</a></li>
+        <li><a href="#adim-8">Aktivite türleri</a></li>
+        <li><a href="#adim-9">Yaşam döngüsü: ilk açılış</a></li>
+        <li><a href="#adim-10">Yaşam döngüsü senaryoları</a></li>
+        <li><a href="#adim-11">Durumlar arası geçiş kuralları</a></li>
+        <li><a href="#adim-12">Durumların metotları</a></li>
+        <li><a href="#adim-13">Kapanış</a></li>
+        <li><a href="#ek-etkinlik">Ek etkinlik: Logcat'te yaşam döngüsü</a></li>
+      </ol>
+      <ul class="legend" style="margin-top:14px">
+        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
+        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Android Studio karşılama ekranı</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Giriş ve tekrar</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize Activity konusuyla devam ediyoruz.”</p>
+        <p class="say">“Bir önceki dersimizde Java'nın, Android Studio'nun ve sanal Android cihazımızın kurulumundan bahsetmiştik. Yani programlarımızı çalıştırmak için sanal bir emülatör kurmuştuk.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Android Studio programını çalıştırın.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Karşılama ekranındaki 3 seçenek</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Android Studio'yu çalıştırdığımızda karşılama penceresinden sonra bizi 3 seçenek karşılıyor: New Project, Open ve Get from VCS, yani Get from Version Control System.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Seçenek</th><th>Ne zaman kullanılır?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">New Project</span></td><td>Sıfırdan yeni bir proje oluşturacaksak.</td></tr>
+            <tr><td><span class="ui">Open</span></td><td>Daha önce kaydedilmiş projelerimizi açmak istiyorsak.</td></tr>
+            <tr><td><span class="ui">Get from VCS</span><br><small>(Version Control System)</small></td><td>Projelerimizi Git veya GitHub gibi ortamlara kaydettiysek, yani online çalışıyorsak.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Karşılama ekranındaki üç seçeneği tek tek gösterin.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · Basic Activity örneği</h2>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Proje şablonu kategorileri</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">New Project</span>'e tıklayın. Şablonlar ekranı açılır.</li>
+          <li>Soldaki kategorileri gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“New Project dediğimizde karşımıza şablonlarımız geliyor. Bu şablonlarda cep telefonu ve tablet, Wear OS cihazlar, yani özellikle akıllı bileklikler ve saatler, Android TV'ler ve otomotivler için hazır aktiviteler yer alıyor.”</p>
+        <p class="say">“Biz genelde Phone and Tablet yani cep telefonu ve tablet kategorisindeki aktivitelerden birini seçiyoruz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kategori</th><th>Hangi cihazlar için?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Phone and Tablet</span></td><td>Cep telefonu ve tablet</td></tr>
+            <tr><td><span class="ui">Wear OS</span></td><td>Akıllı bileklik, akıllı saat gibi giyilebilir cihazlar</td></tr>
+            <tr><td><span class="ui">Android TV</span></td><td>Android TV'ler</td></tr>
+            <tr><td><span class="ui">Automotive</span></td><td>Otomotiv (araç içi sistemler)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Basic Activity ile proje oluşturma</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Genellikle Empty Activity'yi seçiyorum ama Empty Activity'nin dışında da kullanabileceğimiz aktiviteler var. Bunlardan biri Basic Activity. Şimdi bunu seçelim.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Phone and Tablet</span> → <span class="ui">Basic Activity</span> → <span class="ui">Next</span>.</li>
+          <li>Ayarları gösterin, değişiklik yapmayın:
+            <ul>
+              <li><span class="ui">Name</span>: uygulamanın adı.</li>
+              <li><span class="ui">Package name</span>: otomatik oluşturulur.</li>
+              <li><span class="ui">Save location</span>: projenin kaydedileceği klasör, otomatik belirlenir; değiştirilebilir.</li>
+              <li><span class="ui">Language</span>: <span class="ui">Java</span>.</li>
+              <li><span class="ui">Minimum SDK</span>: <span class="ui">API 21: Android 5.0 (Lollipop)</span>.</li>
+            </ul>
+          </li>
+          <li><span class="ui">Finish</span>'e tıklayın ve projenin oluşturulmasını bekleyin.</li>
+        </ol>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not · Güncel Android Studio sürümleri</span>
+        <p>Yeni sürümlerde bu şablonun adı <span class="ui">Basic Views Activity</span>'dir. Java ile boş proje için de <span class="ui">Empty Activity</span> yerine <span class="ui">Empty Views Activity</span> seçilir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Proje dosyalarını tanıma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Üstteki yeşil üçgenin (<span class="ui">Run</span>) aktif olduğunu gösterin.</li>
+          <li>Açılan <span class="ui">MainActivity.java</span> dosyasını gösterin.</li>
+          <li>Görünüm (XML) dosyasının açılmadığını belirtin. Sol taraftaki proje panelinde <span class="ui">res</span> klasörünü açın, altındaki <span class="ui">layout</span> klasörünü açın.</li>
+          <li>Görünüm dosyalarını gösterin: <span class="ui">activity_main.xml</span>, <span class="ui">content_main.xml</span>, <span class="ui">fragment_first.xml</span>, <span class="ui">fragment_second.xml</span>.</li>
+          <li><span class="ui">activity_main.xml</span>'e çift tıklayın. Tasarım (<span class="ui">Design</span>) ve taslak (<span class="ui">Blueprint</span>) ekranlarını gösterin.</li>
+          <li>Tasarımdaki öğeleri gösterin: bir metin (TextView), bir düğme (Button) ve bir simge (Floating Action Button).</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Projemiz oluşturuldu. Bakın, yeşil üçgen aktif hale geldi. MainActivity.java dosyası açıldı; bu, Java kodlarını yazabileceğimiz dosya. Fakat görünüm dosyamız, yani XML dosyamız açılmadı.”</p>
+        <p class="say">“XML dosyamıza ulaşmak için burada res dizini var. Altında çeşitli dizinler var. layout'u açtığımızda görünüm dosyalarımız yer alıyor.”</p>
+        <p class="say">“Çift tıkladığımda hem tasarım (Design) ekranım hem taslak (Blueprint) ekranım karşıma geliyor.”</p>
+        <p class="say">“Bu uygulamada bir metin, bir düğme ve bir simge oluşturulmuş. Bu simgeye henüz bir görev verilmemiş; görevini biz vereceğiz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dosya türü</th><th>Nerede?</th><th>Ne işe yarar?</th></tr></thead>
+          <tbody>
+            <tr><td>Java dosyası (<code class="inline">MainActivity.java</code>)</td><td><span class="ui">java</span> klasörü</td><td>Uygulamanın kodlarını yazdığımız dosya</td></tr>
+            <tr><td>XML dosyası (<code class="inline">activity_main.xml</code>)</td><td><span class="ui">res → layout</span></td><td>Ekranın görünümünü (tasarımını) tutan dosya</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Basic Activity uygulamasını çalıştırma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Yeşil üçgen (<span class="ui">Run 'app'</span>) ile uygulamayı çalıştırın. Önce emülatör, ardından uygulama açılır.</li>
+          <li>İlk ekranı gösterin. <span class="ui">Next</span> düğmesine tıklayın → ikinci ekran açılır.</li>
+          <li>İkinci ekranda <span class="ui">Previous</span> düğmesine tıklayın → ilk ekrana dönülür.</li>
+          <li>Sağ alttaki simgeye (Floating Action Button) tıklayın → alt kısımda <span class="ui">Replace with your own action</span> mesajı çıkar.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Uygulamamız çalıştı, karşımızda bir ekran var. Next düğmesine tıklıyorum, ikinci bir ekran geldi. Burada da Previous düğmesi var. Ona tıkladım, ilk ekranımıza döndük.”</p>
+        <p class="say">“Bu simgeye tıkladığımızda ‘Replace with your own action’, yani ‘bunu kendi eyleminizle değiştirin’ diye uyarıyor. Basic Activity bu şekilde tasarlanmış bir aktivite.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Projeyi kapatma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Kırmızı kare (<span class="ui">Stop</span>) ile uygulamayı durdurun.</li>
+          <li>Emülatörü simge durumuna küçültün.</li>
+          <li><span class="ui">File → Close Project</span> ile projeyi kapatın.</li>
+          <li>Karşılama ekranında tekrar <span class="ui">New Project</span>'e tıklayın.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · Aktivite türleri</h2>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Aktivite türleri</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Phone and Tablet</span> şablonlarını tek tek gösterip aşağıdaki tabloyu anlatın.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Şablon</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="ui">No Activity</span></td>
+              <td>Yeni, boş bir proje oluşturur. Seçildiğinde ne XML dosyası ne de Java dosyası otomatik oluşturulur.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">Basic Activity</span><br><small>Temel aktivite</small></td>
+              <td>Biraz önce örneğine baktığımız aktivite. Uygulamada bir menü düğmesi ve kayan bir eylem düğmesi (Floating Action Button) bulunur. Temel aktivite dosyaları otomatik oluşturulur.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">Empty Activity</span><br><small>Boş aktivite</small></td>
+              <td>Mobil uygulama geliştirirken en çok kullanılan, sık seçilen aktivitedir. Boş bir aktivite oluşturur. Derslerimizde en çok bunu kullanacağız.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">Fullscreen Activity</span><br><small>Tam ekran aktivite</small></td>
+              <td>Genellikle tam ekran çalışması gereken uygulamalarda kullanılır. Sistem kullanıcı arabiriminin ve eylem çubuğunun görünürlüğünü değiştirir. Ekranın tamamını kullandığı için resim, video göstermek gibi işler için uygundur.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">Login Activity</span></td>
+              <td>Oturum açma (giriş) uygulaması geliştirmek için kullanılır.</td>
+            </tr>
+            <tr>
+              <td>Diğerleri<br><small>Google Maps Activity, Google AdMob Ads Activity vb.</small></td>
+              <td>Harita, reklam gibi özel işler için hazır aktiviteler.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bunların dışında da haritalar, AdMob reklamları gibi çeşitli aktivitelerimiz var. Ama dediğimiz gibi, biz en çok Empty Activity'yi kullanacağız.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not · Güncel Android Studio sürümleri</span>
+        <p>Şablon adları ve listesi sürüme göre değişir. Java ile çalışan şablonların adında genellikle <span class="ui">Views</span> geçer (ör. <span class="ui">Empty Views Activity</span>, <span class="ui">Basic Views Activity</span>). Fullscreen ve Login gibi bazı şablonlar yeni sürümlerde listede olmayabilir.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 4 ===================== -->
+    <h2>Bölüm 4 · Aktivite yaşam döngüsü</h2>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>Yaşam döngüsü: ilk açılış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Aktivitelerin bir yaşam döngüsü var. Bu yaşam döngüsünü iyi anlamak gerekiyor.”</p>
+        <p class="say">“Bir Android uygulaması ilk başlatıldığında ana aktivite (MainActivity) oluşturulur. Aktivite, kullanıcıya hizmet vermeden önce üç durumdan geçer: Oluşturuldu (Created), Başlatıldı (Started) ve Sürdürüldü (Resumed).”</p>
+        <p class="say">“Ana aktivitemiz başka bir aktiviteyi açarsa, açılan aktivite de Oluşturuldu, Başlatıldı ve Sürdürüldü durumlarından geçer.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sıra</th><th>Durum</th><th>İngilizce</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Oluşturuldu</td><td>Created</td></tr>
+            <tr><td>2</td><td>Başlatıldı</td><td>Started</td></tr>
+            <tr><td>3</td><td>Sürdürüldü</td><td>Resumed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>Yaşam döngüsü senaryoları</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Şöyle bir senaryo oluşturalım: A aktivitesi B aktivitesini açarsa, A aktivitesinin durumu otomatik olarak Duraklatıldı (Paused) olur. Kullanıcı telefonun geri (Back) tuşuna basarsa A aktivitesine döner ve A'nın durumu tekrar Sürdürüldü olur. Bunu iyi anlamanız lazım.”</p>
+        <p class="say">“Kullanıcı Android cihazın ana ekranına dönerse, tüm aktiviteler önce Duraklatıldı, sonra Durduruldu (Stopped) durumuna geçer.”</p>
+        <p class="say">“Kullanıcı tekrar uygulamaya dönerse aktivite Başlatıldı ve Sürdürüldü durumlarından geçer.”</p>
+        <p class="say">“Android cihazın hafızaya ihtiyacı olursa aktiviteler Yok edildi (Destroyed) durumuna geçer.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Senaryo</th><th>Aktivitenin durumu</th></tr></thead>
+          <tbody>
+            <tr><td>Uygulama ilk açılır</td><td>Ana aktivite: Oluşturuldu → Başlatıldı → Sürdürüldü</td></tr>
+            <tr><td>A aktivitesi B aktivitesini açar</td><td>B: Oluşturuldu → Başlatıldı → Sürdürüldü<br>A: Duraklatıldı</td></tr>
+            <tr><td>Kullanıcı geri tuşuna basar</td><td>A'ya dönülür. A: Sürdürüldü</td></tr>
+            <tr><td>Kullanıcı ana ekrana döner</td><td>Tüm aktiviteler: Duraklatıldı → Durduruldu</td></tr>
+            <tr><td>Kullanıcı uygulamaya geri döner</td><td>Başlatıldı → Sürdürüldü</td></tr>
+            <tr><td>Cihazın hafızaya ihtiyacı olur</td><td>Yok edildi</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>B aktivitesi A'yı tamamen kaplıyorsa A önce Duraklatıldı, ardından Durduruldu durumuna geçer. Geri tuşuyla A'ya dönüldüğünde sırasıyla <code class="inline">onRestart()</code>, <code class="inline">onStart()</code>, <code class="inline">onResume()</code> çağrılır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>Durumlar arası geçiş kuralları</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Aşağıdaki diyagramı tahtaya çizin ya da ekrana yansıtın. Okları tek tek gösterin.</li>
+        </ol>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 760 320" role="img" aria-labelledby="lc-title">
+          <title id="lc-title">Aktivite yaşam döngüsü diyagramı</title>
+          <defs>
+            <marker id="lc-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="lc-head"/>
+            </marker>
+          </defs>
+
+          <!-- Başlangıç -->
+          <line class="lc-line" x1="120" y1="6" x2="120" y2="46" marker-end="url(#lc-ok)"/>
+          <text class="lc-start" x="132" y="30">uygulama başlar</text>
+
+          <!-- Satır 1 -->
+          <rect class="lc-box" x="20" y="50" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="120" y="80" text-anchor="middle">Oluşturuldu</text>
+          <text class="lc-en" x="120" y="100" text-anchor="middle">Created</text>
+          <text class="lc-m" x="120" y="122" text-anchor="middle">onCreate()</text>
+
+          <rect class="lc-box" x="280" y="50" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="380" y="80" text-anchor="middle">Başlatıldı</text>
+          <text class="lc-en" x="380" y="100" text-anchor="middle">Started</text>
+          <text class="lc-m" x="380" y="122" text-anchor="middle">onStart()</text>
+
+          <rect class="lc-box" x="540" y="50" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="640" y="80" text-anchor="middle">Sürdürüldü</text>
+          <text class="lc-en" x="640" y="100" text-anchor="middle">Resumed</text>
+          <text class="lc-m" x="640" y="122" text-anchor="middle">onResume()</text>
+
+          <!-- Satır 2 -->
+          <rect class="lc-box end" x="20" y="220" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="120" y="250" text-anchor="middle">Yok edildi</text>
+          <text class="lc-en" x="120" y="270" text-anchor="middle">Destroyed</text>
+          <text class="lc-m" x="120" y="292" text-anchor="middle">onDestroy()</text>
+
+          <rect class="lc-box" x="280" y="220" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="380" y="250" text-anchor="middle">Durduruldu</text>
+          <text class="lc-en" x="380" y="270" text-anchor="middle">Stopped</text>
+          <text class="lc-m" x="380" y="292" text-anchor="middle">onStop()</text>
+
+          <rect class="lc-box" x="540" y="220" width="200" height="84" rx="12"/>
+          <text class="lc-tr" x="640" y="250" text-anchor="middle">Duraklatıldı</text>
+          <text class="lc-en" x="640" y="270" text-anchor="middle">Paused</text>
+          <text class="lc-m" x="640" y="292" text-anchor="middle">onPause()</text>
+
+          <!-- Oklar -->
+          <line class="lc-line" x1="222" y1="92" x2="276" y2="92" marker-end="url(#lc-ok)"/>
+          <line class="lc-line" x1="482" y1="92" x2="536" y2="92" marker-end="url(#lc-ok)"/>
+          <line class="lc-line" x1="610" y1="136" x2="610" y2="216" marker-end="url(#lc-ok)"/>
+          <line class="lc-line" x1="670" y1="218" x2="670" y2="138" marker-end="url(#lc-ok)"/>
+          <line class="lc-line" x1="538" y1="262" x2="484" y2="262" marker-end="url(#lc-ok)"/>
+          <line class="lc-line" x1="380" y1="218" x2="380" y2="138" marker-end="url(#lc-ok)"/>
+          <text class="lc-label" x="392" y="182">onRestart()</text>
+          <line class="lc-line" x1="278" y1="262" x2="224" y2="262" marker-end="url(#lc-ok)"/>
+        </svg>
+      </div>
+
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Durumlar arasındaki geçişler okların gösterdiği şekildedir.”</p>
+        <ul>
+          <li>“Bir aktivite Oluşturuldu durumundan Sürdürüldü durumuna zıplayamaz. Sırasıyla önce Oluşturuldu, sonra Başlatıldı, sonra Sürdürüldü durumlarına geçer.”</li>
+          <li>“Sürdürüldü durumundaki aktivite Duraklatıldı durumuna geçebilir.”</li>
+          <li>“Duraklatıldı durumundan tekrar Sürdürüldü durumuna geçebilir.”</li>
+          <li>“Duraklatıldı durumundan Durduruldu durumuna geçebilir.”</li>
+          <li>“Durduruldu durumundayken ya Başlatıldı ya da Yok edildi durumuna geçilebilir.”</li>
+          <li>“Ama Durduruldu durumundayken asla doğrudan Sürdürüldü durumuna geçemeyiz, zıplayamayız.”</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>Durumların metotları</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Her durumun çağrılan bir metodu vardır.”</p>
+        <p class="say">“Bunun dışında Durduruldu durumundan Başlatıldı durumuna geçildiğinde onRestart metodu otomatik olarak çağrılır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Durum</th><th>İngilizce</th><th>Çağrılan metot</th></tr></thead>
+          <tbody>
+            <tr><td>Oluşturuldu</td><td>Created</td><td><code class="inline">onCreate()</code></td></tr>
+            <tr><td>Başlatıldı</td><td>Started</td><td><code class="inline">onStart()</code></td></tr>
+            <tr><td>Sürdürüldü</td><td>Resumed</td><td><code class="inline">onResume()</code></td></tr>
+            <tr><td>Duraklatıldı</td><td>Paused</td><td><code class="inline">onPause()</code></td></tr>
+            <tr><td>Durduruldu</td><td>Stopped</td><td><code class="inline">onStop()</code></td></tr>
+            <tr><td>Yok edildi</td><td>Destroyed</td><td><code class="inline">onDestroy()</code></td></tr>
+            <tr><td colspan="2">Durduruldu → Başlatıldı geçişi</td><td><code class="inline">onRestart()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-13">
+      <div class="step-head"><span class="step-num">13</span><h3>Kapanış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu derste karşılama ekranındaki seçenekleri, proje şablonlarını ve aktivite türlerini tanıdık. Basic Activity ile bir proje oluşturup çalıştırdık. Aktivitelerin yaşam döngüsünü, durumlar arasındaki geçişleri ve her durumun metodunu öğrendik.”</p>
+        <p class="say">“Bir sonraki dersimizde görüşmek üzere.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== EK ETKİNLİK ===================== -->
+    <h2 id="ek-etkinlik">Ek etkinlik · Yaşam döngüsünü Logcat'te görme</h2>
+    <div class="block ek">
+      <span class="tag ek">Ek bilgi (videoda yok)</span>
+      <p>İsteğe bağlı. Yaşam döngüsü metotlarının ne zaman çağrıldığını öğrencilere canlı göstermek için kullanılabilir.</p>
+    </div>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">+</span><h3>Metotlara log ekleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Empty Activity</span> (yeni sürümlerde <span class="ui">Empty Views Activity</span>) ile Java projesi oluşturun.</li>
+          <li><span class="ui">MainActivity.java</span> dosyasını aşağıdaki gibi düzenleyin. İlk satırdaki <code class="inline">package</code> satırını kendi projenizdeki gibi bırakın.</li>
+          <li>Metotları elle yazmak yerine <kbd>Ctrl</kbd> + <kbd>O</kbd> (<span class="ui">Code → Override Methods</span>) ile ekleyebilirsiniz.</li>
+        </ol>
+      </div>
+
+      <p class="code-title">app/src/main/java/com/example/myapplication/MainActivity.java</p>
+<pre><code>package com.example.myapplication;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.util.Log;
+
+public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "YasamDongusu";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        Log.d(TAG, "onCreate");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(TAG, "onRestart");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy");
+    }
+}</code></pre>
+
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yeni sürümlerin şablonunda <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da bulunur. Onları silmeyin; yalnızca <code class="inline">Log.d</code> satırını, diğer metotları ve <code class="inline">import android.util.Log;</code> satırını ekleyin.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="step-num">+</span><h3>Logcat'te izleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Uygulamayı emülatörde çalıştırın.</li>
+          <li>Alttaki <span class="ui">Logcat</span> panelini açın (<span class="ui">View → Tool Windows → Logcat</span>).</li>
+          <li>Filtre kutusuna <code class="inline">tag:YasamDongusu</code> yazın.</li>
+          <li>Aşağıdaki işlemleri sırayla yapıp çıkan satırları gösterin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>İşlem</th><th>Logcat'te görünen</th></tr></thead>
+          <tbody>
+            <tr><td>Uygulama açılır</td><td><code class="inline">onCreate → onStart → onResume</code></td></tr>
+            <tr><td>Ana ekran (Home) tuşu</td><td><code class="inline">onPause → onStop</code></td></tr>
+            <tr><td>Uygulamaya geri dönülür</td><td><code class="inline">onRestart → onStart → onResume</code></td></tr>
+            <tr><td>Geri (Back) tuşuyla çıkılır</td><td><code class="inline">onPause → onStop → onDestroy</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Android 12 ve üzeri cihazlarda geri tuşu ana aktiviteyi kapatmaz, arka plana alır. Bu yüzden <code class="inline">onDestroy</code> satırı görünmeyebilir. Ders 1'de oluşturulan Marshmallow (Android 6.0) emülatöründe görünür.</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details>
+      <summary>1. Android Studio karşılama ekranındaki üç seçenek nedir, ne işe yarar?</summary>
+      <p>New Project: sıfırdan yeni proje. Open: daha önce kaydedilmiş projeyi açar. Get from VCS: Git, GitHub gibi sürüm kontrol sistemlerindeki projeyi açar.</p>
+    </details>
+    <details>
+      <summary>2. VCS kısaltmasının açılımı nedir?</summary>
+      <p>Version Control System (sürüm kontrol sistemi).</p>
+    </details>
+    <details>
+      <summary>3. Proje şablonu kategorileri nelerdir?</summary>
+      <p>Phone and Tablet, Wear OS, Android TV, Automotive.</p>
+    </details>
+    <details>
+      <summary>4. No Activity seçildiğinde hangi dosyalar oluşturulur?</summary>
+      <p>Ne XML ne de Java dosyası otomatik oluşturulur.</p>
+    </details>
+    <details>
+      <summary>5. Basic Activity'de hangi hazır öğeler bulunur?</summary>
+      <p>Bir menü düğmesi ve kayan bir eylem düğmesi (Floating Action Button).</p>
+    </details>
+    <details>
+      <summary>6. En çok kullanılan aktivite türü hangisidir?</summary>
+      <p>Empty Activity (boş aktivite).</p>
+    </details>
+    <details>
+      <summary>7. Fullscreen Activity hangi uygulamalar için uygundur?</summary>
+      <p>Tam ekran çalışması gereken, örneğin resim veya video gösteren uygulamalar için.</p>
+    </details>
+    <details>
+      <summary>8. Bir aktivite kullanıcıya hizmet vermeden önce hangi üç durumdan geçer?</summary>
+      <p>Oluşturuldu (Created) → Başlatıldı (Started) → Sürdürüldü (Resumed).</p>
+    </details>
+    <details>
+      <summary>9. Kullanıcı ana ekrana dönerse aktiviteler hangi durumlara geçer?</summary>
+      <p>Önce Duraklatıldı (Paused), sonra Durduruldu (Stopped).</p>
+    </details>
+    <details>
+      <summary>10. Durduruldu durumundaki bir aktivite doğrudan Sürdürüldü durumuna geçebilir mi?</summary>
+      <p>Hayır. Durduruldu durumundan yalnızca Başlatıldı ya da Yok edildi durumuna geçilebilir.</p>
+    </details>
+    <details>
+      <summary>11. Durduruldu durumundan Başlatıldı durumuna geçerken hangi metot çağrılır?</summary>
+      <p><code class="inline">onRestart()</code></p>
+    </details>
+    <details>
+      <summary>12. Durumlara karşılık gelen metotları yazınız.</summary>
+      <p>Oluşturuldu: onCreate(), Başlatıldı: onStart(), Sürdürüldü: onResume(), Duraklatıldı: onPause(), Durduruldu: onStop(), Yok edildi: onDestroy().</p>
+    </details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-01.html">← Ders 1: Kurulum</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 3 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 2</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
