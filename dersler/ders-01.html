@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 1 · Java ve Android Studio Kurulumu</title>
+  <meta name="description" content="Mobil uygulama kavramları, JDK ve Android Studio kurulumu, sanal cihaz oluşturma ve ilk uygulamayı çalıştırma.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 1</p>
+    <h1>Java ve Android Studio Kurulumu</h1>
+    <p class="lead">Mobil uygulama kavramları, JDK ve Android Studio kurulumu, sanal cihaz (emülatör) oluşturma ve ilk uygulamayı çalıştırma.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/_2cHcS-jBXE" title="Ders 1 videosu: Java ve Android Studio Kurulumu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=_2cHcS-jBXE" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Mobil uygulama kavramını açıklar.</li>
+          <li>Yaygın mobil işletim sistemlerini tanır.</li>
+          <li>Native ve cross-platform uygulama farkını açıklar.</li>
+          <li>JDK ve Android Studio'yu kurar.</li>
+          <li>Sanal cihaz oluşturur, ilk uygulamayı çalıştırır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gerekenler</h3>
+        <ul>
+          <li>Windows 64 bit bilgisayar</li>
+          <li>İnternet bağlantısı (indirmeler büyük)</li>
+          <li>Bilgisayarda yönetici yetkisi</li>
+          <li>JDK ve Android Studio kurulum dosyaları (önceden indirilmesi zaman kazandırır)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#adim-1">Mobil uygulama nedir?</a></li>
+        <li><a href="#adim-2">Mobil işletim sistemleri</a></li>
+        <li><a href="#adim-3">Native ve cross-platform</a></li>
+        <li><a href="#adim-4">Android ve kullanacağımız araçlar</a></li>
+        <li><a href="#adim-5">JDK'yı indirme</a></li>
+        <li><a href="#adim-6">Android Studio'yu indirme</a></li>
+        <li><a href="#adim-7">JDK kurulumu</a></li>
+        <li><a href="#adim-8">Android Studio kurulumu</a></li>
+        <li><a href="#adim-9">Android Studio'nun ilk açılışı</a></li>
+        <li><a href="#adim-10">Sanal cihaz oluşturma</a></li>
+        <li><a href="#adim-11">Yeni proje oluşturma</a></li>
+        <li><a href="#adim-12">Projenin hazırlanmasını bekleme</a></li>
+        <li><a href="#adim-13">Emülatörü çalıştırma</a></li>
+        <li><a href="#adim-14">Ekrandaki yazıyı değiştirme</a></li>
+        <li><a href="#adim-15">Uygulamayı çalıştırma</a></li>
+        <li><a href="#adim-16">Kapanış</a></li>
+      </ol>
+      <ul class="legend" style="margin-top:14px">
+        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
+        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Temel kavramlar</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Mobil uygulama nedir?</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulama, taşınabilir cihazlar için kodlanmış yazılımlardır.”</p>
+        <p class="say">“Taşınabilir cihaz deyince aklımıza ilk olarak şunlar gelir:”</p>
+        <ul>
+          <li>Akıllı telefonlar</li>
+          <li>Tabletler</li>
+          <li>E-kitap okuyucular</li>
+          <li>Akıllı televizyonlar</li>
+          <li>Otomobiller</li>
+          <li>Akıllı saatler</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Mobil işletim sistemleri</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Taşınabilir cihazlarda yaygın olarak kullanılan iki işletim sistemi vardır. Bunların dışında da işletim sistemleri var ama pazarda yaygın olarak Google firmasının Android işletim sistemi ya da Apple firmasının iOS işletim sistemi kullanılır.”</p>
+        <p class="say">“Android, iOS'a göre biraz daha yaygın kullanılır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>İşletim sistemi</th><th>Firma</th></tr></thead>
+          <tbody>
+            <tr><td>Android</td><td>Google</td></tr>
+            <tr><td>iOS</td><td>Apple</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Native ve cross-platform uygulama</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulama geliştirirken iki yöntem tercih edilebilir: native yani yerel uygulama ya da cross-platform yani çapraz platform uygulama.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Native (yerel) uygulama</th><th>Cross-platform (çapraz platform) uygulama</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Belirli bir işletim sistemi veya cihaz için geliştirilir. Yalnızca tasarlandığı işletim sistemi veya cihazda çalışır; farklı işletim sistemi ve cihazda çalışmaz.</td>
+              <td>Birden fazla işletim sistemi veya cihazda çalışabilecek şekilde geliştirilir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Native örnek: Android için Java veya Kotlin, iOS için Swift. Cross-platform örnek: Flutter, React Native. Bu derslerde yaptığımız (Java ile Android) native uygulamadır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Android ve bu derste kullanacağımız araçlar</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Android işletim sistemi Linux çekirdeğini kullanır ve açık kaynak kodludur. Taşınabilir cihazlarda, akıllı televizyonlarda ve oyun konsollarında yaygın olarak kullanılır.”</p>
+        <p class="say">“Bu derslerimizde Java programlama dili ile Android işletim sistemine mobil uygulamalar geliştireceğiz. Bunun için temel olarak iki program kurmamız gerekiyor: Java yazılım geliştirme kiti ve Android Studio.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Program</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td>JDK (Java Development Kit)</td><td>Java yazılım geliştirme kiti. Oracle firmasının ürünü.</td></tr>
+            <tr><td>Android Studio</td><td>Android uygulamalarını yazıp test ettiğimiz geliştirme ortamı.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · İndirme ve kurulum</h2>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>JDK'yı indirme</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Önce Java'yı kuralım. Java, Oracle firmasının bir ürünü.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Arama motoruna <span class="ui">Oracle</span> yazın, karşınıza gelen Oracle Türkiye sayfasına tıklayın.</li>
+          <li><span class="ui">Ürünler</span> menüsüne tıklayın. Aşağıdaki <span class="ui">Donanım ve Yazılım</span> bölümünde <span class="ui">Java</span>'ya tıklayın.</li>
+          <li>Sağ üst köşedeki <span class="ui">Java'yı indirin</span> düğmesine tıklayın. Java'nın son sürümü karşınıza gelir.</li>
+          <li>Kullandığınız işletim sistemini seçin: <span class="ui">Linux</span>, <span class="ui">macOS</span> veya <span class="ui">Windows</span>.</li>
+          <li>Windows 64 bit için <span class="ui">x64 Installer</span> satırındaki dosyaya tıklayıp indirin.</li>
+        </ol>
+        <p>Doğrudan bağlantı: <a href="https://www.oracle.com/java/technologies/downloads/" target="_blank" rel="noopener">oracle.com/java/technologies/downloads</a></p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Android Studio'yu indirme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Arama motoruna <span class="ui">Android Studio</span> yazın. En üstteki web sayfasına tıklayın.</li>
+          <li>Sayfadaki <span class="ui">Download Android Studio</span> düğmesine tıklayın. Bu, en son tam sürümdür (videodaki sürüm yaklaşık 900 MB).</li>
+          <li>Karşınıza sözleşme gelir. <span class="ui">I have read and agree with the above terms and conditions</span> kutusunu işaretleyin ve indirme düğmesine tıklayın.</li>
+        </ol>
+        <p>Doğrudan bağlantı: <a href="https://developer.android.com/studio" target="_blank" rel="noopener">developer.android.com/studio</a></p>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Sözleşmeyi kabul ettiğimizi ve devam edeceğimizi buraya tıklayarak bildiriyoruz. Ben hem Java'yı hem Android Studio'yu daha önce indirmiştim; şimdi kurulumlara geçelim.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Güncel Android Studio sürümlerinin dosya boyutu videodakinden büyük olabilir. Derse gelmeden önce indirmeniz zaman kazandırır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>JDK kurulumu</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">İndirilenler</span> klasörünü açın.</li>
+          <li>Java kurulum dosyasına sağ tıklayın, <span class="ui">Yönetici olarak çalıştır</span>'ı seçin.</li>
+          <li>“Bu uygulamanın cihazınızda değişiklik yapmasına izin vermek istiyor musunuz?” sorusuna <span class="ui">Evet</span> deyin.</li>
+          <li>Dosyalar açılır, karşılama ekranı gelir. <span class="ui">Next</span>'e tıklayın.</li>
+          <li>Kurulum klasörü ekranı gelir. Klasörü <span class="ui">Change...</span> düğmesiyle değiştirebilirsiniz; varsayılanı bırakıp <span class="ui">Next</span>'e tıklayın.</li>
+          <li>Dosyalar bilgisayara kopyalanır. Kurulum bitince <span class="ui">Close</span>'a tıklayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Java'nın kurulumu oldukça basit, birkaç adımda hemen bitiriyoruz. Hangi klasöre kurulacağını buradan belirleyebiliyoruz; ben buraya dokunmuyorum.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Android Studio kurulumu</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Android Studio kurulum dosyasına sağ tıklayın, <span class="ui">Yönetici olarak çalıştır</span>'ı seçin, izin sorusuna <span class="ui">Evet</span> deyin.</li>
+          <li>Kurulum dosyaları açılır, karşılama ekranı gelir. <span class="ui">Next</span>'e tıklayın.</li>
+          <li>Bileşen seçimi ekranı gelir (<span class="ui">Choose Components</span>):
+            <ul>
+              <li><span class="ui">Android Studio</span> zorunludur, zaten seçilidir.</li>
+              <li><span class="ui">Android Virtual Device</span> seçili değilse işaretleyin.</li>
+            </ul>
+            Ardından <span class="ui">Next</span>.
+          </li>
+          <li>Kurulum klasörü ekranında hiçbir şeyi değiştirmeyin, <span class="ui">Next</span>.</li>
+          <li>Başlangıç menüsü ekranında değişiklik yapmadan <span class="ui">Install</span>'a tıklayın.</li>
+          <li>Kurulum tamamlanınca (<span class="ui">Completed</span>) <span class="ui">Next</span>'e tıklayın.</li>
+          <li>Son ekranda <span class="ui">Start Android Studio</span> işaretliyken <span class="ui">Finish</span>'e tıklayın. Android Studio otomatik olarak başlar.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Büyük bir dosya olduğu için kurulum biraz uzun sürüyor.”</p>
+        <p class="say">“Android Virtual Device, yani sanal cihazımız, seçili olmayabilir. Bunu da seçili hale getirin.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>Android Studio'nun ilk açılışı</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Android Studio açılır (videoda <span class="ui">Dolphin</span> sürümü).</li>
+          <li>Android Studio'nun geliştirilmesi için Google'a kullanım bilgisi gönderilsin mi sorusu gelir. <span class="ui">Don't send</span>'e tıklayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Dolphin yani Yunus sürümü Android Studio açılmaya başladı.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not (videoda görünmüyor)</span>
+        <p>Android Studio'yu ilk kez kuruyorsanız şu ekranlar da gelir:</p>
+        <ol>
+          <li>Ayar içe aktarma sorusu gelirse <span class="ui">Do not import settings</span> → <span class="ui">OK</span>.</li>
+          <li><span class="ui">Setup Wizard</span>: <span class="ui">Next</span> → <span class="ui">Standard</span> → tema seçimi → <span class="ui">Next</span>.</li>
+          <li>Lisans sözleşmelerinin her birini seçip <span class="ui">Accept</span> → <span class="ui">Finish</span>.</li>
+          <li>SDK bileşenleri internetten indirilir. Bitmesini bekleyin.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · Sanal cihaz (emülatör)</h2>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>Sanal cihaz oluşturma</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Projemizi oluşturmadan önce, mobil uygulamamızı test edebileceğimiz emülatörü yani sanal cihazı oluşturmamız gerekiyor.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Karşılama ekranında <span class="ui">More Actions</span> düğmesine tıklayın, açılan listeden <span class="ui">Virtual Device Manager</span>'ı seçin.</li>
+          <li><span class="ui">Create device</span>'a tıklayın.</li>
+          <li>Kategorileri gösterin: <span class="ui">Phone</span> (telefon), <span class="ui">Tablet</span>, <span class="ui">Wear OS</span> (giyilebilir cihaz), <span class="ui">TV</span>, <span class="ui">Automotive</span> (otomobil).</li>
+          <li><span class="ui">Phone</span> kategorisinden 5.4 inç ekranlı dikey bir telefon seçin (<span class="ui">5.4" FWVGA</span>) → <span class="ui">Next</span>.</li>
+          <li>Kullanılacak işletim sistemi (sistem imajı) seçilir. <span class="ui">Marshmallow</span>'u seçin.
+            <ul>
+              <li>Yanında indirme işareti yoksa daha önce indirilmiştir.</li>
+              <li>İndirme işareti varsa ona tıklayarak indirin.</li>
+            </ul>
+            Ardından <span class="ui">Next</span>.
+          </li>
+          <li>İsterseniz <span class="ui">AVD Name</span> alanından sanal cihaza isim verin. <span class="ui">Startup orientation</span> ile dikey/yatay seçebilirsiniz. Diğer ayarlar <span class="ui">Show Advanced Settings</span> altındadır.</li>
+          <li><span class="ui">Finish</span>'e tıklayın. Sanal cihaz oluşturuldu; pencereyi kapatın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Biz cep telefonu için uygulama geliştireceğiz. Burada çeşitli cep telefonu modelleri var.”</p>
+        <p class="say">“Bundan sonra projemizi oluşturacağız ve projemizin sanal cihazda çalışıp çalışmadığını kontrol edeceğiz.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 4 ===================== -->
+    <h2>Bölüm 4 · İlk proje ve ilk uygulama</h2>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>Yeni proje oluşturma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Karşılama ekranında <span class="ui">New Project</span>'e tıklayın.</li>
+          <li><span class="ui">Empty Activity</span>'yi seçin → <span class="ui">Next</span>.</li>
+          <li><span class="ui">Name</span>: uygulamaya isim verin (videoda <span class="ui">My Application</span>).</li>
+          <li><span class="ui">Language</span>: <span class="ui">Java</span> seçili olsun.</li>
+          <li><span class="ui">Minimum SDK</span>: <span class="ui">API 21: Android 5.0 (Lollipop)</span> seçin. Altında uygulamanın yaklaşık %98,8 cihazda çalışacağı yazar.</li>
+          <li><span class="ui">Finish</span>'e tıklayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Activity konusunu ilerleyen derslerde detaylı olarak anlatacağız. C# biliyorsanız Activity'yi oradaki form, yani bir ekran olarak düşünebilirsiniz.”</p>
+        <p class="say">“Language kısmında Java seçili olmasına dikkat edin. Burada Java ve Kotlin olmak üzere iki seçenek var.”</p>
+        <p class="say">“Minimum SDK'yı yükseltebilirsiniz. Örneğin API 28: Android 9.0 seçersem kullanabileceğim özellikler artar ama uygulamamın çalışacağı cihaz sayısı azalır. API, Application Programming Interface yani uygulama programlama arayüzü demektir.”</p>
+        <p class="say">“Biz burada Android 5.0'ı seçelim ve cihazların %98,8'inde çalışabilecek bir uygulama geliştirelim.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Minimum SDK</th><th>Kullanılabilecek özellik</th><th>Çalışacağı cihaz sayısı</th></tr></thead>
+          <tbody>
+            <tr><td>Düşük (ör. API 21: Android 5.0)</td><td>Daha az</td><td>Daha fazla</td></tr>
+            <tr><td>Yüksek (ör. API 28: Android 9.0)</td><td>Daha fazla</td><td>Daha az</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not · Güncel Android Studio sürümleri</span>
+        <p>Video Dolphin sürümüyle çekildi. Yeni sürümlerde şu farklar var:</p>
+        <ul>
+          <li>Java ile proje için <span class="ui">Empty Activity</span> yerine <span class="ui">Empty Views Activity</span>'yi seçin. Yeni sürümlerdeki <span class="ui">Empty Activity</span> yalnızca Kotlin (Jetpack Compose) ile çalışır, Java seçeneği sunmaz.</li>
+          <li><span class="ui">Build configuration language</span> alanı çıkarsa varsayılanı bırakın.</li>
+          <li>Cihaz yüzdeleri sürüme göre değişir. Minimum SDK ile ilgili derleme hatası alırsanız daha yüksek bir API (ör. API 24) seçin.</li>
+          <li>Emülatörün Android sürümü, projenin Minimum SDK değerine eşit veya ondan yüksek olmalıdır; değilse uygulama emülatöre yüklenmez.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>Projenin hazırlanmasını bekleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Bileşenler yüklenir. Alt kısımdaki durum çubuğunu gösterin: indeksleme yapılıyor, dosyalar oluşturuluyor, Gradle dosyaları indiriliyor.</li>
+          <li>Yeniliklerle ilgili bir bilgi paneli açılır (<span class="ui">What's New in Dolphin</span>). İnceleyip kapatabilirsiniz.</li>
+          <li>Üst araç çubuğundaki yeşil <span class="ui">Run ▶</span> düğmesinin aktif olmasını bekleyin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Aşağı kısma dikkat edin: indeksleme yapıyor, dosyaların oluşturulmasını sağlıyor, çeşitli dosyaları indiriyor. İlk çalıştırmada bu biraz zaman alabiliyor, bitmesini bekliyoruz.”</p>
+        <p class="say">“Proje oluşturulup bittikten sonra buradaki çalıştır düğmesi yeşil olacak.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-13">
+      <div class="step-head"><span class="step-num">13</span><h3>Emülatörü çalıştırma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağdaki <span class="ui">Device Manager</span> panelinde oluşturduğunuz sanal cihazın yanındaki <span class="ui">▶</span> (Launch) düğmesine tıklayın.</li>
+          <li>Emülatör, Android Studio içindeki küçük pencerede açılır. Durum çubuğundan açılışı takip edin.</li>
+          <li>Açıldıktan sonra emülatör panelinin ayarlarından <span class="ui">View Mode → Window</span>'u seçip ayrı pencerede büyütün.</li>
+          <li>Emülatörde çıkan bilgi ekranında <span class="ui">Got it</span> (Anladım) düğmesine tıklayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Önce sanal cihazımızı çalıştıralım, ardından uygulamamızı çalıştıracağız.”</p>
+        <p class="say">“Burada uygulamalarımızı test edebileceğimiz sanal bir cihazımız var.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-14">
+      <div class="step-head"><span class="step-num">14</span><h3>İlk uygulama: ekrandaki yazıyı değiştirme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">activity_main.xml</span> dosyasını açın (<span class="ui">app → res → layout → activity_main.xml</span>). <span class="ui">MainActivity.java</span> dosyası da açıktır; bu kodları ilerleyen derslerde anlatacağız.</li>
+          <li>Kullanmayacağınız panelleri kapatın. Sağ üstten yalnızca <span class="ui">Design</span> görünümünü seçin.</li>
+          <li>Ekranın ortasındaki <span class="ui">Hello World!</span> yazısına (TextView) tıklayarak seçin.</li>
+          <li>Sağdaki <span class="ui">Attributes</span> panelinde <span class="ui">text</span> özelliğine <span class="ui">İbrahim Bilgin</span> yazın ve <kbd>Enter</kbd>'a basın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Buradaki TextView'deki yazıyı İbrahim Bilgin şeklinde değiştireceğim.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Örnekte kendi adınızı ya da öğrencilerin adını yazabilirsiniz.</p>
+      </div>
+
+      <p class="code-title">app/src/main/res/layout/activity_main.xml (değişiklikten sonra, Code görünümü)</p>
+<pre><code><span class="t">&lt;?xml</span> <span class="a">version</span>=<span class="v">"1.0"</span> <span class="a">encoding</span>=<span class="v">"utf-8"</span><span class="t">?&gt;</span>
+<span class="t">&lt;androidx.constraintlayout.widget.ConstraintLayout</span> <span class="a">xmlns:android</span>=<span class="v">"http://schemas.android.com/apk/res/android"</span>
+    <span class="a">xmlns:app</span>=<span class="v">"http://schemas.android.com/apk/res-auto"</span>
+    <span class="a">xmlns:tools</span>=<span class="v">"http://schemas.android.com/tools"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"match_parent"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"match_parent"</span>
+    <span class="a">tools:context</span>=<span class="v">".MainActivity"</span><span class="t">&gt;</span>
+
+    <span class="t">&lt;TextView</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="hl"><span class="a">android:text</span>=<span class="v">"İbrahim Bilgin"</span></span>
+        <span class="a">app:layout_constraintBottom_toBottomOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span>
+
+<span class="t">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</span></code></pre>
+      <p>Değişen tek satır vurgulu satırdır: <code class="inline">android:text="Hello World!"</code> → <code class="inline">android:text="İbrahim Bilgin"</code></p>
+
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yazının yanında sarı bir uyarı işareti görebilirsiniz (“Hardcoded string”). Bu bir hata değildir, uygulama çalışır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-15">
+      <div class="step-head"><span class="step-num">15</span><h3>Uygulamayı çalıştırma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Üst araç çubuğundaki cihaz listesinde sanal cihazınızın seçili olduğunu gösterin.</li>
+          <li>Yeşil üçgene (<span class="ui">Run 'app'</span>) tıklayın. Kısayol: <kbd>Shift</kbd> + <kbd>F10</kbd>.</li>
+          <li>Emülatör penceresini açın. Durum çubuğunu takip edin: proje derleniyor, emülatöre yükleniyor, çalıştırılıyor.</li>
+          <li>Emülatör ekranında <span class="ui">İbrahim Bilgin</span> yazısı görünür.</li>
+          <li>Uygulamayı kapatın. Uygulamalar listesini açıp <span class="ui">My Application</span> adıyla yer aldığını gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Uygulamamız derlenip sanal cihazda çalıştırılacak. Her şeyi doğru yaptıysak ilk uygulamamız ekranda İbrahim Bilgin yazısını gösterecek.”</p>
+        <p class="say">“Uygulamamız çalıştı. İlk uygulamamızı ekranda görmüş olduk. Uygulamalara baktığımızda My Application şeklinde uygulamamızın yüklendiğini görüyoruz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-16">
+      <div class="step-head"><span class="step-num">16</span><h3>Kapanış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu derste mobil uygulama kavramını, mobil işletim sistemlerini ve native ile cross-platform farkını öğrendik. Java ve Android Studio'yu kurduk, sanal cihaz oluşturduk ve ilk uygulamamızı çalıştırdık.”</p>
+        <p class="say">“Activity ve proje dosyalarını sonraki derslerimizde detaylı anlatacağız. Sonraki derslerimizde görüşmek üzere.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== EKLER ===================== -->
+    <h2>Olası sorunlar</h2>
+    <div class="block ek">
+      <span class="tag ek">Ek bilgi</span>
+      <ul>
+        <li><strong>Emülatör açılmıyor veya çok yavaş:</strong> BIOS/UEFI'de sanallaştırma (Intel VT-x ya da AMD-V/SVM) açık olmalı.</li>
+        <li><strong>İlk derleme çok uzun sürüyor:</strong> İlk projede Gradle ve kütüphaneler internetten indirilir. Normaldir; bağlantının açık olduğundan emin olun.</li>
+        <li><strong>Proje yolu uyarısı:</strong> Proje klasörünün yolunda Türkçe karakter (ç, ğ, ı, ö, ş, ü) olmaması sorunları önler. Örneğin <code class="inline">C:\AndroidProjeler\</code> gibi bir klasör kullanın.</li>
+        <li><strong>Uygulama emülatöre yüklenmiyor:</strong> Emülatörün Android sürümü projenin Minimum SDK değerinden düşük olabilir. Daha yeni sistem imajıyla bir sanal cihaz oluşturun.</li>
+      </ul>
+    </div>
+
+    <h2>Tekrar soruları</h2>
+    <details>
+      <summary>1. Mobil uygulama nedir?</summary>
+      <p>Taşınabilir cihazlar için kodlanmış yazılımlardır.</p>
+    </details>
+    <details>
+      <summary>2. Taşınabilir cihazlara örnek veriniz.</summary>
+      <p>Akıllı telefon, tablet, e-kitap okuyucu, akıllı televizyon, otomobil, akıllı saat.</p>
+    </details>
+    <details>
+      <summary>3. Yaygın kullanılan iki mobil işletim sistemi ve firmaları nelerdir?</summary>
+      <p>Android (Google) ve iOS (Apple).</p>
+    </details>
+    <details>
+      <summary>4. Native ve cross-platform uygulama arasındaki fark nedir?</summary>
+      <p>Native uygulama belirli bir işletim sistemi veya cihaz için geliştirilir ve yalnızca orada çalışır. Cross-platform uygulama birden fazla işletim sistemi veya cihazda çalışacak şekilde geliştirilir.</p>
+    </details>
+    <details>
+      <summary>5. Android hangi çekirdeği kullanır?</summary>
+      <p>Linux çekirdeğini kullanır ve açık kaynak kodludur.</p>
+    </details>
+    <details>
+      <summary>6. Java ile Android uygulaması geliştirmek için hangi iki programı kurduk?</summary>
+      <p>Java yazılım geliştirme kiti (JDK) ve Android Studio.</p>
+    </details>
+    <details>
+      <summary>7. Emülatör nedir, ne işe yarar?</summary>
+      <p>Sanal cihazdır. Geliştirdiğimiz mobil uygulamayı bilgisayarda test etmemizi sağlar.</p>
+    </details>
+    <details>
+      <summary>8. Minimum SDK değerini yükseltmenin etkisi nedir?</summary>
+      <p>Kullanılabilecek özellikler artar, uygulamanın çalışacağı cihaz sayısı azalır.</p>
+    </details>
+    <details>
+      <summary>9. API kısaltmasının açılımı nedir?</summary>
+      <p>Application Programming Interface (uygulama programlama arayüzü).</p>
+    </details>
+
+    <nav class="pager">
+      <a class="btn" href="../index.html">← Tüm dersler</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 2 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 1</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
