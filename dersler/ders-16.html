@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 16 · Mantıksal Operatörler</title>
+  <meta name="description" content="Eğitmen rehberi: İki veya daha fazla karşılaştırmayı birlikte değerlendiren &amp;&amp;, || ve ! operatörleri ve doğruluk tabloları.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 16 · Eğitmen rehberi</p>
+    <h1>Mantıksal Operatörler: ve (&&), veya (||), değil (!)</h1>
+    <p class="lead">İki veya daha fazla karşılaştırmayı birlikte değerlendiren &&, || ve ! operatörleri ve doğruluk tabloları. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/B3BvSUuEu0w" title="Ders 16 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=B3BvSUuEu0w&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=16" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>&& (ve) operatörünün sonucunu bulur.</li>
+          <li>|| (veya) operatörünün sonucunu bulur.</li>
+          <li>! (değil) ile bir sonucun tersini alır.</li>
+          <li>Doğruluk tablosunu kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 15'teki x = 15, y = 8 kodunu aç.</li>
+          <li>Doğruluk tablosunu tahtaya çiz.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Mantıksal operatörler</a></li>
+        <li><a href="#adim-2">&& örnekleri</a></li>
+        <li><a href="#adim-3">|| örnekleri</a></li>
+        <li><a href="#adim-4">Değil (!) ve doğruluk tablosu</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Okul kantinine girmek için “öğrenci kartı VE maske” gerekiyor; kütüphaneye girmek için “öğrenci kartı VEYA öğretmen kartı” yeterli. Hangisi daha zor?”</p>
+        <details><summary>Beklenen cevap</summary><p>VE daha zordur: iki şart birlikte sağlanmalı. VEYA'da birinin sağlanması yeter. Java'da bunlar && ve || operatörleridir.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · ve (&&)</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Mantıksal operatörler</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mantıksal operatörler iki veya daha fazla karşılaştırma işlemini aynı anda değerlendirmek için kullanılır. Sonuç yine true ya da false şeklinde boolean bir değerdir.”</p>
+        <p class="say">“Temel olarak üç mantıksal operatörümüz var: ve (and), veya (or) ve değil (not).”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Operatör</th><th>Adı</th><th>Ne zaman true?</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">&amp;&amp;</code></td><td>ve (and)</td><td>İki karşılaştırma da true ise</td></tr>
+<tr><td><code class="inline">||</code></td><td>veya (or)</td><td>En az biri true ise</td></tr>
+<tr><td><code class="inline">!</code></td><td>değil (not)</td><td>Sonucu tersine çevirir</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>&& örnekleri</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">int x = 15;</code> ve <code class="inline">int y = 8;</code> olduğunu kontrol et.</li>
+          <li>Koddaki üç && satırını yaz. <code class="inline">&amp;</code> işaretine ampersand denir: <kbd>Shift</kbd>+<kbd>6</kbd>.</li>
+          <li>Her satırı yazmadan önce sınıfa sonucu sor, sonra çalıştır.<span class="sonuc">true, false, false</span></li>
+        </ol>
+      </div>
+      <p class="code-title">ve (&&)</p>
+<pre><code>int x = 15;
+int y = 8;
+
+System.out.println(x == 15 &amp;&amp; y == 8);   // true  &amp;&amp; true  = true
+System.out.println(x == 10 &amp;&amp; y == 8);   // false &amp;&amp; true  = false
+System.out.println(x == 15 &amp;&amp; y == 7);   // true  &amp;&amp; false = false</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ve işleminde iki şartın da aynı anda true olması gerekir. Karşılaştırmalardan biri ya da ikisi false ise sonuç false olur.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Giriş ekranı: “kullanıcı adı doğru <strong>&&</strong> şifre doğru” ise giriş yapılır. İkisinden biri yanlışsa giriş olmaz. (Ders 21'de bunu kodlayacağız.)</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · veya (||) ve değil (!)</h2>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>|| örnekleri</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">|</code> işaretine dik çizgi (pipe) denir: Türkçe klavyede <kbd>AltGr</kbd>+<kbd>-</kbd> (ya da <kbd>AltGr</kbd>+<kbd><</kbd>).</li>
+          <li>Koddaki dört || satırını yaz, her birini önce tahmin ettirip sonra çalıştır.<span class="sonuc">true, true, true, false</span></li>
+        </ol>
+      </div>
+      <p class="code-title">veya (||)</p>
+<pre><code>System.out.println(x == 15 || y == 8);   // true  || true  = true
+System.out.println(x == 10 || y == 8);   // false || true  = true
+System.out.println(x == 15 || y == 7);   // true  || false = true
+System.out.println(x == 10 || y == 7);   // false || false = false</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Veya işleminde karşılaştırmalardan en az biri true ise sonuç true olur. Sonucun false olması için iki karşılaştırmanın da false olması gerekir.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir sinema uygulaması “öğrenci || 65 yaş üstü” olana indirim veriyor. 70 yaşında, öğrenci olmayan biri indirim alır mı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Evet. || için bir şartın true olması yeter.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Değil (!) ve doğruluk tablosu</h3><span class="sure">8 dk</span></div>
+      <p class="code-title">değil (!)</p>
+<pre><code>System.out.println(!true);    // false
+System.out.println(!false);   // true</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Değilini alma operatörü ünlem işaretidir. true'nun değili false, false'un değili true'dur.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>A</th><th>B</th><th>A && B</th><th>A || B</th><th>!A</th></tr></thead>
+          <tbody>
+<tr><td>true</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+<tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr>
+<tr><td>false</td><td>true</td><td>false</td><td>true</td><td>true</td></tr>
+<tr><td>false</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“x = 15, y = 8 iken !(x > y) sonucu nedir?”</p>
+        <details><summary>Beklenen cevap</summary><p>x > y true'dur; değili false olur.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“En az iki karşılaştırmayı aynı anda değerlendirmek için ve, veya, değil gibi mantıksal operatörleri kullanıyoruz. if komutlarında bunları sıklıkla kullanacağız.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>true && false sonucu nedir?</li>
+          <li>true || false sonucu nedir?</li>
+          <li>!true sonucu nedir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. false · 2. true · 3. false</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. Mantıksal operatörler ne işe yarar?</summary><p>İki veya daha fazla karşılaştırmayı birlikte değerlendirir.</p></details>
+    <details><summary>2. && ne zaman true verir?</summary><p>İki karşılaştırma da true ise.</p></details>
+    <details><summary>3. || ne zaman false verir?</summary><p>İki karşılaştırma da false ise.</p></details>
+    <details><summary>4. ! operatörü ne yapar?</summary><p>Sonucun tersini (değilini) alır.</p></details>
+    <details><summary>5. x = 15, y = 8 iken (x == 15 && y == 7) sonucu nedir?</summary><p>false</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-15.html">← Ders 15</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 17 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 16 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

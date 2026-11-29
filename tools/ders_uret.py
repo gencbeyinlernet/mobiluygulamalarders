@@ -222,6 +222,9 @@ def sayfa(D, toplam):
 
 
 def yukle(path):
+    d = os.path.dirname(os.path.abspath(path))
+    if d not in sys.path:
+        sys.path.insert(0, d)
     spec = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)

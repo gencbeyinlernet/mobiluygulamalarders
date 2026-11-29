@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 12 · Java ve Değişkenler</title>
+  <meta name="description" content="Eğitmen rehberi: Java sınıfı ve main metodu, ekrana yazdırma (System.out.println), değişken tanımlama ve isimlendirme, tam sayı veri tipleri (byte, short, int, long, char).">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 12 · Eğitmen rehberi</p>
+    <h1>Java Programlama: Ekrana Yazdırma ve Değişkenler</h1>
+    <p class="lead">Java sınıfı ve main metodu, ekrana yazdırma (System.out.println), değişken tanımlama ve isimlendirme, tam sayı veri tipleri (byte, short, int, long, char). Toplam süre: yaklaşık 2 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/PM8xv6zF-uE" title="Ders 12 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=PM8xv6zF-uE&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=12" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Java sınıfı oluşturup main metodunu yazar.</li>
+          <li>System.out.println ile ekrana yazdırır.</li>
+          <li>Değişken tanımlar ve değer atar.</li>
+          <li>Tam sayı veri tiplerini ve aralıklarını söyler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Android Studio'da yeni bir proje aç ve bir Java sınıfının çalıştığını önceden dene.</li>
+          <li>Veri tipleri tablosunu tahtaya yaz ya da yansıt.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Giriş</a></li>
+        <li><a href="#adim-2">Java sınıfı oluşturma</a></li>
+        <li><a href="#adim-3">main metodu ve ekrana yazdırma</a></li>
+        <li><a href="#adim-4">Değişken nedir, neden farklı tipler var?</a></li>
+        <li><a href="#adim-5">String değişken tanımlama</a></li>
+        <li><a href="#adim-6">Atama ve isimlendirme kuralları</a></li>
+        <li><a href="#adim-7">Tam sayı veri tipleri</a></li>
+        <li><a href="#adim-8">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir oyunda puanınız, can sayınız, oyuncu adınız sürekli değişiyor. Bilgisayar bu bilgileri nerede saklıyor olabilir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hafızadaki adlandırılmış kutularda: değişkenlerde. puan, can, oyuncuAdi gibi isimler verilir; değerleri oyun boyunca değişir. Bugün ilk değişkenlerimizi tanımlayacağız.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · İlk Java programı</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Şu ana kadar yerleşimleri, görünümleri, aktiviteyi ve yaşam döngüsünü gördük. Bu dersimizden itibaren Java programlamayı, komut yapısını ve değişkenleri incelemeye başlayacağız.”</p>
+        <p class="say">“Hatırlarsanız bir mobil uygulamada iki dosya vardı: MainActivity.java, Java kodlarımızın bulunduğu yer; activity_main.xml, ekran görünümüyle ilgili düzenlemelerin yapıldığı yer.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Java sınıfı oluşturma</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Activity</span> (yeni sürümlerde <span class="ui">Empty Views Activity</span>) → <span class="ui">Next</span>; <span class="ui">Language: Java</span>, <span class="ui">Minimum SDK: API 21</span> → <span class="ui">Finish</span>.<span class="sonuc">Proje oluşur; sol panelde dosyalar görünür.</span></li>
+          <li>Sol panelde <span class="ui">app → java</span> altındaki paket klasörüne (ör. <span class="ui">com.example.myapplication</span>, ilk sıradaki) <strong>sağ tıkla</strong> → <span class="ui">New</span> → <span class="ui">Java Class</span>.<span class="konum">Ana haritada 5</span><span class="sonuc">Sınıf adı soran küçük pencere açılır; altta <span class="ui">Class</span> seçili olmalı.</span></li>
+          <li>Ad olarak Türkçe karakter kullanmadan bir isim yaz (ör. <code class="inline">JavaEgitim</code>) → <kbd>Enter</kbd>.<span class="sonuc"><code class="inline">public class JavaEgitim { }</code> içeren dosya açılır.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“public class JavaEgitim diye, her yerden ulaşılabilir, yani public erişim belirleyicisine sahip bir sınıf tanımlamış olduk.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">İpucu</span>
+        <p>Kodları sınıfa büyük göstermek için: <span class="ui">View → Appearance → Enter Presentation Mode</span>. Çıkmak için aynı menüden <span class="ui">Exit Presentation Mode</span>.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>main metodu ve ekrana yazdırma</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Süslü parantezlerin içine tıkla, küçük harflerle <code class="inline">main</code> yaz, <kbd>Tab</kbd>.<span class="sonuc"><code class="inline">public static void main(String[] args) { }</code> metodu otomatik oluşur.</span></li>
+          <li>main'in içine <code class="inline">sout</code> yaz, <kbd>Tab</kbd>.<span class="sonuc"><code class="inline">System.out.println();</code> komutu oluşur.</span></li>
+          <li>Parantez içine <code class="inline">"Merhaba Java severler"</code> yaz.</li>
+          <li>Sol paneldeki sınıf dosyasına sağ tıkla → <span class="ui">Run 'JavaEgitim.main()'</span> ya da kod satırının solundaki yeşil <span class="ui">▶</span> simgesine tıkla. Videoda <span class="ui">Run ... with Coverage</span> seçiliyor; o da olur.<span class="sonuc">Alttaki <span class="ui">Run</span> panelinde çıktı görünür.</span></li>
+          <li>Alt satıra yine <code class="inline">sout</code> + <kbd>Tab</kbd>, içine <code class="inline">"Mobil uygulamalar dersi"</code> yaz ve tekrar çalıştır.<span class="sonuc">İki yazı alt alta görünür.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">JavaEgitim.java</p>
+<pre><code>public class JavaEgitim {
+    public static void main(String[] args) {
+        System.out.println("Merhaba Java severler");
+        System.out.println("Mobil uygulamalar dersi");
+    }
+}</code></pre>
+      <p class="code-title">Çıktı</p>
+<pre><code>Merhaba Java severler
+Mobil uygulamalar dersi</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“main metodu programın başlayıp bittiği yerdir. Programlama öğrenirken ilk öğrenilen komut ekrana yazı yazdırmaktır. sout yazıp Tab'a basınca System.out.println komutu oluşuyor.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Bu derslerde kodlar telefonda değil, bilgisayarda çalışan sade bir Java programı olarak denenir; çıktı altta <span class="ui">Run</span> panelinde görünür. Android Studio sürümünüzde main çalışmazsa aynı kodu bir çevrim içi Java derleyicisinde (ör. “online java compiler”) deneyebilirsiniz.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“println'daki “ln” ne işe yarıyor olabilir? Bir de “print” var.”</p>
+        <details><summary>Beklenen cevap</summary><p>ln (line) yazdıktan sonra alt satıra geçer. System.out.print ise alt satıra geçmez; sonraki yazı aynı satıra eklenir. İki satırı print ile yazıp farkı göster.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Değişkenler</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Değişken nedir, neden farklı tipler var?</h3><span class="sure">5 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Programlama dilinde ekrana yazdırmadan sonra öğrenilecek ikinci şey değişkenlerdir: değişken tanımlamak ve değişkenlere değer atamak.”</p>
+        <p class="say">“Kullanıcının gireceği bilgileri ve hesaplamaların sonuçlarını önceden bilemeyiz; bu yüzden bu verilerin yerine isim kullanırız. Bunlara değişken diyoruz.”</p>
+        <p class="say">“Neden farklı değişken tipleri var? Tamamen hafıza kullanımıyla ilgili. byte, short, int, long hepsi tam sayı ama hafızada kapladıkları alan farklı. Hafızayı verimli kullanmak için farklı tipler var.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bir oyunda: oyuncu adı (metin → String), seviye (küçük tam sayı → byte/int), toplam puan (büyük tam sayı → int/long). Her bilgi uygun kutuya konur.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>String değişken tanımlama</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>main'in içindeki satırları sil.</li>
+          <li>Şunu yaz: <code class="inline">String isim = "İbrahim Bilgin";</code> (S büyük harf).</li>
+          <li>Altına <code class="inline">sout</code> + <kbd>Tab</kbd> → içine tırnaksız <code class="inline">isim</code> yaz.</li>
+          <li>Altına bir <code class="inline">sout</code> daha → içine tırnaklı <code class="inline">"isim"</code> yaz.</li>
+          <li>Çalıştır.<span class="sonuc">İlk satırda “İbrahim Bilgin”, ikinci satırda “isim” yazar.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">Değişken tanımlama</p>
+<pre><code>String isim = "İbrahim Bilgin";
+System.out.println(isim);     // değişkenin değeri: İbrahim Bilgin
+System.out.println("isim");   // tırnak içi metin: isim</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Önce değişkenin tipi (String), yanında değişkenin adı (isim), eşittirden sonra değeri (İbrahim Bilgin) yazılır. Java'da her komuttan sonra noktalı virgül koymayı unutmuyoruz; komutun bittiği anlamına gelir.”</p>
+        <p class="say">“Tırnaksız isim değişkenin değerini, tırnaklı "isim" ise yazının kendisini yazdırır.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“System.out.println("isim") ile System.out.println(isim) neden farklı sonuç verir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Tırnak içindeki her şey düz metindir. Tırnaksız yazılan isim ise değişkenin adıdır; Java onun içindeki değeri yazdırır.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Atama ve isimlendirme kuralları</h3><span class="sure">6 dk</span></div>
+      <p class="code-title">Önce tanımla, sonra ata</p>
+<pre><code>String isim;
+isim = "İbrahim Bilgin";</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Değişkeni tanımladıktan sonra istediğimiz yerde değer atayabiliriz. Eşittir işareti atama yapar: sağdaki değer soldaki değişkene atanır. Bir değişken en son hangi değer atandıysa onu taşır.”</p>
+        <p class="say">“Karşılaştırma için kullanılan çift eşittiri (==) ilerleyen derslerde göreceğiz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kural</th><th>Yanlış</th><th>Doğru</th></tr></thead>
+          <tbody>
+<tr><td>Sayı ile başlamaz</td><td><code class="inline">1sayi</code></td><td><code class="inline">sayi1</code></td></tr>
+<tr><td>Boşluk içermez</td><td><code class="inline">soy isim</code></td><td><code class="inline">soyIsim</code></td></tr>
+<tr><td>Alt çizgi ($ hariç) dışında özel karakter içermez</td><td><code class="inline">not-1</code></td><td><code class="inline">not_1</code></td></tr>
+<tr><td>Türkçe karakter kullanılmaz</td><td><code class="inline">öğrenci</code></td><td><code class="inline">ogrenci</code></td></tr>
+<tr><td>Java'nın özel kelimeleri kullanılmaz</td><td><code class="inline">int</code></td><td><code class="inline">sayi</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Şu isimlerden hangileri geçersiz: yas, 2ders, ogrenci_no, class, ad soyad?”</p>
+        <details><summary>Beklenen cevap</summary><p>Geçersiz: 2ders (sayıyla başlıyor), class (Java'nın özel kelimesi), ad soyad (boşluk var).</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Tam sayı veri tipleri</h3><span class="sure">12 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Değişkenleri iki gruba ayırabiliriz: ilkel (primitive) tipler ve referans tipleri. Sınıf, arayüz ve String referans tiplerdir.”</p>
+        <p class="say">“İlkel tiplerden tam sayı tipleri byte, short, int, long ve char'dır. Farkları hafızada kapladıkları alandır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tip</th><th>Hafıza</th><th>Aralık</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">byte</code></td><td>1 bayt</td><td>-128 … 127</td></tr>
+<tr><td><code class="inline">short</code></td><td>2 bayt</td><td>-32.768 … 32.767</td></tr>
+<tr><td><code class="inline">int</code></td><td>4 bayt</td><td>-2.147.483.648 … 2.147.483.647</td></tr>
+<tr><td><code class="inline">long</code></td><td>8 bayt</td><td>-9.223.372.036.854.775.808 … 9.223.372.036.854.775.807</td></tr>
+<tr><td><code class="inline">char</code></td><td>2 bayt</td><td>0 … 65.535 (tek karakter)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda byte için “-127 ile 127” deniyor; doğrusu <strong>-128 ile 127</strong>'dir.</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">byte sayi1 = 127;</code> yaz. Sonra değeri <code class="inline">128</code> yap.<span class="sonuc">128 kırmızı çizilir: aralık aşıldı. Geri 127 yap.</span></li>
+          <li><code class="inline">short sayi2 = 32767;</code>, <code class="inline">int sayi3 = 2147483647;</code>, <code class="inline">long sayi4 = 9223372036854775807L;</code> yaz.<span class="sonuc">long değerin sonundaki L harfi zorunludur.</span></li>
+          <li><code class="inline">char sayi5 = 'A';</code> yaz (tek tırnak).</li>
+          <li><code class="inline">System.out.println(sayi5);</code> → çalıştır.<span class="sonuc">A yazar.</span></li>
+          <li>Satırı <code class="inline">System.out.println(sayi5 + 1);</code> yap → çalıştır.<span class="sonuc">66 yazar.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">Tam sayı tipleri</p>
+<pre><code>byte sayi1 = 127;
+short sayi2 = 32767;
+int sayi3 = 2147483647;
+long sayi4 = 9223372036854775807L;
+char sayi5 = 'A';
+
+System.out.println(sayi5);       // A
+System.out.println(sayi5 + 1);   // 66</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“char tek bir karakter alır ve tek tırnakla yazılır. Her karakterin bir ASCII kodu vardır ve bu kod bir tam sayıdır. Büyük A'nın kodu 65'tir; 1 eklediğimizde 66 sonucunu görürüz.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“'A' + 1 neden B değil de 66 yazdı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Toplama işlemi karakterin sayı karşılığıyla (65) yapılır, sonuç sayı olarak yazılır. B görmek için sonucu tekrar char'a çevirmek gerekir: (char)(sayi5 + 1).</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Instagram'daki beğeni sayısı int ile tutulabilir. Ama dünya nüfusu (8 milyardan fazla) int'e sığmaz (en fazla ~2,1 milyar); long gerekir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Java kodlamaya başladık; ekrana yazdırmayı ve tam sayı değişkenlerini gördük. Bir sonraki dersimizde görüşmek üzere.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Ekrana yazı yazdıran komut nedir?</li>
+          <li>Java'da her komut hangi işaretle biter?</li>
+          <li>Tek bir karakter tutan veri tipi hangisidir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. System.out.println() · 2. Noktalı virgül (;) · 3. char</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. main metodu ne işe yarar?</summary><p>Programın başlayıp bittiği yerdir.</p></details>
+    <details><summary>2. sout kısayolu neyi oluşturur?</summary><p>System.out.println();</p></details>
+    <details><summary>3. Değişken tanımlarken sıra nedir?</summary><p>Tip, ad, = değer, ;</p></details>
+    <details><summary>4. Eşittir (=) işareti ne yapar?</summary><p>Sağdaki değeri soldaki değişkene atar.</p></details>
+    <details><summary>5. Değişken isimlendirme kuralları nelerdir?</summary><p>Sayıyla başlamaz, boşluk ve özel karakter içermez ($ ve _ hariç), Türkçe karakter ve Java kelimeleri kullanılmaz.</p></details>
+    <details><summary>6. Tam sayı veri tipleri nelerdir?</summary><p>byte, short, int, long, char.</p></details>
+    <details><summary>7. byte'ın aralığı nedir?</summary><p>-128 ile 127.</p></details>
+    <details><summary>8. long değerin sonuna neden L yazılır?</summary><p>Sayının long olduğunu belirtmek için; büyük sayılarda zorunludur.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-11.html">← Ders 11</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 13 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 12 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

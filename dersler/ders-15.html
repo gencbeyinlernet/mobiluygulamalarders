@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 15 · Atama ve Karşılaştırma Operatörleri</title>
+  <meta name="description" content="Eğitmen rehberi: =, +=, -=, *=, /=, %= atama operatörleri ve ==, !=, &gt;, &lt;, &gt;=, &lt;= karşılaştırma operatörleri.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 15 · Eğitmen rehberi</p>
+    <h1>Atama ve Karşılaştırma Operatörleri</h1>
+    <p class="lead">=, +=, -=, *=, /=, %= atama operatörleri ve ==, !=, >, <, >=, <= karşılaştırma operatörleri. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/playlist?list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW" target="_blank" rel="noopener">oynatma listesindeki 15. video</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Atama operatörlerini kısa ve uzun hâliyle yazar.</li>
+          <li>Bir değişkenin değerinin adım adım nasıl değiştiğini izler.</li>
+          <li>Karşılaştırma operatörlerinin true/false sonucunu tahmin eder.</li>
+          <li>= ile == farkını açıklar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Java sınıfını aç.</li>
+          <li>“x = 15” tablosunu (3. adım) tahtaya boş olarak çiz; öğrenciler sonuçları doldursun.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Basit atama (=)</a></li>
+        <li><a href="#adim-2">Kısaltılmış atama operatörleri</a></li>
+        <li><a href="#adim-3">Hepsi bir arada: x = 15</a></li>
+        <li><a href="#adim-4">Karşılaştırma ve boolean sonuç</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kumbaranızda 15 lira var. 3 lira attınız, 2 lira harcadınız, sonra paranız ikiye katlandı. Kaç liranız oldu?”</p>
+        <details><summary>Beklenen cevap</summary><p>15 + 3 = 18, 18 − 2 = 16, 16 × 2 = 32 lira. Bilgisayar da her adımda değişkenin değerini günceller; bugün bunu kısa yazmanın yolunu (+=, -=, *=) göreceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Atama operatörleri</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Basit atama (=)</h3><span class="sure">5 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Değişkenlere değer atamak için atama operatörleri kullanılır: eşittir, artı eşittir, eksi eşittir, çarpı eşittir, bölü eşittir ve mod eşittir. En çok kullanılan eşittir operatörüdür.”</p>
+        <p class="say">“Eşittir basit atama operatörüdür: sağdaki değeri soldaki değişkene atar. Değişken en son atanan değeri taşır.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>main içindekileri sil. <code class="inline">int sayi1 = 10;</code> ve <code class="inline">System.out.println(sayi1);</code> yaz → çalıştır.<span class="sonuc">10</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Kısaltılmış atama operatörleri</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">sayi1 += 5;</code> ekle, yazdır → çalıştır.<span class="sonuc">15</span></li>
+          <li>Satırı <code class="inline">sayi1 -= 5;</code> yap → çalıştır.<span class="sonuc">5</span></li>
+          <li><code class="inline">sayi1 *= 5;</code> → <span class="sonuc">50</span></li>
+          <li><code class="inline">sayi1 /= 5;</code> → <span class="sonuc">2</span></li>
+          <li><code class="inline">sayi1 %= 5;</code> → <span class="sonuc">0</span></li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kısa hâli</th><th>Uzun hâli</th><th>sayi1 = 10 iken sonuç</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">sayi1 += 5</code></td><td><code class="inline">sayi1 = sayi1 + 5</code></td><td>15</td></tr>
+<tr><td><code class="inline">sayi1 -= 5</code></td><td><code class="inline">sayi1 = sayi1 - 5</code></td><td>5</td></tr>
+<tr><td><code class="inline">sayi1 *= 5</code></td><td><code class="inline">sayi1 = sayi1 * 5</code></td><td>50</td></tr>
+<tr><td><code class="inline">sayi1 /= 5</code></td><td><code class="inline">sayi1 = sayi1 / 5</code></td><td>2</td></tr>
+<tr><td><code class="inline">sayi1 %= 5</code></td><td><code class="inline">sayi1 = sayi1 % 5</code></td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bunları birer kısaltma olarak düşünebiliriz. sayi1 += 5, sayi1 = sayi1 + 5'in kısaltılmış hâlidir: değişkenin değeri neyse 5 ekleyip tekrar kendisine atar. İster uzun ister kısa hâlini tercih edebilirsiniz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Hepsi bir arada: x = 15</h3><span class="sure">10 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor (çalıştırmadan önce)</span>
+        <p class="soru">“Çalıştırmadan önce tahmin edin: x = 15 ile başlayıp sırayla +=3, -=2, *=2, /=4, %=2 uygularsak her adımda x kaç olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>18, 16, 32, 8, 0. Tahminleri tahtadaki tabloya yazdır, sonra çalıştırıp karşılaştır.</p></details>
+      </div>
+      <p class="code-title">Atama operatörleri</p>
+<pre><code>int x = 15;
+System.out.println("x = " + x);
+
+x += 3;
+System.out.println("x += 3 " + x);
+x -= 2;
+System.out.println("x -= 2 " + x);
+x *= 2;
+System.out.println("x *= 2 " + x);
+x /= 4;
+System.out.println("x /= 4 " + x);
+x %= 2;
+System.out.println("x %= 2 " + x);</code></pre>
+      <p class="code-title">Çıktı</p>
+<pre><code>x = 15
+x += 3 18
+x -= 2 16
+x *= 2 32
+x /= 4 8
+x %= 2 0</code></pre>
+    </section>
+
+    <h2>Bölüm 2 · Karşılaştırma operatörleri</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Karşılaştırma ve boolean sonuç</h3><span class="sure">15 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Karşılaştırma operatörleri iki değeri birbiriyle karşılaştırmak için kullanılır. Sonuç olarak boolean yani mantıksal bir değer verir: karşılaştırma sağlanıyorsa true, sağlanmıyorsa false.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Satırları sil; <code class="inline">int x = 15;</code> ve <code class="inline">int y = 8;</code> yaz.</li>
+          <li><code class="inline">System.out.println("x ile y eşit mi: " + (x == y));</code> → çalıştır.<span class="sonuc">false</span></li>
+          <li>y'yi 15 yapıp tekrar çalıştır.<span class="sonuc">true. Sonra y'yi 8'e geri al.</span></li>
+          <li>Koddaki diğer satırları sırayla ekle ve çalıştır.</li>
+        </ol>
+      </div>
+      <p class="code-title">Karşılaştırma</p>
+<pre><code>int x = 15;
+int y = 8;
+
+System.out.println("x ile y eşit mi: " + (x == y));              // false
+System.out.println("x ile y farklı mı: " + (x != y));            // true
+System.out.println("x y'den büyük mü: " + (x &gt; y));              // true
+System.out.println("x y'den küçük mü: " + (x &lt; y));              // false
+System.out.println("x y'den büyük veya eşit mi: " + (x &gt;= y));   // true
+System.out.println("x y'den küçük veya eşit mi: " + (x &lt;= y));   // false</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Operatör</th><th>Anlamı</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">==</code></td><td>Eşit mi?</td></tr>
+<tr><td><code class="inline">!=</code></td><td>Farklı mı? (eşit değil mi?)</td></tr>
+<tr><td><code class="inline">&gt;</code></td><td>Büyük mü?</td></tr>
+<tr><td><code class="inline">&lt;</code></td><td>Küçük mü?</td></tr>
+<tr><td><code class="inline">&gt;=</code></td><td>Büyük veya eşit mi?</td></tr>
+<tr><td><code class="inline">&lt;=</code></td><td>Küçük veya eşit mi?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Unutmamamız gereken: tek eşittir atama yapar, çift eşittir karşılaştırma yapar. Ünlem işareti bir koşulun değilini, yani tersini alır; != farklı mı sorusudur.”</p>
+        <p class="say">“Bu karşılaştırmaları özellikle if komutunda çok sık kullanacağız.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“x = 8 ile x == 8 arasındaki fark nedir?”</p>
+        <details><summary>Beklenen cevap</summary><p>x = 8 x'e 8 değerini atar. x == 8 ise “x 8'e eşit mi?” diye sorar ve true/false sonucu verir.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bir uygulama “Şifreler eşleşmiyor” uyarısını, iki şifre kutusunu karşılaştırarak verir. 18 yaş sınırı olan bir uygulama <code class="inline">yas &gt;= 18</code> karşılaştırmasını kullanır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Atama ve karşılaştırma operatörleri konumuz bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>x = 10 iken x *= 3 sonrası x kaç olur?</li>
+          <li>“Farklı mı?” sorusu hangi operatörle sorulur?</li>
+          <li>Karşılaştırma operatörlerinin sonucu hangi tiptedir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. 30 · 2. != · 3. boolean (true/false)</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. x += 5 ifadesinin uzun hâli nedir?</summary><p>x = x + 5</p></details>
+    <details><summary>2. x = 20 iken x %= 6 sonrası x kaçtır?</summary><p>2</p></details>
+    <details><summary>3. = ile == farkı nedir?</summary><p>= atama yapar; == eşitliği karşılaştırır.</p></details>
+    <details><summary>4. != ne anlama gelir?</summary><p>Eşit değil mi / farklı mı?</p></details>
+    <details><summary>5. x = 15, y = 8 iken x <= y sonucu nedir?</summary><p>false</p></details>
+    <details><summary>6. Karşılaştırma sonuçları en çok hangi komutta kullanılır?</summary><p>if komutunda.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-14.html">← Ders 14</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 16 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 15 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 14 · Sabitler ve Aritmetik Operatörler</title>
+  <meta name="description" content="Eğitmen rehberi: final ile sabit tanımlama; +, -, *, /, % aritmetik operatörleri ve ++, -- ile artırma/azaltma.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 14 · Eğitmen rehberi</p>
+    <h1>Sabitler ve Aritmetik Operatörler</h1>
+    <p class="lead">final ile sabit tanımlama; +, -, *, /, % aritmetik operatörleri ve ++, -- ile artırma/azaltma. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/d1KHTS_AoAA" title="Ders 14 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=d1KHTS_AoAA&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=14" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>final ile sabit tanımlar.</li>
+          <li>Değişken ile sabit farkını açıklar.</li>
+          <li>+, -, *, /, % operatörlerini kullanır.</li>
+          <li>++ ve -- ile değeri 1 artırır/azaltır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 13'teki Java sınıfını aç.</li>
+          <li>Mod (%) işlemi için birkaç bölme örneği hazırla (15 ÷ 9 = 1, kalan 6).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">final ile sabit tanımlama</a></li>
+        <li><a href="#adim-2">Toplama, çıkarma, çarpma, bölme</a></li>
+        <li><a href="#adim-3">Mod (%) operatörü</a></li>
+        <li><a href="#adim-4">++ ve -- operatörleri</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Pi sayısı (3,14...) hiç değişir mi? Peki bir oyundaki puanınız?”</p>
+        <details><summary>Beklenen cevap</summary><p>Pi hiç değişmez: sabittir. Puan sürekli değişir: değişkendir. Java'da değişmemesi gereken değerleri final ile sabit yaparız; böylece yanlışlıkla değiştirilemezler.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Sabitler</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>final ile sabit tanımlama</h3><span class="sure">10 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Değişkenler, program içinde verilerimizi sakladığımız ve istediğimiz yerde değerini değiştirebildiğimiz ortamlardı. Sabite ise yalnızca tanımlarken değer atanır ve bu değer program içinde değiştirilemez.”</p>
+        <p class="say">“Sabit tanımlamak için final ifadesini kullanıyoruz. Sabitleri değişkenlerle karışmasın diye büyük harflerle yazmayı unutmayalım.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>main içindeki eski satırları sil. <code class="inline">final int SAYI1 = 5;</code> yaz.</li>
+          <li><code class="inline">final String ISIM = "İbrahim";</code> yaz.</li>
+          <li>Altına <code class="inline">SAYI1 = 6;</code> yaz.<span class="sonuc">SAYI1 kırmızı çizilir: sabite sonradan değer atanamaz.</span></li>
+          <li><code class="inline">ISIM = "Bilgin";</code> yaz.<span class="sonuc">Bu da kırmızı çizilir.</span></li>
+          <li>Hatalı iki satırı sil. <code class="inline">System.out.println(SAYI1 + " " + ISIM);</code> yaz.</li>
+          <li>Sol paneldeki sınıf dosyasına sağ tıkla → <span class="ui">Run 'SinifAdi.main()'</span> ya da kod satırının solundaki yeşil <span class="ui">▶</span> simgesine tıkla. Videoda <span class="ui">Run ... with Coverage</span> seçiliyor; o da olur.<span class="sonuc">Alttaki <span class="ui">Run</span> panelinde çıktı görünür.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">Sabitler</p>
+<pre><code>final int SAYI1 = 5;
+final String ISIM = "İbrahim";
+
+// SAYI1 = 6;        // HATA: sabite yeni değer atanamaz
+// ISIM = "Bilgin";  // HATA
+
+System.out.println(SAYI1 + " " + ISIM);   // 5 İbrahim</code></pre>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bir sınav uygulamasında <code class="inline">final int MAX_NOT = 100;</code>, bir oyunda <code class="inline">final int CAN_SAYISI = 3;</code> gibi değerler sabit yapılır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“KDV oranı gibi bir değeri neden sabit (final) yaparız?”</p>
+        <details><summary>Beklenen cevap</summary><p>Program içinde yanlışlıkla değiştirilmesin diye. Değişmesi gerektiğinde yalnızca tanımlandığı tek satır düzeltilir.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Aritmetik operatörler</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Toplama, çıkarma, çarpma, bölme</h3><span class="sure">12 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Operatör olarak aritmetik, karşılaştırma, mantıksal ve atama operatörleri var. Matematiksel işlem yaparken sıklıkla aritmetik operatörleri kullanacağız.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">int sayi1 = 10;</code> ve <code class="inline">int sayi2 = 20;</code> yaz.</li>
+          <li><code class="inline">System.out.println(sayi1 + sayi2);</code> → çalıştır.<span class="sonuc">30</span></li>
+          <li><code class="inline">System.out.println(sayi1 - sayi2);</code> ekle → çalıştır.<span class="sonuc">-10</span></li>
+          <li>Önceki iki satırın başına <code class="inline">//</code> koyarak yorum satırı yap (<kbd>Ctrl</kbd>+<kbd>/</kbd> kısayolu).</li>
+          <li><code class="inline">System.out.println(sayi1 * sayi2);</code> → çalıştır.<span class="sonuc">200</span></li>
+          <li><code class="inline">System.out.println(sayi2 / sayi1);</code> → çalıştır.<span class="sonuc">2</span></li>
+        </ol>
+      </div>
+      <p class="code-title">Aritmetik</p>
+<pre><code>int sayi1 = 10;
+int sayi2 = 20;
+
+System.out.println(sayi1 + sayi2);   // 30
+System.out.println(sayi1 - sayi2);   // -10
+System.out.println(sayi1 * sayi2);   // 200
+System.out.println(sayi2 / sayi1);   // 2</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Çarpma için x kullanmıyoruz; x bir harftir. Çarpma için yıldız (*) karakterini, bölme için de eğik çizgiyi (/) kullanıyoruz.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <code class="inline">//</code> ile başlayan satır yorum satırıdır; Java onu çalıştırmaz. Kodu silmeden geçici olarak devre dışı bırakmak ya da açıklama yazmak için kullanılır.
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“7 / 2 işleminin sonucu Java'da kaçtır?”</p>
+        <details><summary>Beklenen cevap</summary><p>3. İki int bölününce ondalık kısım atılır. 3.5 için en az biri ondalıklı olmalı: 7.0 / 2.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Mod (%) operatörü</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Değerleri <code class="inline">sayi1 = 15;</code> ve <code class="inline">sayi2 = 9;</code> yap.</li>
+          <li><code class="inline">System.out.println(sayi1 % sayi2);</code> → çalıştır.<span class="sonuc">6</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Yüzde işareti en çok karıştırılan operatördür. Mod işlemi yapar, yani bölme işleminden kalanı verir. 15'i 9'a böldüğümüzde kalan 6'dır.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Mod ile bir sayının tek mi çift mi olduğu bulunur: <code class="inline">sayi % 2</code> sonucu 0 ise çift, 1 ise tektir. Saatlerde 25. saat <code class="inline">25 % 24 = 1</code> yani gece 1'dir.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“17 % 5 kaçtır? 20 % 4?”</p>
+        <details><summary>Beklenen cevap</summary><p>17 % 5 = 2 (17 = 5×3 + 2). 20 % 4 = 0 (tam bölünür).</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>++ ve -- operatörleri</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">sayi1++;</code> ve altına <code class="inline">System.out.println(sayi1);</code> yaz → çalıştır.<span class="sonuc">15 iken 16 olur.</span></li>
+          <li><code class="inline">sayi2--;</code> ve <code class="inline">System.out.println(sayi2);</code> → çalıştır.<span class="sonuc">9 iken 8 olur.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">++ ve --</p>
+<pre><code>int sayi1 = 15;
+int sayi2 = 9;
+sayi1++;                      // 1 artırır
+System.out.println(sayi1);   // 16
+sayi2--;                      // 1 azaltır
+System.out.println(sayi2);   // 8</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“++ ifadesi değişkenin değerini 1 artırır, -- ise 1 azaltır.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Instagram'da bir gönderiyi beğenince beğeni sayısı <code class="inline">begeni++</code>, beğeniyi geri alınca <code class="inline">begeni--</code> gibi çalışır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu dersimizde sabitlere ve aritmetik operatörlere değindik: artı, eksi, çarpı, bölü, mod, ++ ve --. Sabitlerin final ifadesi ile tanımlandığını gördük.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Sabit tanımlamak için hangi kelime kullanılır?</li>
+          <li>Bölme işleminden kalanı veren operatör hangisidir?</li>
+          <li>x = 5 iken x++ sonrası x kaç olur?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. final · 2. % · 3. 6</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. Değişken ile sabit farkı nedir?</summary><p>Değişkenin değeri program içinde değiştirilebilir; sabitin değiştirilemez.</p></details>
+    <details><summary>2. Sabit isimleri nasıl yazılır?</summary><p>Büyük harflerle.</p></details>
+    <details><summary>3. Çarpma ve bölme için hangi işaretler kullanılır?</summary><p>* ve /</p></details>
+    <details><summary>4. 15 % 9 kaçtır?</summary><p>6</p></details>
+    <details><summary>5. ++ ve -- ne yapar?</summary><p>Değişkeni 1 artırır / 1 azaltır.</p></details>
+    <details><summary>6. Yorum satırı nasıl yazılır?</summary><p>Satırın başına // konur.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-13.html">← Ders 13</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 15 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 14 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
