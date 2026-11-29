@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 6 · Temel View Sınıfları: TextView</title>
+  <meta name="description" content="Kısıtlamaların önemi, en çok kullanılan görünümler ve TextView nitelikleri: id, text, textSize, padding, textColor, textAllCaps, letterSpacing.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 6</p>
+    <h1>Temel View Sınıfları: TextView</h1>
+    <p class="lead">Kısıtlamaların önemi, en çok kullanılan görünümler ve TextView'in en çok kullanılan nitelikleri.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/mBSxZIuLMuk" title="Ders 6 videosu: Temel View sınıfları" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=mBSxZIuLMuk&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=6" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Kısıtlama verilmeyen görünümün nereye kaydığını açıklar.</li>
+          <li>En çok kullanılan görünümleri sayar.</li>
+          <li>Attributes panelinin bölümlerini tanır.</li>
+          <li>TextView'i XML koduyla ekler.</li>
+          <li>textSize, padding, textColor, textAllCaps ve letterSpacing niteliklerini kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gerekenler</h3>
+        <ul>
+          <li>Android Studio ve sanal cihaz</li>
+          <li>Onaltılık (hex) sayı sistemi ön bilgisi (renkler için)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#adim-1">Tekrar: Activity</a></li>
+        <li><a href="#adim-2">Yeni proje</a></li>
+        <li><a href="#adim-3">Kısıtlamasız görünümler</a></li>
+        <li><a href="#adim-4">Kısıtlama ekleme ve Hardcoded uyarısı</a></li>
+        <li><a href="#adim-5">En çok kullanılan görünümler</a></li>
+        <li><a href="#adim-6">TextView ekleme ve Infer Constraints</a></li>
+        <li><a href="#adim-7">Attributes panelinin bölümleri</a></li>
+        <li><a href="#adim-8">XML yapısı</a></li>
+        <li><a href="#adim-9">TextView'i kodla ekleme</a></li>
+        <li><a href="#adim-10">id niteliği</a></li>
+        <li><a href="#adim-11">textSize</a></li>
+        <li><a href="#adim-12">padding</a></li>
+        <li><a href="#adim-13">textColor ve renk kodları</a></li>
+        <li><a href="#adim-14">textAllCaps</a></li>
+        <li><a href="#adim-15">letterSpacing</a></li>
+        <li><a href="#adim-16">Kapanış</a></li>
+      </ol>
+      <ul class="legend" style="margin-top:14px">
+        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
+        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Tekrar ve kısıtlamalar</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Tekrar: Activity</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize temel görünüm, yani View sınıfları ile devam ediyoruz.”</p>
+        <p class="say">“Önceki derslerimizde aktiviteden bahsetmiştik. Kısaca özetleyelim: Aktivite, kullanıcıyla mobil uygulama arasında iletişimi sağlayan ViewGroup'ları, yani yerleşimleri ve View'leri, yani görünümleri üstünde taşıyan bir ortamdır.”</p>
+        <p class="say">“Aktivitenin bir yaşam döngüsü var: Oluşturuldu, Başlatıldı, Sürdürüldü, Duraklatıldı, Durduruldu ve Yok edildi. Bu durumlarda farklı metotlar çağrılıyor. Bu metotlara Java kodları yazarak işlemler yaptıracağız.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Yeni proje</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">New Project</span> → <span class="ui">Empty Activity</span> (yeni sürümlerde <span class="ui">Empty Views Activity</span>) → <span class="ui">Next</span>.</li>
+          <li><span class="ui">Name</span>: <span class="ui">IlkUygulamam</span>. <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.</li>
+          <li><span class="ui">Loading</span> yazısını ve düğmelerin henüz aktif olmadığını gösterin. Yükleme bitince düğmeler aktif olur.</li>
+          <li><span class="ui">MainActivity.java</span> ve <span class="ui">activity_main.xml</span> dosyalarını gösterin.</li>
+          <li>Component Tree'de <span class="ui">ConstraintLayout</span> ve altındaki <span class="ui">TextView</span>'i gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Empty Activity, içinde hiçbir ViewGroup ya da View olmayan boş bir aktivite.”</p>
+        <p class="say">“MainActivity.java'da Java kodlarımızı yazıyoruz. activity_main'de ise mobil uygulamamızın görünüm kısmını tasarlıyoruz.”</p>
+        <p class="say">“Aktivitemizin içinde bir ConstraintLayout yerleşimi var; kısıtlamalı yerleşim diye çevirebiliriz. İlerleyen konularda buna değineceğiz. Altında da bir TextView var.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Kısıtlamasız görünümler</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Kısıtlama vermeden bir <span class="ui">Button</span>, bir <span class="ui">TextView</span> ve bir <span class="ui">ImageView</span> ekleyin.</li>
+          <li>ImageView için hazır resimlerden yıldız resmini seçin → <span class="ui">OK</span>. Biraz büyütün.</li>
+          <li>Kırmızı ünlemleri gösterin.</li>
+          <li>Uygulamayı çalıştırın. Emülatörde Hello World! dışındaki görünümlerin sol üst köşeye yapıştığını gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ekranımıza bir buton, bir TextView ve bir yıldız ekledik. Bunun dışında hiçbir işlem yapmadık. Bakın, kırmızı ünlemler var.”</p>
+        <p class="say">“Uygulamayı çalıştırdığımızda Hello World! dışındaki görünümlerin sol üst köşeye yapışık olduğunu görüyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yıldız resmi, resim seçme penceresinde <span class="ui">android</span> kaynaklarında bulunur (ör. <code class="inline">@android:drawable/btn_star_big_on</code>). Arama kutusuna <code class="inline">star</code> yazarak bulabilirsiniz.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kısıtlama ekleme ve Hardcoded uyarısı</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Emülatörü kapatın. Butonun tutamaçlarını üst kenara, yan kenarlara ve alt kenara bağlayın; butonu tekrar yukarı alın.</li>
+          <li>Kırmızı uyarının sarıya döndüğünü gösterin. Sarı uyarının üzerine gelip <span class="ui">Hardcoded text</span> mesajını gösterin.</li>
+          <li>Yıldızı (ImageView) sol kenara, sağ kenara ve alta bağlayın: kırmızıdan sarıya döner.</li>
+          <li>Uygulamayı durdurup tekrar çalıştırın. Buton ve yıldız yerindedir; kısıtlama verilmeyen TextView sol üst köşeye yapışmıştır.</li>
+          <li>Ekrandaki tüm görünümleri silin. ConstraintLayout altında hiçbir görünüm kalmasın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kısıtlamaları belirttiğimizde kırmızı uyarı sarı uyarıya döndü. Sarı uyarının nedeni hardcoded, yani kaba kodlama yapmamız. Burada ‘Hardcoded text’ diye belirtiyor. Çok önemli değil; kaba kodlama yerine neden farklı bir yöntem kullanmamız gerektiğini ilerleyen derslerde anlatacağız.”</p>
+        <p class="say">“Buton, Hello World! ve ImageView'de kısıtlamaları belirttiğimiz için artık uygun yerde yer alıyorlar. TextView'e kısıtlama vermediğimiz için sol üst köşeye yapıştı.”</p>
+        <p class="say">“Yani ConstraintLayout'un özelliği şu: Kısıtlamalar mutlaka belirtilmeli; yoksa görünüm sol üst köşeye otomatik olarak yapışır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Uyarı</th><th>Anlamı</th></tr></thead>
+          <tbody>
+            <tr><td>Kırmızı ünlem</td><td>Görünümün kısıtlaması yok (Missing Constraints).</td></tr>
+            <tr><td>Sarı uyarı</td><td>Hardcoded text: metin doğrudan yazılmış (kaba kodlama). Uygulama çalışır.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Hardcoded uyarısının çözümü metni <code class="inline">res/values/strings.xml</code> dosyasına yazıp <code class="inline">android:text="@string/..."</code> şeklinde kullanmaktır. Böylece uygulama başka dillere kolayca çevrilebilir.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · En çok kullanılan görünümler</h2>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>En çok kullanılan görünümler</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Palette'te sırayla <span class="ui">Common</span>, <span class="ui">Text</span>, <span class="ui">Buttons</span>, <span class="ui">Widgets</span> (VideoView, CalendarView, WebView...), <span class="ui">Layouts</span> (ConstraintLayout, LinearLayout...), <span class="ui">Containers</span>, <span class="ui">Helpers</span>, <span class="ui">Google</span>, <span class="ui">Legacy</span> gruplarını açın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bir mobil uygulama geliştirirken en çok hangi görünümleri kullanırız? Aslında çok sayıda görünüm ve görünüm grubu var. Ama en çok kullanacaklarımız şunlar:”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Görünüm</th><th>Ne için kullanılır?</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">TextView</code></td><td>Ekranda metin görüntüleme</td></tr>
+            <tr><td><code class="inline">EditText</code></td><td>Ekrandan metin girişi yapma (Palette'te Text → Plain Text)</td></tr>
+            <tr><td><code class="inline">Button</code></td><td>Düğme</td></tr>
+            <tr><td><code class="inline">ImageView</code></td><td>Resim gösterme</td></tr>
+            <tr><td><code class="inline">CheckBox</code></td><td>Onay kutusu</td></tr>
+            <tr><td><code class="inline">ProgressBar</code></td><td>İlerleme çubuğu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bunların her birinin kendine has özellikleri var. Bu derste TextView'in en çok kullanılan niteliklerini göreceğiz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>TextView ekleme ve Infer Constraints</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Bir <span class="ui">TextView</span> yerleştirin.</li>
+          <li>Bir kısıtlamayı tutamaçtan elle ekleyin, sonra seçip silin.</li>
+          <li>TextView seçiliyken <span class="ui">Infer Constraints</span>'e tıklayın: üst ve sol kenardan kısıtlamalar otomatik eklenir.</li>
+          <li><span class="ui">Clear All Constraints</span> ile tüm kısıtlamaların silinebildiğini gösterin; tekrar <span class="ui">Infer Constraints</span> yapın.</li>
+          <li>TextView'i ortalayın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kısıtlamaları böyle tek tek ayarlayabiliriz. Ya da görünüm seçiliyken Infer Constraints ile otomatik ayarlayabiliriz; bu araç bizi çok hızlandıracak. Buradan tüm kısıtlamaları da silebiliriz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Attributes panelinin bölümleri</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>TextView seçiliyken Attributes panelinde <span class="ui">Declared Attributes</span> bölümünü gösterin: <span class="ui">layout_width</span>, <span class="ui">layout_height</span>, <span class="ui">id</span>, <span class="ui">text</span>.</li>
+          <li><span class="ui">All Attributes</span>'ı açıp TextView'in çok sayıda niteliği olduğunu gösterin, kapatın.</li>
+          <li><span class="ui">Common Attributes</span>'ı gösterin.</li>
+          <li><span class="ui">Transforms</span>'u açıp <span class="ui">rotation</span>, <span class="ui">rotationX</span>, <span class="ui">rotationY</span>, <span class="ui">scaleX</span>, <span class="ui">scaleY</span>'yi gösterin.</li>
+          <li><span class="ui">Code</span> moduna geçip Declared Attributes'taki niteliklerin koddakilerle aynı olduğunu gösterin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bölüm</th><th>İçinde ne var?</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Declared Attributes</span></td><td>Tanımlanmış nitelikler. Kodda yazılan nitelikler otomatik olarak burada yer alır.</td></tr>
+            <tr><td><span class="ui">Common Attributes</span></td><td>Ortak, sık kullanılan nitelikler</td></tr>
+            <tr><td><span class="ui">Transforms</span></td><td>Dönüşüm nitelikleri: dönme (rotation, X ve Y ekseninde dönme), ölçeklendirme (scaleX, scaleY)</td></tr>
+            <tr><td><span class="ui">All Attributes</span></td><td>Görünümün tüm nitelikleri</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Burada tanımlanmış niteliklerimiz var: layout_width, layout_height, id ve text. id, Java kodlarını kullanırken görünüme ulaşmak için kullanılacak ismi belirliyor. text, ekranda görüntülenecek metni yazmamızı sağlıyor.”</p>
+        <p class="say">“Kodda belirtilen nitelikler otomatik olarak Declared Attributes kısmında yer alıyor.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · TextView'i kodla ekleme</h2>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>XML yapısı</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“TextView ifadesiyle görünüm tanımlanıyor ve her satırda bir nitelik belirtiliyor. Küçüktür işaretiyle açılıyor, slash büyüktür işaretiyle kapatılıyor.”</p>
+      </div>
+<pre class="tree">&lt;TextView                       ← küçüktür (&lt;) ile açılır
+    android:nitelik="değer"     ← her satırda bir nitelik
+    android:nitelik="değer"
+    /&gt;                          ← slash büyüktür (/&gt;) ile kapanır</pre>
+    </section>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>TextView'i kodla ekleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Split</span> modunda ilk TextView'in altına <code class="inline">TextView</code> yazıp <kbd>Tab</kbd>'a basın.</li>
+          <li>Genişlik ve yükseklik vermeden tasarımda görünümün görünmediğini gösterin.</li>
+          <li><code class="inline">layout_width</code> ve <code class="inline">layout_height</code>'a <code class="inline">wrap_content</code> yazın, <code class="inline">/&gt;</code> ile kapatın.</li>
+          <li><code class="inline">android:layout_marginStart</code> yazın (<kbd>Tab</kbd> ile tamamlanır), değeri <code class="inline">276dp</code> yapın.</li>
+          <li><code class="inline">android:layout_marginTop</code> yazın, değeri <code class="inline">300dp</code> yapın.</li>
+          <li><code class="inline">android:text="Kod olarak eklenen View"</code> yazın.</li>
+          <li>Görünümü sürükleyip kısıtlamalarını (sol, sağ, alt) ekleyin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kendimiz de görünüm ekleyebiliriz. İki niteliği mutlaka belirtmemiz gerekiyor: genişlik ve yükseklik. Bunları belirtmezsek görünüm ekranda görünmez.”</p>
+        <p class="say">“android:layout_marginStart ile sol kenardan, android:layout_marginTop ile üst kenardan uzaklığı belirtiyoruz. Android Studio bir değer öneriyor; ben üst üste gelmesin diye farklı değer yazıyorum.”</p>
+      </div>
+
+      <p class="code-title">Kodla eklenen TextView (ilk hâli)</p>
+<pre><code>    <span class="t">&lt;TextView</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/textView2"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginStart</span>=<span class="v">"276dp"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"300dp"</span>
+        <span class="a">android:text</span>=<span class="v">"Kod olarak eklenen View"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Margin değerleri ancak kısıtlama eklenince uygulamada etkili olur. Kısıtlama yoksa görünüm uygulamada yine sol üst köşeye yapışır. Değerler videodaki örnektir; ekranınıza göre ayarlayın.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 4 ===================== -->
+    <h2>Bölüm 4 · TextView nitelikleri</h2>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>id niteliği</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>İkinci TextView'in kodunu kopyalayıp altına yapıştırın.</li>
+          <li>Yeni kopyanın id'sini <code class="inline">textView3</code> yapın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“id, Java kodları ile görünümlerimiz çağrılırken kullanılacak isimdir. Her görünümün id'si farklı olmalı. Kopyaladığım görünümün id'sini textView3 olarak belirtiyorum.”</p>
+      </div>
+<pre><code>        <span class="a">android:id</span>=<span class="v">"@+id/textView3"</span></code></pre>
+    </section>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>textSize: yazı boyutu</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">android:textSize="20dp"</code> yazın → küçük.</li>
+          <li><code class="inline">40dp</code> yapın → büyür.</li>
+          <li>Declared Attributes'ta <span class="ui">textSize</span>'ın göründüğünü gösterin. Oradan <code class="inline">50dp</code> yapın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“textSize ile metnin boyutunu belirtebiliyoruz. Kod olarak yazdıktan sonra bakın, tanımlanmış niteliklerde de yer alıyor. Buradan da değiştirebilirsiniz.”</p>
+      </div>
+<pre><code>        <span class="a">android:textSize</span>=<span class="v">"40dp"</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda dp kullanılıyor. Android, yazı boyutu için <code class="inline">sp</code> kullanılmasını önerir (ör. <code class="inline">40sp</code>); dp yazınca Android Studio sarı uyarı verebilir. Ders 5'teki sp açıklamasını hatırlatın.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>padding: iç boşluk</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">android:padding="20dp"</code> yazın → metnin etrafındaki boşluk büyür.</li>
+          <li><code class="inline">0dp</code> yapın → boşluk kaybolur.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“padding, metnin etrafındaki boşluğu belirtmemizi sağlıyor. 20dp dediğimizde boşluk büyüdü, 0 dediğimizde kayboldu. Her yazdığımız kod Declared Attributes bölümünde yer alıyor.”</p>
+      </div>
+<pre><code>        <span class="a">android:padding</span>=<span class="v">"20dp"</span></code></pre>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p><strong>margin:</strong> görünümün dışındaki boşluk (başka görünüme ya da kenara uzaklık). <strong>padding:</strong> görünümün içindeki boşluk (kenar ile içerik arası).</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-13">
+      <div class="step-head"><span class="step-num">13</span><h3>textColor ve renk kodları</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“textColor ile metnin rengini belirliyoruz. Renkleri 16'lık sayı sisteminde yazıyoruz. Önce diyez (#) işareti, sonra saydamlık, sonra RGB yani kırmızı, yeşil ve mavi oranları.”</p>
+        <p class="say">“İlk iki hane 00'dan FF'e kadar saydamlığı, ikinci iki hane kırmızı oranını, üçüncü iki hane yeşil oranını, son iki hane mavi oranını belirtiyor. Bu karışımlarla renkleri elde ediyoruz.”</p>
+      </div>
+<pre class="tree"># AA RR GG BB
+  │  │  │  └─ mavi     (00 – FF)
+  │  │  └──── yeşil    (00 – FF)
+  │  └─────── kırmızı  (00 – FF)
+  └────────── saydamlık (00 – FF)</pre>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">android:textColor="#FF00FF00"</code> yazın → yeşil.</li>
+          <li><code class="inline">#FFFF0000</code> yapın → kırmızı.</li>
+          <li>Baştaki iki haneyi <code class="inline">44</code> yapın (<code class="inline">#44FF0000</code>) → renk aynı kalır ama saydamlaşır. Geri alın.</li>
+          <li>Kod satırının solundaki renk kutusuna tıklayın. Açılan renk seçiciden saydamlığı ve renk oranlarını ayarlayın; kodun otomatik değiştiğini gösterin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kod</th><th>Sonuç</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">#FF00FF00</code></td><td>Yeşil</td></tr>
+            <tr><td><code class="inline">#FFFF0000</code></td><td>Kırmızı</td></tr>
+            <tr><td><code class="inline">#44FF0000</code></td><td>Saydam kırmızı</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre><code>        <span class="a">android:textColor</span>=<span class="v">"#FFFF0000"</span></code></pre>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Saydamlıkta <code class="inline">00</code> tamamen saydam (görünmez), <code class="inline">FF</code> tamamen opaktır. Saydamlık yazılmazsa (<code class="inline">#FF0000</code>) renk tam opak kabul edilir. Örnek: <code class="inline">#FF0000FF</code> mavi, <code class="inline">#FF000000</code> siyah, <code class="inline">#FFFFFFFF</code> beyaz.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-14">
+      <div class="step-head"><span class="step-num">14</span><h3>textAllCaps: tümü büyük harf</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">android:textAllCaps="true"</code> yazın → tüm harfler büyür.</li>
+          <li><code class="inline">false</code> yapın → normale döner.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“textAllCaps'e küçük harflerle true yazdığımızda tüm harfler büyüdü. false dediğimizde normale döndü.”</p>
+      </div>
+<pre><code>        <span class="a">android:textAllCaps</span>=<span class="v">"true"</span></code></pre>
+    </section>
+
+    <section class="step" id="adim-15">
+      <div class="step-head"><span class="step-num">15</span><h3>letterSpacing: harf aralığı</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">android:letterSpacing="1"</code> yazın, sonra sırayla <code class="inline">2</code>, <code class="inline">3</code> yapın → harf aralığı gitgide artar.</li>
+          <li>Sırayla <code class="inline">0.5</code>, <code class="inline">0.1</code>, <code class="inline">0</code> yapın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Metindeki harflerin birbirine olan uzaklığını android:letterSpacing niteliği ile tanımlayabiliyoruz.”</p>
+      </div>
+<pre><code>        <span class="a">android:letterSpacing</span>=<span class="v">"0.1"</span></code></pre>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>letterSpacing birimsiz yazılır; değer yazı boyutuna oranlanır (em). 1, harf aralığına yazı boyutu kadar boşluk ekler.</p>
+      </div>
+
+      <p class="code-title">textView3'ün son hâli (örnek)</p>
+<pre><code>    <span class="t">&lt;TextView</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/textView3"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginStart</span>=<span class="v">"276dp"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"300dp"</span>
+        <span class="a">android:text</span>=<span class="v">"İkinci kod olarak eklenen View"</span>
+        <span class="hl"><span class="a">android:textSize</span>=<span class="v">"40dp"</span></span>
+        <span class="hl"><span class="a">android:padding</span>=<span class="v">"20dp"</span></span>
+        <span class="hl"><span class="a">android:textColor</span>=<span class="v">"#FFFF0000"</span></span>
+        <span class="hl"><span class="a">android:textAllCaps</span>=<span class="v">"false"</span></span>
+        <span class="hl"><span class="a">android:letterSpacing</span>=<span class="v">"0.1"</span></span> <span class="t">/&gt;</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Vurgulu satırlar bu derste öğrenilen niteliklerdir. Kısıtlama satırları, görünümü nereye bağladığınıza göre eklenir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-16">
+      <div class="step-head"><span class="step-num">16</span><h3>Kapanış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu dersimizde temel görünüm sınıflarından en çok kullanılan TextView'in en çok kullanılan niteliklerine değinmiş olduk. Gelecek derslerimizde görüşmek üzere.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nitelik</th><th>Ne yapar?</th><th>Örnek değer</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">android:id</code></td><td>Java'da görünüme ulaşmak için isim</td><td><code class="inline">@+id/textView3</code></td></tr>
+            <tr><td><code class="inline">android:layout_width</code> / <code class="inline">layout_height</code></td><td>Genişlik / yükseklik (zorunlu)</td><td><code class="inline">wrap_content</code></td></tr>
+            <tr><td><code class="inline">android:layout_marginStart</code> / <code class="inline">layout_marginTop</code></td><td>Sol / üst kenardan uzaklık</td><td><code class="inline">300dp</code></td></tr>
+            <tr><td><code class="inline">android:text</code></td><td>Görüntülenecek metin</td><td><code class="inline">"Merhaba"</code></td></tr>
+            <tr><td><code class="inline">android:textSize</code></td><td>Yazı boyutu</td><td><code class="inline">40dp</code></td></tr>
+            <tr><td><code class="inline">android:padding</code></td><td>Metnin etrafındaki boşluk</td><td><code class="inline">20dp</code></td></tr>
+            <tr><td><code class="inline">android:textColor</code></td><td>Yazı rengi</td><td><code class="inline">#FFFF0000</code></td></tr>
+            <tr><td><code class="inline">android:textAllCaps</code></td><td>Tümü büyük harf</td><td><code class="inline">true</code> / <code class="inline">false</code></td></tr>
+            <tr><td><code class="inline">android:letterSpacing</code></td><td>Harf aralığı</td><td><code class="inline">0.1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details>
+      <summary>1. Aktivite nedir?</summary>
+      <p>Kullanıcıyla mobil uygulama arasında iletişimi sağlayan ViewGroup'ları ve View'leri üstünde taşıyan ortamdır.</p>
+    </details>
+    <details>
+      <summary>2. ConstraintLayout'ta kısıtlama verilmeyen görünüm uygulama çalışınca nereye gider?</summary>
+      <p>Sol üst köşeye yapışır.</p>
+    </details>
+    <details>
+      <summary>3. Sarı “Hardcoded text” uyarısı ne anlama gelir?</summary>
+      <p>Metnin doğrudan koda yazıldığını (kaba kodlama) belirtir. Uygulama çalışır.</p>
+    </details>
+    <details>
+      <summary>4. En çok kullanılan görünümler hangileridir?</summary>
+      <p>TextView, EditText, Button, ImageView, CheckBox, ProgressBar.</p>
+    </details>
+    <details>
+      <summary>5. id niteliği ne işe yarar?</summary>
+      <p>Java kodlarında görünüme ulaşmak için kullanılacak ismi belirler.</p>
+    </details>
+    <details>
+      <summary>6. Bir görünümü kodla eklerken mutlaka yazılması gereken iki nitelik nedir?</summary>
+      <p><code class="inline">layout_width</code> ve <code class="inline">layout_height</code>.</p>
+    </details>
+    <details>
+      <summary>7. XML'de bir görünüm etiketi nasıl açılır ve kapanır?</summary>
+      <p><code class="inline">&lt;</code> ile açılır, <code class="inline">/&gt;</code> ile kapanır.</p>
+    </details>
+    <details>
+      <summary>8. padding ne işe yarar?</summary>
+      <p>Metnin (içeriğin) etrafındaki boşluğu belirler.</p>
+    </details>
+    <details>
+      <summary>9. <code class="inline">#FF00FF00</code> renk kodunda haneler neyi gösterir? Hangi renktir?</summary>
+      <p>FF saydamlık, 00 kırmızı, FF yeşil, 00 mavi. Renk yeşildir.</p>
+    </details>
+    <details>
+      <summary>10. textAllCaps="true" ne yapar?</summary>
+      <p>Metindeki tüm harfleri büyük harf yapar.</p>
+    </details>
+    <details>
+      <summary>11. Harfler arasındaki uzaklık hangi nitelikle belirlenir?</summary>
+      <p><code class="inline">android:letterSpacing</code></p>
+    </details>
+    <details>
+      <summary>12. Attributes panelindeki Transforms bölümünde hangi nitelikler bulunur?</summary>
+      <p>Dönme (rotation, rotationX, rotationY) ve ölçeklendirme (scaleX, scaleY).</p>
+    </details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-05.html">← Ders 5: View yerleştirme</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 7 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 6</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
