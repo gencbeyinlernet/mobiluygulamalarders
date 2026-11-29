@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 24 · switch-case</title>
+  <meta name="description" content="Eğitmen rehberi: switch-case yapısı (case, break, default); rakam olarak girilen ayı yazıya çeviren uygulama.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 24 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 6: switch-case ile Ay Uygulaması</h1>
+    <p class="lead">switch-case yapısı (case, break, default); rakam olarak girilen ayı yazıya çeviren uygulama. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/jPjdjZxd3u0" title="Ders 24 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=jPjdjZxd3u0&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=24" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>switch-case yapısını yazar.</li>
+          <li>break'in görevini açıklar.</li>
+          <li>default ile beklenmeyen değerleri yakalar.</li>
+          <li>switch-case ile if-else if arasında seçim yapar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>12 ayı tahtaya numaralarıyla yaz.</li>
+          <li>Uygulamayı önceden dene.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Yapı ve kurallar</a></li>
+        <li><a href="#adim-2">Ekran tasarımı</a></li>
+        <li><a href="#adim-3">Kodlama</a></li>
+        <li><a href="#adim-4">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Asansörde 3'e basınca 3. kata, 5'e basınca 5. kata gider. Asansör “3 mü? değil. 4 mü? değil. 5 mi?” diye tek tek mi soruyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>Asansör doğrudan basılan düğmeye karşılık gelen kata gider. Tek bir değerin birçok sabit seçenekten hangisi olduğuna bakmak için switch-case kullanılır; uzun if-else zincirlerinden daha okunaklıdır.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · switch-case</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Yapı ve kurallar</h3><span class="sure">8 dk</span></div>
+      <p class="code-title">switch-case yapısı</p>
+<pre><code>switch (ifade) {
+    case 1:
+        // ifade 1 ise
+        break;
+    case 2:
+        // ifade 2 ise
+        break;
+    default:
+        // hiçbir case'e uymuyorsa
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Karar yapılarında en çok kullanılan komutlardan biri switch-case'tir. if'e göre görünümü daha sade ve kolay okunduğu için çok durumlu işlemlerde büyük kolaylık sağlar.”</p>
+        <p class="say">“switch'ten sonra parantez içine int, String ya da char bir ifade yazılır. Her case bir durumdur ve iki nokta üst üste ile biter; her case'in sonuna break ekleriz.”</p>
+        <p class="say">“Hiçbir case'e uymayan durum için default kullanılır; if'teki else gibi düşünülebilir. default kullanmak zorunlu değildir.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>switch ifadesinin tipi</th><th>case yazımı</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">int</code></td><td><code class="inline">case 1:</code></td></tr>
+<tr><td><code class="inline">String</code></td><td><code class="inline">case "Ocak":</code> (çift tırnak)</td></tr>
+<tr><td><code class="inline">char</code></td><td><code class="inline">case 'A':</code> (tek tırnak)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“break yazmayı unutursak ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>Program alttaki case'lere de “düşer” ve onları da çalıştırır (ör. 1 girilince ay önce Ocak, sonra Şubat... olur ve en sonuncusu kalır). Sınıfta bir break'i silip deneyerek gösterebilirsin.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Ay uygulaması</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Ekran tasarımı</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">AyUygulama</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li><span class="ui">Plain Text</span> ekle; <code class="inline">Name</code>'i sil; <span class="ui">hint</span>: <code class="inline">Ayı rakam olarak giriniz</code>.</li>
+          <li>Bir <span class="ui">Button</span>. Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">ONAYLA</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">onayla</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">onayla</code> metodu çalışacak.</span></li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Kodlama</h3><span class="sure">18 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">EditText nesne1;</code> ve <code class="inline">onCreate</code>'te <code class="inline">findViewById</code>.</li>
+          <li><code class="inline">onayla</code> metodunu yaz. İlk case'i yazınca (<code class="inline">case 1: ... break;</code>) kopyalayıp 12 kez yapıştır, numaraları ve ay adlarını değiştir.</li>
+          <li>Çalıştır: 1 → ONAYLA.<span class="sonuc">Kutuda “Ocak” yazar.</span></li>
+          <li>Kutuyu temizleyip 12 → <span class="sonuc">“Aralık”</span></li>
+          <li>13 ya da -5 → <span class="sonuc">default olmadan hiçbir şey değişmez; default ekleyince “Hatalı giriş yaptınız”.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java → onayla</p>
+<pre><code>public void onayla(View view) {
+    int sayi1 = Integer.parseInt(nesne1.getText().toString());
+    String ay = "";
+
+    switch (sayi1) {
+        case 1: ay = "Ocak"; break;
+        case 2: ay = "Şubat"; break;
+        case 3: ay = "Mart"; break;
+        case 4: ay = "Nisan"; break;
+        case 5: ay = "Mayıs"; break;
+        case 6: ay = "Haziran"; break;
+        case 7: ay = "Temmuz"; break;
+        case 8: ay = "Ağustos"; break;
+        case 9: ay = "Eylül"; break;
+        case 10: ay = "Ekim"; break;
+        case 11: ay = "Kasım"; break;
+        case 12: ay = "Aralık"; break;
+        default: ay = "Hatalı giriş yaptınız";
+    <span class="hl">}</span>
+
+    nesne1.setText(ay);
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Kullanıcının girdiği değeri tam sayıya çevirip sayi1'e alıyoruz. ay adında boş bir String tanımlıyoruz. switch ile sayi1'i değerlendiriyor, her case'te ay değişkenine ayın adını atayıp break ile switch'ten çıkıyoruz.”</p>
+        <p class="say">“Sonunda ay'ı setText ile tekrar EditText'e yazdırıyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda bir satırda noktalı virgül unutulup hata alınıyor; sınıfta da sık yapılan bir hatadır. Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç.</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Telefonun takvim uygulaması, tarih bilgisini (ör. 2026-03-...) ekranda “Mart” olarak göstermek için ayın numarasını adına çevirir.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bu uygulamayı if-else if ile yazsaydık kaç tane else if gerekirdi? Hangisi daha okunaklı?”</p>
+        <details><summary>Beklenen cevap</summary><p>1 if + 11 else if + 1 else. switch-case daha sade ve okunaklıdır.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“switch-case konusu bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Her case'in sonuna ne yazılır?</li>
+          <li>Hiçbir case'e uymayan durum için ne kullanılır?</li>
+          <li>switch içinde String kullanırsak case nasıl yazılır?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. break; · 2. default · 3. case "metin":</p></details>
+      </div>
+    </section>
+
+    <h2>Bonus görev</h2>
+    <section class="step">
+      <div class="block guncel">
+        <span class="tag guncel">Hızlı bitirenler için</span>
+        <p>Aynı uygulamayı haftanın günleri için yazın: 1 → Pazartesi … 7 → Pazar. Hafta sonunu ayrıca belirtmek için <code class="inline">case 6: case 7: gun = "Hafta sonu"; break;</code> gibi iki case'i birleştirmeyi deneyin.</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. switch-case hangi durumlarda tercih edilir?</summary><p>Tek bir değerin birçok sabit seçenekle karşılaştırıldığı çok durumlu işlemlerde.</p></details>
+    <details><summary>2. break ne işe yarar?</summary><p>switch'ten çıkılmasını sağlar; unutulursa alttaki case'ler de çalışır.</p></details>
+    <details><summary>3. default zorunlu mudur?</summary><p>Hayır, isteğe bağlıdır.</p></details>
+    <details><summary>4. switch ifadesi hangi tiplerde olabilir?</summary><p>int, String, char (ve benzeri).</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-23.html">← Ders 23</a>
+      <a class="btn" href="ders-25.html">Ders 25 →</a>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 24 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

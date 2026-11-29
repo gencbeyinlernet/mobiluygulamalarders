@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 26 · while ve do-while</title>
+  <meta name="description" content="Eğitmen rehberi: Belirli ve belirsiz döngü; while ve do-while farkı; girilen sayının faktöriyelini hesaplayan uygulama.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 26 · Eğitmen rehberi</p>
+    <h1>Döngüler 2: while, do-while ve Faktöriyel</h1>
+    <p class="lead">Belirli ve belirsiz döngü; while ve do-while farkı; girilen sayının faktöriyelini hesaplayan uygulama. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/eYJx1fj49Ao" title="Ders 26 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=eYJx1fj49Ao&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=26" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Belirli ve belirsiz döngü farkını açıklar.</li>
+          <li>while ile faktöriyel hesaplar.</li>
+          <li>while ile do-while farkını açıklar.</li>
+          <li>long tipini büyük sonuçlar için kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Faktöriyeli hatırlat: 5! = 1·2·3·4·5 = 120.</li>
+          <li>Uygulamayı önceden dene.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Belirli ve belirsiz döngü</a></li>
+        <li><a href="#adim-2">Ekran tasarımı</a></li>
+        <li><a href="#adim-3">while ile faktöriyel</a></li>
+        <li><a href="#adim-4">do-while ile aynı uygulama</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir oyunda “canın 0 olana kadar oynamaya devam et” kuralı var. Oyun kaç tur sürer? Önceden bilebilir miyiz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Bilemeyiz; oyuncuya bağlıdır. Tekrar sayısı önceden bilinmeyen, bir şarta bağlı döngülere belirsiz döngü denir. while ve do-while bunun için kullanılır.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · while ve do-while</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Belirli ve belirsiz döngü</h3><span class="sure">6 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Önceki dersimizde for döngüsünün belirli döngü olduğunu söyledik: başlangıç değeri, bitiş şartı ve artış miktarı bellidir; for'un kaç kez tekrar edeceğini biliriz.”</p>
+        <p class="say">“while ve do-while ise belirsiz döngülerde de kullanılabilir: tekrar sayısını bilmeyiz; şart sürdüğü sürece döngü devam eder, şart sağlanmadığı anda biter.”</p>
+        <p class="say">“Bugünkü örnekte while'ı for gibi kullanacağız: sayaç tanımlayacak, sayaca göre şart koyacak ve döngü içinde sayacı artıracağız.”</p>
+      </div>
+      <p class="code-title">while ve do-while yapısı</p>
+<pre><code>while (koşul) {
+    // koşul true olduğu sürece tekrar eder
+}
+
+do {
+    // önce bir kez çalışır, sonra koşula bakılır
+} while (koşul);</code></pre>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Müzik uygulamasında “tekrar modu açık olduğu sürece şarkıyı çal”; video yüklenirken “bağlantı kurulana kadar dene” — kaç tur süreceği baştan bilinmez.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Faktöriyel uygulaması</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Ekran tasarımı</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">Faktoriyel</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li><span class="ui">Plain Text</span>: <code class="inline">Name</code>'i sil, <span class="ui">hint</span>: <code class="inline">Bir sayı giriniz</code>.</li>
+          <li><span class="ui">Button</span>: text <code class="inline">HESAPLA</code>, onClick <code class="inline">onayla</code>.</li>
+          <li><span class="ui">TextView</span>: text <code class="inline">Sonuç:</code>.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>while ile faktöriyel</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">EditText nesne1;</code>, <code class="inline">TextView nesne2;</code> ve <code class="inline">onCreate</code>'te iki <code class="inline">findViewById</code>.</li>
+          <li><code class="inline">onayla</code> metodunu yaz. Önce bilerek <code class="inline">nesne2.setText(sonuc);</code> yaz.<span class="sonuc">Kırmızı çizilir: setText long değeri doğrudan kabul etmez.</span></li>
+          <li>Satırı <code class="inline">nesne2.setText("Sonuç: " + sonuc);</code> yap.<span class="sonuc">Hata kaybolur.</span></li>
+          <li>Çalıştır: 5 → HESAPLA.<span class="sonuc">Sonuç: 120</span></li>
+          <li>6 → <span class="sonuc">Sonuç: 720</span> 10 → <span class="sonuc">Sonuç: 3628800</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java → onayla (while)</p>
+<pre><code>public void onayla(View view) {
+    int sayi = Integer.parseInt(nesne1.getText().toString());
+    int sayac = 1;
+    long sonuc = 1;
+
+    while (sayac &lt;= sayi) {
+        sonuc = sonuc * sayac;
+        sayac++;
+    }
+
+    nesne2.setText("Sonuç: " + sonuc);
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Sayacı 0'dan değil 1'den başlatıyoruz; çünkü çarpma işleminde 0 yutan elemandır, sonuç 0 çıkar. Sonucu da 1'den başlatıyoruz.”</p>
+        <p class="say">“Faktöriyel çok hızlı büyüdüğü için sonucu long tanımlıyoruz. Döngü sayaç kullanıcının girdiği sayıya eşit olana kadar sürüyor; her turda sonucu sayaçla çarpıp sayacı mutlaka artırıyoruz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tur</th><th>sayac</th><th>sonuc (5! için)</th></tr></thead>
+          <tbody>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>3</td><td>6</td></tr>
+<tr><td>4</td><td>4</td><td>24</td></tr>
+<tr><td>5</td><td>5</td><td>120</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“sayac++ satırını unutursak ne olur?”</p>
+        <details><summary>Beklenen cevap</summary><p>sayac hep 1 kalır, koşul hiç false olmaz: sonsuz döngü. Uygulama donar. (Sınıfta denemeyin ya da hemen ■ ile durdurun.)</p></details>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>long en fazla 20!'i doğru tutabilir. 21! ve üstünde taşma olur ve yanlış (hatta negatif) sonuç çıkar; bu bir mantık hatasıdır (Ders 17).</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>do-while ile aynı uygulama</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">while (sayac &lt;= sayi)</code> satırını kes (<kbd>Ctrl</kbd>+<kbd>X</kbd>), döngü bloğunun kapanış <code class="inline">}</code>'ının sonuna yapıştır ve sonuna noktalı virgül ekle.</li>
+          <li>Bloğun başına <code class="inline">do</code> yaz.</li>
+          <li>Çalıştır: 5, 6, 10.<span class="sonuc">Aynı sonuçlar: 120, 720, 3628800.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java → onayla (do-while)</p>
+<pre><code>public void onayla(View view) {
+    int sayi = Integer.parseInt(nesne1.getText().toString());
+    int sayac = 1;
+    long sonuc = 1;
+
+    <span class="hl">do {</span>
+        sonuc = sonuc * sayac;
+        sayac++;
+    <span class="hl">} while (sayac &lt;= sayi);</span>
+
+    nesne2.setText("Sonuç: " + sonuc);
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“do-while'ın while'dan tek farkı şu: while'da şart sağlanmıyorsa döngü içindeki kodlar hiç çalışmaz. do-while'da şart sağlanmasa bile kodlar en az bir kez çalışır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>while</th><th>do-while</th></tr></thead>
+          <tbody>
+<tr><td>Şart ne zaman kontrol edilir?</td><td>Başta</td><td>Sonda</td></tr>
+<tr><td>Şart baştan false ise</td><td>Hiç çalışmaz</td><td>Bir kez çalışır</td></tr>
+<tr><td>Sonda noktalı virgül</td><td>Yok</td><td><code class="inline">while (koşul);</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Kullanıcı 0 girerse while ve do-while sürümleri ne sonuç verir?”</p>
+        <details><summary>Beklenen cevap</summary><p>İkisi de 1 verir (0! = 1, doğru). while'da döngü hiç çalışmaz, sonuç 1 kalır; do-while'da döngü bir kez çalışır: 1 × 1 = 1. Farkı görmek için sayac'ı 5'ten başlatıp sayi = 1 ile deneyebilirsin.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“while ve do-while komutlarına değindik ve faktöriyel hesapladık.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Belirsiz döngü ne demektir?</li>
+          <li>Şart baştan false olsa bile en az bir kez çalışan döngü hangisidir?</li>
+          <li>Faktöriyel hesabında sonuç değişkeni neden 1'den başlar?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. Tekrar sayısı önceden bilinmeyen, şarta bağlı döngü · 2. do-while · 3. 0 ile çarpım her zaman 0 verir</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. for ile while farkı nedir?</summary><p>for belirli döngüdür; while belirsiz döngülerde de kullanılabilir.</p></details>
+    <details><summary>2. while ile do-while farkı nedir?</summary><p>do-while şart sağlanmasa bile en az bir kez çalışır.</p></details>
+    <details><summary>3. 5! kaçtır?</summary><p>120</p></details>
+    <details><summary>4. Sonsuz döngü neden oluşur?</summary><p>Koşul hiç false olmazsa (ör. sayacı artırmayı unutmak).</p></details>
+    <details><summary>5. Faktöriyel sonucu için neden long kullanıldı?</summary><p>Sonuç çok hızlı büyür; int yetmez.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-25.html">← Ders 25</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 27 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 26 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

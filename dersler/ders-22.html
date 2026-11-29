@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 22 · if-else: Switch Uygulaması</title>
+  <meta name="description" content="Eğitmen rehberi: Switch görünümü; isChecked, setVisibility (VISIBLE/GONE), onResume'da setOnCheckedChangeListener ve if-else ile konum ayarları uygulaması.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 22 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 4: Switch (Anahtar) ile if-else Uygulaması</h1>
+    <p class="lead">Switch görünümü; isChecked, setVisibility (VISIBLE/GONE), onResume'da setOnCheckedChangeListener ve if-else ile konum ayarları uygulaması. Toplam süre: yaklaşık 2 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/r7Gg7cNllcE" title="Ders 22 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=r7Gg7cNllcE&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=22" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Switch görünümünü ekler.</li>
+          <li>isChecked ile anahtarın durumunu okur.</li>
+          <li>setVisibility ile görünümleri gösterir/gizler.</li>
+          <li>Anahtar değiştiği anda kod çalıştırır (setOnCheckedChangeListener).</li>
+          <li>İç içe if-else yazar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Telefonunda Ayarlar → Konum ekranını göstermeye hazır ol (ana anahtar kapalıyken alt seçenekler pasifleşir).</li>
+          <li>Ders 2'deki yaşam döngüsünü (onResume) hatırlat.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Üç Switch ve bir Button</a></li>
+        <li><a href="#adim-2">onCreate: açılışta gizle/göster</a></li>
+        <li><a href="#adim-3">onResume: anahtar değişince çalışan kod</a></li>
+        <li><a href="#adim-4">onayla: iç içe if-else</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Telefonunuzda Konum'u kapatınca, konumu kullanan alt ayarlara ne oluyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>Alt ayarlar gizlenir ya da pasif olur; çünkü ana anahtar kapalıyken anlamları yoktur. Bugün aynısını yapan bir uygulama yazacağız: ana anahtar açılınca diğer iki anahtar görünecek.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Ekran</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Üç Switch ve bir Button</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">SwitchOrnek</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Common</span> (ya da <span class="ui">Buttons</span>) → <span class="ui">Switch</span>'i üç kez sürükle: birini ortaya, diğer ikisini altına, sağa yakın ve aynı hizada.</li>
+          <li>Altına bir <span class="ui">Button</span>. Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">ONAYLA</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">onayla</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">onayla</code> metodu çalışacak.</span></li>
+          <li>Switch'lerin <span class="ui">text</span>'lerini sırayla yap: <code class="inline">Konum servisleri</code>, <code class="inline">Konum gönder</code>, <code class="inline">Konum al</code>. (Attributes arama kutusuna <code class="inline">text</code> yazınca hemen bulunur.)</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Yeni sürümlerde Palette'teki Switch kodda <code class="inline">&lt;Switch&gt;</code> ya da <code class="inline">SwitchCompat</code> / <code class="inline">MaterialSwitch</code> olarak eklenebilir; Android Studio <code class="inline">&lt;Switch&gt;</code> için sarı uyarı verebilir. Bu derste <code class="inline">&lt;Switch&gt;</code> kullanıyoruz; uyarı uygulamanın çalışmasını engellemez.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Kodlama</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>onCreate: açılışta gizle/göster</h3><span class="sure">12 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>: sınıfın içine <code class="inline">Switch nesne1, nesne2, nesne3;</code> yaz.</li>
+          <li><code class="inline">onCreate</code>'te üçünü <code class="inline">findViewById</code> ile bağla (<code class="inline">R.id.switch1</code>, <code class="inline">switch2</code>, <code class="inline">switch3</code>).</li>
+          <li>Aşağıdaki if-else bloğunu yaz.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Çalıştır.<span class="sonuc">“Konum servisleri” kapalı; diğer iki anahtar görünmüyor.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Butondan bilgi almayacağımız için ona nesne oluşturmuyoruz; tıklanınca onayla metodu çalışacak.”</p>
+        <p class="say">“isChecked anahtarın açık olup olmadığını verir. Açıksa setVisibility ile diğer ikisini görünür (VISIBLE), kapalıysa görünmez (GONE) yapıyoruz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>onResume: anahtar değişince çalışan kod</h3><span class="sure">12 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">onCreate</code>'in altına <code class="inline">onResume</code> metodunu yaz. İpucu: <kbd>Ctrl</kbd>+<kbd>O</kbd> → <span class="ui">onResume</span> seç.</li>
+          <li>İçine <code class="inline">nesne1.setOnCheckedChangeListener(new</code> yazmaya başla; öneriden <span class="ui">CompoundButton.OnCheckedChangeListener</span>'ı seç.<span class="sonuc"><code class="inline">onCheckedChanged</code> metodu otomatik oluşur.</span></li>
+          <li>onCreate'teki if-else bloğunu kopyalayıp <code class="inline">onCheckedChanged</code>'in içine yapıştır.</li>
+          <li>Çalıştır. Konum servislerini aç.<span class="sonuc">Diğer iki anahtar görünür.</span> Kapat.<span class="sonuc">Gizlenir.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“onResume, aktivite yaşam döngüsünde Sürdürüldü durumunda çalışan metottur. Override ile bu metodu kendimize göre yeniden yazıyoruz.”</p>
+        <p class="say">“setOnCheckedChangeListener bir olay dinleyicisidir: birinci anahtar her değiştiğinde içindeki kod çalışır.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“onCreate'teki if-else uygulama açılırken bir kez çalışıyor. Kullanıcı anahtarı sonradan değiştirince neden yetmiyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>onCreate yalnızca ekran oluşturulurken çalışır. Sonraki değişiklikleri yakalamak için olay dinleyicisi (listener) gerekir.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>onayla: iç içe if-else</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">onayla</code> metodunu yaz. <code class="inline">!</code> işaretinin “değil” anlamına geldiğini hatırlat.</li>
+          <li>Çalıştır ve tablodaki dört durumu sırayla dene.</li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    Switch nesne1, nesne2, nesne3;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.switch1);
+        nesne2 = findViewById(R.id.switch2);
+        nesne3 = findViewById(R.id.switch3);
+
+        if (nesne1.isChecked()) {
+            nesne2.setVisibility(View.VISIBLE);
+            nesne3.setVisibility(View.VISIBLE);
+        } else {
+            nesne2.setVisibility(View.GONE);
+            nesne3.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        nesne1.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (nesne1.isChecked()) {
+                    nesne2.setVisibility(View.VISIBLE);
+                    nesne3.setVisibility(View.VISIBLE);
+                } else {
+                    nesne2.setVisibility(View.GONE);
+                    nesne3.setVisibility(View.GONE);
+                }
+            }
+        });
+    }
+
+    public void onayla(View view) {
+        if (!nesne1.isChecked()) {
+            Toast.makeText(this, "Konum servisleri kapalı", Toast.LENGTH_LONG).show();
+        } else {
+            if (nesne2.isChecked() == true &amp;&amp; nesne3.isChecked() == true) {
+                Toast.makeText(this, "Konum gönder ve konum al açık", Toast.LENGTH_LONG).show();
+            }
+            if (nesne2.isChecked() == true &amp;&amp; nesne3.isChecked() == false) {
+                Toast.makeText(this, "Konum gönder açık, konum al kapalı", Toast.LENGTH_LONG).show();
+            }
+            if (nesne2.isChecked() == false &amp;&amp; nesne3.isChecked() == false) {
+                Toast.makeText(this, "Konum gönder ve konum al kapalı", Toast.LENGTH_LONG).show();
+            }
+            if (nesne2.isChecked() == false &amp;&amp; nesne3.isChecked() == true) {
+                Toast.makeText(this, "Konum gönder kapalı, konum al açık", Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Konum servisleri</th><th>Konum gönder</th><th>Konum al</th><th>Mesaj</th></tr></thead>
+          <tbody>
+<tr><td>Kapalı</td><td>—</td><td>—</td><td>Konum servisleri kapalı</td></tr>
+<tr><td>Açık</td><td>Açık</td><td>Açık</td><td>Konum gönder ve konum al açık</td></tr>
+<tr><td>Açık</td><td>Açık</td><td>Kapalı</td><td>Konum gönder açık, konum al kapalı</td></tr>
+<tr><td>Açık</td><td>Kapalı</td><td>Kapalı</td><td>Konum gönder ve konum al kapalı</td></tr>
+<tr><td>Açık</td><td>Kapalı</td><td>Açık</td><td>Konum gönder kapalı, konum al açık</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda mesajlarda “gönder” ile “al” önce ters yazılıyor, sonra düzeltiliyor. Buradaki kod düzeltilmiş hâlidir: nesne2 = Konum gönder, nesne3 = Konum al. Yeni şablonda <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da bulunur; onları silme, kendi satırlarını <code class="inline">setContentView</code>'dan sonra ekle. <code class="inline">package</code> satırı da sende farklıdır.</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <code class="inline">View.GONE</code> görünümü tamamen kaldırır (yer de kaplamaz); <code class="inline">View.INVISIBLE</code> görünmez yapar ama yeri boş kalır. Sınıfta ikisini de deneyip farkı göster.
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“nesne2.isChecked() == true yerine kısaca ne yazabiliriz?”</p>
+        <details><summary>Beklenen cevap</summary><p>Sadece <code class="inline">nesne2.isChecked()</code>. false kontrolü için de <code class="inline">!nesne2.isChecked()</code>. isChecked zaten true/false döndürür.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if-else'leri kullanarak bir uygulama yapmış olduk.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Switch'in açık olup olmadığını hangi metot verir?</li>
+          <li>Bir görünümü tamamen gizlemek için hangi değer kullanılır?</li>
+          <li>Anahtar değiştiği anda kod çalıştırmak için hangi dinleyici eklenir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. isChecked() · 2. View.GONE · 3. setOnCheckedChangeListener</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. isChecked ne döndürür?</summary><p>Anahtar açıksa true, kapalıysa false.</p></details>
+    <details><summary>2. VISIBLE, GONE ve INVISIBLE farkı nedir?</summary><p>VISIBLE görünür; GONE tamamen kaldırır; INVISIBLE görünmez ama yeri kalır.</p></details>
+    <details><summary>3. onResume yaşam döngüsünde hangi duruma karşılık gelir?</summary><p>Sürdürüldü (Resumed).</p></details>
+    <details><summary>4. !nesne1.isChecked() ne anlama gelir?</summary><p>Birinci anahtar açık değilse (kapalıysa).</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-21.html">← Ders 21</a>
+      <a class="btn" href="ders-23.html">Ders 23 →</a>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 22 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

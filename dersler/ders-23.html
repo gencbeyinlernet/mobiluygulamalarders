@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 23 · if-else if: Not Hesaplama</title>
+  <meta name="description" content="Eğitmen rehberi: Birden çok koşul için if-else if yapısı; üç notun ortalamasını alıp 5'lik sistemdeki karşılığını gösteren uygulama.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 23 · Eğitmen rehberi</p>
+    <h1>Karar Yapıları 5: if-else if ile Not Hesaplama</h1>
+    <p class="lead">Birden çok koşul için if-else if yapısı; üç notun ortalamasını alıp 5'lik sistemdeki karşılığını gösteren uygulama. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/iyJfPmO1bhM" title="Ders 23 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=iyJfPmO1bhM&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=23" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>if, if-else ve if-else if farkını açıklar.</li>
+          <li>Üç EditText'ten not alıp ortalama hesaplar.</li>
+          <li>Aralık kontrolünü && ile yazar.</li>
+          <li>Hiçbir koşula uymayan durum için son else kullanır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Not aralıkları tablosunu tahtaya yaz.</li>
+          <li>Test için not üçlüleri hazırla (100,100,100 · 0,0,0 · 110,100,100 · 50,60,70).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Üç karar yapısının farkı</a></li>
+        <li><a href="#adim-2">Ekran tasarımı</a></li>
+        <li><a href="#adim-3">Kodlama</a></li>
+        <li><a href="#adim-4">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Karnede 100 üzerinden 78 alan bir öğrencinin 5'lik sistemde notu kaçtır? Bunu bulmak için kaç farklı aralığa bakarız?”</p>
+        <details><summary>Beklenen cevap</summary><p>78, 70–84 aralığında olduğu için 4'tür. 0'dan 5'e altı farklı aralık var; yani altı koşulu sırayla kontrol etmek gerekir. Bunu if-else if ile yapacağız.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · if-else if</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Üç karar yapısının farkı</h3><span class="sure">6 dk</span></div>
+      <p class="code-title">if-else if yapısı</p>
+<pre><code>if (koşul1) {
+    // koşul1 true ise
+} else if (koşul2) {
+    // koşul1 false, koşul2 true ise
+} else if (koşul3) {
+    // önceki koşullar false, koşul3 true ise
+} else {
+    // hiçbiri sağlanmazsa
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Yapı</th><th>Ne zaman?</th></tr></thead>
+          <tbody>
+<tr><td><code class="inline">if</code></td><td>Koşul true ise bir şey yap; değilse hiçbir şey yapma</td></tr>
+<tr><td><code class="inline">if-else</code></td><td>İki durum: doğruysa şunu, değilse bunu yap</td></tr>
+<tr><td><code class="inline">if-else if</code></td><td>Birden fazla koşul: sırayla kontrol et, ilk doğru olanı çalıştır</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“if-else if'te ilk koşul kontrol edilir; true ise komutları çalışır. false ise else if ile ikinci koşula bakılır. Bu şekilde birden fazla koşulu sırayla kontrol edebiliyoruz.”</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · Not uygulaması</h2>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Ekran tasarımı</h3><span class="sure">10 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">NotHesapla</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Plain Text</span>'i üç kez sürükle (biraz sola yakın, sağda düğmeye yer kalsın). Üçünün de <code class="inline">Name</code> yazısını sil.</li>
+          <li><span class="ui">hint</span>'leri yap: <code class="inline">1. notu giriniz</code>, <code class="inline">2. notu giriniz</code>, <code class="inline">3. notu giriniz</code>. (İlkini yazıp <kbd>Ctrl</kbd>+<kbd>C</kbd>, diğerlerine <kbd>Ctrl</kbd>+<kbd>V</kbd> ile yapıştırıp numarayı değiştir.)</li>
+          <li>Sağa bir <span class="ui">Button</span>. Attributes arama kutusuna <code class="inline">text</code> yaz, değeri <code class="inline">ONAYLA</code> yap.</li>
+          <li>Düğmeyi seç; Attributes'ın üstündeki arama (büyüteç) kutusuna <code class="inline">onClick</code> yaz, çıkan kutuya <code class="inline">onayla</code> yaz, <kbd>Enter</kbd>.<span class="sonuc">Düğmeye basılınca <code class="inline">onayla</code> metodu çalışacak.</span></li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Kodlama</h3><span class="sure">18 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span>: <code class="inline">EditText nesne1, nesne2, nesne3;</code> ve <code class="inline">onCreate</code>'te üç <code class="inline">findViewById</code>.</li>
+          <li><code class="inline">onayla</code> metodunu yaz. Üç <code class="inline">parseInt</code> satırını bir kez yazıp kopyala-yapıştır ile çoğalt, numaraları değiştir.</li>
+          <li>İlk if'i ve Toast'ı yazınca kopyalayıp else if'lere yapıştır; yalnızca aralığı ve mesajı değiştir.</li>
+          <li>Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Çalıştır ve test et: 100, 100, 100.<span class="sonuc">“5 ile geçtiniz”</span></li>
+          <li>110, 100, 100.<span class="sonuc">“Girilen not bilgileri hatalıdır”</span></li>
+          <li>0, 0, 0.<span class="sonuc">“0 ile kaldınız”</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java → onayla</p>
+<pre><code>public void onayla(View view) {
+    int sayi1 = Integer.parseInt(nesne1.getText().toString());
+    int sayi2 = Integer.parseInt(nesne2.getText().toString());
+    int sayi3 = Integer.parseInt(nesne3.getText().toString());
+
+    float ort = (sayi1 + sayi2 + sayi3) / 3;
+
+    if (ort &gt;= 0 &amp;&amp; ort &lt; 25) {
+        Toast.makeText(this, "0 ile kaldınız", Toast.LENGTH_LONG).show();
+    } else if (ort &gt;= 25 &amp;&amp; ort &lt; 50) {
+        Toast.makeText(this, "1 ile kaldınız", Toast.LENGTH_LONG).show();
+    } else if (ort &gt;= 50 &amp;&amp; ort &lt; 60) {
+        Toast.makeText(this, "2 ile geçtiniz", Toast.LENGTH_LONG).show();
+    } else if (ort &gt;= 60 &amp;&amp; ort &lt; 70) {
+        Toast.makeText(this, "3 ile geçtiniz", Toast.LENGTH_LONG).show();
+    } else if (ort &gt;= 70 &amp;&amp; ort &lt; 85) {
+        Toast.makeText(this, "4 ile geçtiniz", Toast.LENGTH_LONG).show();
+    } else if (ort &gt;= 85 &amp;&amp; ort &lt;= 100) {
+        Toast.makeText(this, "5 ile geçtiniz", Toast.LENGTH_LONG).show();
+    } else {
+        Toast.makeText(this, "Girilen not bilgileri hatalıdır", Toast.LENGTH_LONG).show();
+    }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ortalama</th><th>Sonuç</th></tr></thead>
+          <tbody>
+<tr><td>0 – 24</td><td>0 ile kaldınız</td></tr>
+<tr><td>25 – 49</td><td>1 ile kaldınız</td></tr>
+<tr><td>50 – 59</td><td>2 ile geçtiniz</td></tr>
+<tr><td>60 – 69</td><td>3 ile geçtiniz</td></tr>
+<tr><td>70 – 84</td><td>4 ile geçtiniz</td></tr>
+<tr><td>85 – 100</td><td>5 ile geçtiniz</td></tr>
+<tr><td>Diğer</td><td>Girilen not bilgileri hatalıdır</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ortalama bölme işlemi olduğu için ondalıklı çıkabilir; bu yüzden float tanımladık.”</p>
+        <p class="say">“Son else'ten sonra koşul yazmıyoruz: önceki koşulların hiçbirine uymayan her durum buraya düşer.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <code class="inline">(sayi1 + sayi2 + sayi3) / 3</code> tam sayı bölmesidir; ondalık kısım atılır (ör. 299/3 = 99). Bu programda aralık sınırları tam sayı olduğu için sonuç değişmez. Kesin ortalama için <code class="inline">/ 3f</code> yazılır: 99.666...
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda Infer Constraints unutulup görünümler üst üste biniyor; sonra yapılıyor. Sınıfta bunu bilerek gösterebilirsin. Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“110, 0, 0 notlarını girersek ne olur? Program bu hatayı yakalar mı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Ortalama 36 çıkar, “1 ile kaldınız” der. Program her notu ayrı kontrol etmediği için 110'u yakalayamaz. Çözüm: önce her notun 0–100 arasında olduğunu kontrol eden bir if eklemek.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Birden fazla koşulu kullanabildiğimiz if-else if yapısı bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>if-else if'te son else ne zaman çalışır?</li>
+          <li>Ortalama 84,5 ise hangi mesaj çıkar?</li>
+          <li>“ort 50 ile 60 arasında” koşulu nasıl yazılır?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. Hiçbir koşul sağlanmadığında · 2. “4 ile geçtiniz” · 3. ort >= 50 && ort < 60</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. if-else if ne zaman kullanılır?</summary><p>Birden fazla koşulun sırayla kontrol edilmesi gerektiğinde.</p></details>
+    <details><summary>2. Ortalama için neden float kullandık?</summary><p>Bölme sonucu ondalıklı çıkabilir.</p></details>
+    <details><summary>3. Aralık kontrolünde iki koşulu birleştiren operatör hangisidir?</summary><p>&& (ve).</p></details>
+    <details><summary>4. Koşullardan biri true olunca sonraki else if'ler kontrol edilir mi?</summary><p>Hayır; ilk doğru koşulun bloğu çalışır, gerisi atlanır.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-22.html">← Ders 22</a>
+      <a class="btn" href="ders-24.html">Ders 24 →</a>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 23 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

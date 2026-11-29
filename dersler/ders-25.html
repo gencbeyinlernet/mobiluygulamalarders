@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 25 · Sayaçlar ve for Döngüsü</title>
+  <meta name="description" content="Eğitmen rehberi: Sayaç artırma/azaltma yöntemleri (x = x + 1, x += 1, x++); sayaç uygulaması ve for döngüsü ile 0–15 arası çift, tek ve tüm sayıları listeleme.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 25 · Eğitmen rehberi</p>
+    <h1>Döngüler 1: Sayaçlar ve for Döngüsü</h1>
+    <p class="lead">Sayaç artırma/azaltma yöntemleri (x = x + 1, x += 1, x++); sayaç uygulaması ve for döngüsü ile 0–15 arası çift, tek ve tüm sayıları listeleme. Toplam süre: yaklaşık 2 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/Pro88J7We5A" title="Ders 25 videosu" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=Pro88J7We5A&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=25" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Bir değişkeni üç farklı yolla artırır/azaltır.</li>
+          <li>Butonla artan/azalan sayaç uygulaması yapar.</li>
+          <li>for döngüsünün üç bölümünü açıklar.</li>
+          <li>for ile belirli aralıktaki sayıları listeler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>for döngüsü şemasını (başlangıç; koşul; artış) tahtaya çiz.</li>
+          <li>Uygulamaları önceden dene.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Artırma ve azaltma yöntemleri</a></li>
+        <li><a href="#adim-2">Sayaç uygulaması</a></li>
+        <li><a href="#adim-3">for döngüsünün yapısı</a></li>
+        <li><a href="#adim-4">for ile sayı listeleme uygulaması</a></li>
+        <li><a href="#adim-5">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Tahtaya 1'den 1000'e kadar sayıları yazmanız istense kaç satır yazardınız? Bilgisayara yazdırmak için 1000 satır kod mu gerekir?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. “1'den başla, 1000 olana kadar, birer artırarak yaz” diyen tek bir döngü yeter. Bugün for döngüsünü ve onun temeli olan sayaçları öğreneceğiz.</p></details>
+      </div>
+    </section>
+
+    <h2>Bölüm 1 · Sayaçlar</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Artırma ve azaltma yöntemleri</h3><span class="sure">6 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Döngülere geçmeden önce sayaçlar konusunun iyi anlaşılması gerekiyor. for, while ve do-while döngülerinin hepsinde sıklıkla değişken artırıp azaltacağız.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>İşlem</th><th>Uzun</th><th>Birleşik atama</th><th>Kısa</th></tr></thead>
+          <tbody>
+<tr><td>1 artır</td><td><code class="inline">x = x + 1</code></td><td><code class="inline">x += 1</code></td><td><code class="inline">x++</code></td></tr>
+<tr><td>1 azalt</td><td><code class="inline">x = x - 1</code></td><td><code class="inline">x -= 1</code></td><td><code class="inline">x--</code></td></tr>
+<tr><td>5 artır</td><td><code class="inline">x = x + 5</code></td><td><code class="inline">x += 5</code></td><td>—</td></tr>
+<tr><td>5 azalt</td><td><code class="inline">x = x - 5</code></td><td><code class="inline">x -= 5</code></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Sayaç uygulaması</h3><span class="sure">15 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">SayacOrnek</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Bir <span class="ui">TextView</span>, altına yan yana iki <span class="ui">Button</span> ekle.</li>
+          <li>Birinci düğme: text <code class="inline">ARTIR</code>, onClick <code class="inline">artir</code>. İkinci düğme: text <code class="inline">AZALT</code>, onClick <code class="inline">azalt</code>.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+          <li><span class="ui">MainActivity.java</span>'ya aşağıdaki kodu yaz. Kırmızı görünen sınıf adlarının (EditText, Button, View, Toast...) üzerine gelip <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.<span class="sonuc">En üste import satırları eklenir, kırmızılık gider.</span></li>
+          <li>Çalıştır; ARTIR'a üç kez bas.<span class="sonuc">1, 2, 3</span></li>
+          <li>AZALT'a bas.<span class="sonuc">2</span></li>
+          <li><code class="inline">sayac = sayac + 1;</code> satırını <code class="inline">sayac = sayac + 3;</code> yap ve tekrar dene.<span class="sonuc">Üçer üçer artar.</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    TextView nesne1;
+    int sayac = 0;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.textView);
+    }
+
+    public void artir(View view) {
+        sayac = sayac + 1;      // ya da: sayac += 1;  ya da: sayac++;
+        nesne1.setText("" + sayac);
+    }
+
+    public void azalt(View view) {
+        sayac = sayac - 1;      // ya da: sayac -= 1;  ya da: sayac--;
+        nesne1.setText("" + sayac);
+    }
+}</code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda üç yöntem alt alta yazılıyor; üçü birlikte yazılırsa sayaç her basışta 3 artar. Bir tanesini kullanın, diğerlerini yorum satırı yapın. Videoda metot adı “artır” diye Türkçe karakterle yazılıyor; burada <code class="inline">artir</code> kullanıyoruz.</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <code class="inline">"" + sayac</code> sayıyı metne çevirmenin kısa yoludur (boş metin + sayı = metin). <code class="inline">String.valueOf(sayac)</code> ile aynı işi yapar.
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Instagram beğeni düğmesi, alışveriş sepetindeki ürün adedi (+ / −), adım sayar uygulamaları birer sayaçtır.</p>
+      </div>
+    </section>
+
+    <h2>Bölüm 2 · for döngüsü</h2>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>for döngüsünün yapısı</h3><span class="sure">6 dk</span></div>
+      <p class="code-title">for yapısı</p>
+<pre><code>for (başlangıç; koşul; artış) {
+    // tekrar edecek komutlar
+}
+
+for (int say = 0; say &lt;= 15; say++) {
+    // say: 0, 1, 2, ..., 15
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“for belirli bir döngüdür: başlangıç değerimiz, bitiş koşulumuz ve artış miktarımız bellidir. Programda belirli sayıda tekrar edecek kodlar varsa bunları for döngüsünün içine yazarız.”</p>
+        <p class="say">“Parantez içine önce döngü değişkenini, yani sayacı tanımlarız; sonra döngünün nereye kadar süreceğini belirten koşulu; son olarak sayacın artış ya da azalış miktarını yazarız.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“for (int i = 1; i <= 10; i++) döngüsü kaç kez çalışır? for (int i = 0; i < 10; i += 2)?”</p>
+        <details><summary>Beklenen cevap</summary><p>İlki 10 kez (1–10). İkincisi 5 kez (0, 2, 4, 6, 8).</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>for ile sayı listeleme uygulaması</h3><span class="sure">20 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">File → New → New Project</span> → <span class="ui">Empty Views Activity</span> (videodaki eski sürümde <span class="ui">Empty Activity</span>) → <span class="ui">Next</span>. <span class="ui">Name</span>: <code class="inline">ForOrnekleri</code>, <span class="ui">Language</span>: <span class="ui">Java</span> → <span class="ui">Finish</span>.<span class="sonuc">Klasörlerin oluşmasını bekle; yeşil ▶ aktif olunca hazırdır.</span></li>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ortadaki Hello World! yazısını seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Text</span> → <span class="ui">Multiline Text</span>'i ekranın üstüne sürükle (çok satırlı EditText).</li>
+          <li>Altına üç <span class="ui">Button</span>: text <code class="inline">ÇİFT SAYILAR</code> / onClick <code class="inline">ciftSay</code>; <code class="inline">TEK SAYILAR</code> / <code class="inline">tekSay</code>; <code class="inline">TÜM LİSTE</code> / <code class="inline">tumSay</code>.</li>
+          <li>Boş alana tıkla → <span class="ui">Infer Constraints</span> (tasarım haritasında 4).<span class="sonuc">Kırmızı ünlemler kaybolur. Bunu unutursan görünümler uygulamada sol üstte üst üste biner.</span></li>
+          <li>Aşağıdaki kodu yaz; önce yalnızca ciftSay'ı yazıp dene, sonra kopyalayıp tekSay ve tumSay'a çevir.</li>
+          <li>Çalıştır: ÇİFT SAYILAR.<span class="sonuc">0, 2, 4, …, 14 alt alta</span></li>
+          <li>TEK SAYILAR.<span class="sonuc">1, 3, …, 15</span></li>
+          <li>TÜM LİSTE.<span class="sonuc">0'dan 15'e hepsi</span></li>
+        </ol>
+      </div>
+      <p class="code-title">MainActivity.java</p>
+<pre><code>public class MainActivity extends AppCompatActivity {
+
+    EditText nesne1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        nesne1 = findViewById(R.id.editTextTextMultiLine);
+    }
+
+    public void ciftSay(View view) {
+        nesne1.setText("");
+        for (int say = 0; say &lt;= 15; say = say + 2) {
+            nesne1.setText(nesne1.getText() + "\n" + say);
+        }
+    }
+
+    public void tekSay(View view) {
+        nesne1.setText("");
+        for (int say = 1; say &lt;= 15; say = say + 2) {
+            nesne1.setText(nesne1.getText() + "\n" + say);
+        }
+    }
+
+    public void tumSay(View view) {
+        nesne1.setText("");
+        for (int say = 0; say &lt;= 15; say = say + 1) {
+            nesne1.setText(nesne1.getText() + "\n" + say);
+        }
+    }
+}</code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Döngü her turda kutudaki eski yazıyı alıp sonuna yeni satır ve sayıyı ekliyor. \n satır atlatır.”</p>
+        <p class="say">“Çift sayılar için 0'dan, tek sayılar için 1'den başlatıp ikişer artırıyoruz; tümü için birer artırıyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda kutu temizlenmediği için düğmelere art arda basınca listeler birbirine ekleniyor. Her metodun başına <code class="inline">nesne1.setText("");</code> ekledik. Kodlardaki <code class="inline">R.id.editTextText</code> gibi id'ler sürüme göre farklı olabilir (ör. <code class="inline">editTextTextPersonName</code>). Kendi id'ni öğrenmek için <span class="ui">activity_main.xml</span> → <span class="ui">Code</span>'da <code class="inline">android:id="@+id/..."</code> satırına bak ya da <code class="inline">R.id.</code> yazınca çıkan listeden seç.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Çift sayıları <code class="inline">say % 2 == 0</code> koşuluyla nasıl bulurduk?”</p>
+        <details><summary>Beklenen cevap</summary><p>Birer artan döngü kurup içinde <code class="inline">if (say % 2 == 0)</code> ise yazdırırdık. Mod konusu (Ders 14) ile döngüyü birleştirir.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Bir müzik uygulamasının çalma listesindeki şarkıları sırayla göstermesi, galeride fotoğrafların tek tek listelenmesi döngülerle yapılır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Sayaçlar ve for komutu bu şekilde.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>x’i 1 artırmanın en kısa yolu nedir?</li>
+          <li>for parantezindeki üç bölüm nedir?</li>
+          <li>0’dan 20’ye beşer artan for döngüsünü yazın.</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. x++ · 2. Başlangıç; koşul; artış · 3. for (int i = 0; i <= 20; i += 5)</p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. x = x + 1 ifadesinin diğer iki yazılışı nedir?</summary><p>x += 1 ve x++</p></details>
+    <details><summary>2. for neden belirli bir döngüdür?</summary><p>Başlangıcı, bitiş koşulu ve artış miktarı baştan bellidir.</p></details>
+    <details><summary>3. "\n" ne işe yarar?</summary><p>Alt satıra geçirir.</p></details>
+    <details><summary>4. 1'den 15'e tek sayılar için for nasıl yazılır?</summary><p>for (int say = 1; say <= 15; say = say + 2)</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-24.html">← Ders 24</a>
+      <a class="btn" href="ders-26.html">Ders 26 →</a>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 25 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
