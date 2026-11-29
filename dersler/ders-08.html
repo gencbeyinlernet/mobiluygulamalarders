@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 8 · Temel View Sınıfları: Button</title>
+  <meta name="description" content="Eğitmen rehberi: Button görünümü, onClick niteliği ile Java metodu çağırma ve Logcat'te Log mesajı görme.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 8 · Eğitmen rehberi</p>
+    <h1>Temel View Sınıfları 3: Button</h1>
+    <p class="lead">Button görünümü, onClick niteliği ile Java metodu çağırma ve Log mesajını Logcat'te görme. Öğrencilerin ilk Java kodu. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/yzmJiePWWYw" title="Ders 8 videosu: Button" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=yzmJiePWWYw&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=8" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 9” = Logcat) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>Button görünümünü ekler ve niteliklerini değiştirir.</li>
+          <li>onClick niteliği ile bir Java metodu çağırır.</li>
+          <li>MainActivity.java'ya basit bir metot yazar.</li>
+          <li>Log mesajını Logcat'te görüntüler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 7'deki projeyi aç, emülatörü başlat.</li>
+          <li>Logcat panelinin yerini bul (sol şeridin altındaki kedi simgesi).</li>
+          <li>Kodu bir kez kendin dene; özellikle <kbd>Alt</kbd>+<kbd>Enter</kbd> ile import eklemeyi.</li>
+          <li>Öğrencilere “ilk Java kodumuzu yazacağız” diye önceden heyecan verici bir duyuru yap.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Tekrar</a></li>
+        <li><a href="#adim-2">Button ekleme ve yerleştirme</a></li>
+        <li><a href="#adim-3">match_parent ve wrap_content</a></li>
+        <li><a href="#adim-4">onClick niteliği</a></li>
+        <li><a href="#adim-5">Java metodunu yazma</a></li>
+        <li><a href="#adim-6">Log ile mesaj yazdırma</a></li>
+        <li><a href="#adim-7">Logcat'te mesajı görme</a></li>
+        <li><a href="#adim-8">Kapanış ve çıkış bileti</a></li>
+        <li><a href="#ek-etkinlik">Ek etkinlik: Toast mesajı</a></li>
+      </ol>
+    </div>
+
+    <!-- ===================== GİRİŞ ===================== -->
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bugün telefonunuzda kaç kez bir düğmeye dokundunuz? ‘Gönder’e basınca mesajın gitmesini kim, nasıl sağlıyor?”</p>
+        <details><summary>Beklenen cevap</summary><p>Sayısız kez. Düğmenin arkasında yazılımcının yazdığı bir kod (metot) vardır; düğmeye basılınca o kod çalışır. Bugün ilk kez bir düğmeye kendi Java kodumuzu bağlayacağız.</p></details>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Button görünümü</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Tekrar</h3><span class="sure">2 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize temel görünüm sınıfları 3 konusuyla devam ediyoruz. Bir önceki dersimizde mobil uygulamada metin girişi yapmamızı sağlayan EditText görünümünden bahsettik. Bu dersimizde ise Button, yani düğme görünümünden bahsedeceğiz.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Şifre kutusu için inputType ne olmalıydı?”</p>
+        <details><summary>Beklenen cevap</summary><p><code class="inline">textPassword</code></p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Button ekleme ve yerleştirme</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">activity_main.xml</span> → <span class="ui">Design</span>. Ekrandaki EditText'i seçip <kbd>Delete</kbd> ile sil.</li>
+          <li>Palette → <span class="ui">Buttons</span> (ya da <span class="ui">Common</span>) → <span class="ui">Button</span>'ı sürükleyip ekrana bırak.
+            <span class="konum">Tasarım haritasında 1</span></li>
+          <li>Kısıtlama araç çubuğundaki <span class="ui">Clear All Constraints</span> ile varsa kısıtlamaları sil.
+            <span class="konum">Tasarım haritasında 4</span></li>
+          <li>Düğmenin üst tutamacını ekranın üst kenarına, sol tutamacını sol kenara bağla.
+            <span class="sonuc">İki kısıtlama oluşur.</span></li>
+          <li>Düğmeyi fareyle tutup ekranın ortasına doğru sürükle.
+            <span class="sonuc">Kısıtlama çizgileri uzar, kenar boşlukları (margin) değişir.</span></li>
+          <li>Attributes'ta <span class="ui">text</span>'i <span class="ui">Tıklayınız</span> yap, <kbd>Enter</kbd>.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“ConstraintLayout'ta çalıştığım için kısıtlamaları belirtmem gerekiyor. Üst kenardan ve sol kenardan kısıtlamaları belirtip butonu uygulamanın ortasına doğru alıyorum. Butonun yazısını da ‘Tıklayınız’ diye değiştiriyorum.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>match_parent ve wrap_content</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Düğme seçiliyken Attributes'ta <span class="ui">layout_width</span> → <span class="ui">match_parent</span>.
+            <span class="sonuc">Düğme, kısıtlama verilen kenardan başlayarak ekranın boş kalan genişliğini kaplar.</span></li>
+          <li>Yazı bozulduysa <span class="ui">text</span>'i tekrar <span class="ui">Tıklayınız</span> olarak düzelt.</li>
+          <li><span class="ui">layout_width</span>'i tekrar <span class="ui">wrap_content</span> yap.</li>
+          <li>Sağ üstten <span class="ui">Code</span>'a geç. Düğmenin standart niteliklerini (id, layout_width, layout_height, text, kısıtlamalar) göster.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Daha önce gördüğümüz tanımlanmış niteliklerin hepsi burada da var ve aynı şekilde değiştirebiliyoruz. match_parent yapınca butonum kısıtlama belirtilen yerler dışındaki boş bölümü dolduruyor.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>Uygulamaların giriş ekranındaki “Giriş Yap” düğmesi genellikle ekranın soldan sağa tamamını kaplar (match_parent ya da 0dp). Küçük “Şifremi unuttum” bağlantısı ise yazısı kadar yer kaplar (wrap_content).</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · Düğmeye görev verme</h2>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>onClick niteliği</h3><span class="sure">5 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Düğmemize farklı bir nitelik daha ekleyeceğiz. Bu nitelik, Java'daki bir metodu çağırmamızı sağlıyor.”</p>
+        <p class="say">“Button görünümü üzerine tıklandığında ya da dokunulduğunda bir eylem gerçekleştirir. TextView ile aynı niteliklere sahip olmakla beraber kendine has nitelikleri de var. En çok kullanacağımız nitelik android:onClick.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Code</span> modunda <code class="inline">&lt;Button</code> etiketinin içinde yeni bir satır aç.</li>
+          <li><code class="inline">android:onClick</code> yazmaya başla, öneriden seç.</li>
+          <li>Tırnak içine metodun adını yaz: <code class="inline">islemYap</code>.
+            <span class="sonuc">Metot henüz yazılmadığı için isim altı kırmızı/sarı çizgili görünebilir; normaldir.</span></li>
+        </ol>
+      </div>
+<pre><code>        <span class="hl"><span class="a">android:onClick</span>=<span class="v">"islemYap"</span></span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda metodun adı “İşlem yap” diye söyleniyor. Kodda Türkçe karakter ve boşluk kullanmamak için <code class="inline">islemYap</code> yazıyoruz. Java'da metot adları küçük harfle başlar, sonraki kelimeler büyük harfle birleşir (camelCase).</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Düğmeye basınca ne olacağını XML'e mi, Java'ya mı yazarız?”</p>
+        <details><summary>Beklenen cevap</summary><p>XML'e yalnızca “basılınca şu metodu çağır” bilgisini yazarız (onClick). Ne olacağı, yani işin kendisi Java'daki metodun içine yazılır.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Java metodunu yazma</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">MainActivity.java</span> sekmesine tıkla.
+            <span class="konum">Editör sekmeleri (ana haritada 6)</span></li>
+          <li><code class="inline">import ...</code> satırının solundaki <span class="ui">+</span> ya da <code class="inline">...</code> işaretine tıkla.
+            <span class="sonuc">Gizli import (kütüphane) satırları açılır. “Kullandığımız hazır kütüphaneler burada” de.</span></li>
+          <li><code class="inline">onCreate</code> metodunun kapanış <code class="inline">}</code>'ının sonuna tıkla, <kbd>Enter</kbd> ile bir boş satır bırak.</li>
+          <li>Şunu yaz: <code class="inline">public void islemYap(View view)</code>
+            <span class="sonuc"><code class="inline">View</code> kelimesi kırmızı görünür.</span></li>
+          <li>İmleci kırmızı <code class="inline">View</code> kelimesinin üzerine koy, <kbd>Alt</kbd>+<kbd>Enter</kbd>'a bas, <span class="ui">Import class</span>'ı seç.
+            <span class="sonuc">En üste <code class="inline">import android.view.View;</code> satırı eklenir, kırmızılık gider.</span></li>
+          <li>Satırın sonuna süslü parantezleri aç ve kapat: <code class="inline">{ }</code>. İkisinin arasına <kbd>Enter</kbd> ile boş satır aç.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Java kodlarımızı MainActivity.java dosyasına yazacağız. Burada işlemYap metodumu yazmaya başlıyorum: public void islemYap.”</p>
+        <p class="say">“Şu ana kadar Java ile ilgili dersimiz olmadı. İlerleyen derslerde metot nedir, değişken nedir, sabit nedir, ekranda nasıl çıktı alırız, bunlara değineceğiz. Şimdilik sadece düğmenin bu metodu çağırdığını görmek istiyoruz.”</p>
+        <p class="say">“Bakın Alt+Enter yapmamızı istiyor. Alt+Enter'a bastığımda yukarıya bir kütüphane daha eklendiğini görüyorsunuz.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parça</th><th>Basit anlamı</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">public</code></td><td>Metot dışarıdan (XML'deki düğmeden) çağrılabilir.</td></tr>
+            <tr><td><code class="inline">void</code></td><td>Metot geriye bir değer döndürmez, sadece iş yapar.</td></tr>
+            <tr><td><code class="inline">islemYap</code></td><td>Metodun adı; onClick'e yazdığımız adla aynı olmalı.</td></tr>
+            <tr><td><code class="inline">(View view)</code></td><td>Tıklanan düğme bu metoda gönderilir.</td></tr>
+            <tr><td><code class="inline">{ }</code></td><td>Metodun gövdesi; yapılacak işler buraya yazılır.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>onClick ile çağrılan metot mutlaka <code class="inline">public void</code> olmalı ve parantez içinde <code class="inline">View view</code> almalıdır. Bu kurallardan biri eksikse uygulama düğmeye basıldığında kapanır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Log ile mesaj yazdırma</h3><span class="sure">6 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Süslü parantezlerin arasına şunu yaz: <code class="inline">Log.i("Etiket", "Düğmeye tıklandı");</code>
+            <span class="sonuc"><code class="inline">Log</code> kırmızı görünür.</span></li>
+          <li>İmleci <code class="inline">Log</code>'un üzerine koy, <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.
+            <span class="sonuc">En üste <code class="inline">import android.util.Log;</code> eklenir.</span></li>
+          <li>Satırın sonundaki noktalı virgülü (<code class="inline">;</code>) göster: “Java'da her komut noktalı virgülle biter.”</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Şimdi bir yazı yazdıracağız. Bu yazı Logcat dediğimiz bir ekranda görünecek. Log.i komutuyla bilgi verebiliyoruz: önce bir etiket, virgül, sonra mesajımız: Düğmeye tıklandı. Sonuna noktalı virgül koyuyoruz.”</p>
+        <p class="say">“Import kısmına dikkat edin: Alt+Enter'a basınca android.util.Log kütüphanesi eklendi. Bunları ilerleyen derslerde anlatacağız.”</p>
+      </div>
+
+      <p class="code-title">app/src/main/java/com/example/ilkuygulamam/MainActivity.java</p>
+<pre><code>package com.example.ilkuygulamam;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+    }
+
+    public void islemYap(View view) {
+        Log.i("Etiket", "Düğmeye tıklandı");
+    }
+}</code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>İlk satırdaki <code class="inline">package</code> satırı senin projende farklı olabilir; ona dokunma. Yeni sürümlerde <code class="inline">onCreate</code> içinde <code class="inline">EdgeToEdge</code> ve <code class="inline">ViewCompat</code> satırları da vardır; onları silme. Sadece <code class="inline">islemYap</code> metodunu ve iki import satırını ekle.</p>
+      </div>
+
+      <p class="code-title">activity_main.xml içindeki Button (örnek)</p>
+<pre><code>    <span class="t">&lt;Button</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/button"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginStart</span>=<span class="v">"150dp"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"300dp"</span>
+        <span class="hl"><span class="a">android:onClick</span>=<span class="v">"islemYap"</span></span>
+        <span class="a">android:text</span>=<span class="v">"Tıklayınız"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span></code></pre>
+      <p class="source">Margin değerleri düğmeyi nereye sürüklediğine göre sende farklı olur.</p>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Logcat'te mesajı görme</h3><span class="sure">8 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor (çalıştırmadan önce)</span>
+        <p class="soru">“Düğmeye basınca ‘Düğmeye tıklandı’ yazısı nerede görünecek? Telefon ekranında mı?”</p>
+        <details><summary>Beklenen cevap</summary><p>Hayır. Mobil uygulamada görünmez; Android Studio'daki Logcat panelinde görünür. Tahminleri aldıktan sonra göster.</p></details>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Yeşil <span class="ui">▶</span> ile uygulamayı yeniden çalıştır (ana haritada 3).</li>
+          <li><span class="ui">Logcat</span> panelini aç.
+            <span class="konum">Sol dikey şeridin altındaki kedi simgesi (ana haritada 9) ya da <span class="ui">View → Tool Windows → Logcat</span></span>
+            <span class="sonuc">Alt kısımda hızla akan satırlar görünür.</span></li>
+          <li>Logcat'in üstündeki filtre kutusuna <code class="inline">tag:Etiket</code> yaz.
+            <span class="sonuc">Liste boşalır; yalnızca bizim mesajlarımız gösterilecek.</span></li>
+          <li>Emülatörde <span class="ui">TIKLAYINIZ</span> düğmesine tıkla.
+            <span class="sonuc">Logcat'te <code class="inline">Etiket ... Düğmeye tıklandı</code> satırı çıkar.</span></li>
+          <li>Düğmeye birkaç kez daha bas.
+            <span class="sonuc">Her basışta yeni bir satır eklenir.</span></li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Logcat, bize uyarılar, hatalar ve bilgiler vermek için kullanılan bir çıktı ekranı. Butona tıkladığımda ‘Etiket: Düğmeye tıklandı’ bilgisini veriyor.”</p>
+        <p class="say">“Ne yapmış olduk? Button görünümüne bir Java metodunu çağırmasını ve bu metodun çalışmasını sağlamış olduk. Düğmenin en çok kullanacağımız niteliği bu olacak: tıklama gerçekleştiğinde bir metodu çağırmak.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Log mesajlarını uygulamayı kullanan kişi görür mü? O zaman yazılımcı bunları neden yazar?”</p>
+        <details><summary>Beklenen cevap</summary><p>Görmez; yalnızca geliştirici Logcat'te görür. Yazılımcı kodun hangi satırının çalıştığını takip etmek ve hataları bulmak için kullanır.</p></details>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor (hata deneyi)</span>
+        <p class="soru">“XML'de onClick'e ‘islemYap’ yerine ‘islemyap’ (küçük y) yazsaydık ne olurdu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Java büyük-küçük harf duyarlıdır. Metot bulunamaz ve düğmeye basınca uygulama kapanır; Logcat'te kırmızı hata mesajı çıkar. İstersen sınıfta deneyip hatayı Logcat'te gösterip geri düzelt.</p></details>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi · Log türleri</span>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Komut</th><th>Türü</th><th>Logcat'teki harf</th></tr></thead>
+            <tbody>
+              <tr><td><code class="inline">Log.v</code></td><td>Ayrıntılı (verbose)</td><td>V</td></tr>
+              <tr><td><code class="inline">Log.d</code></td><td>Hata ayıklama (debug)</td><td>D</td></tr>
+              <tr><td><code class="inline">Log.i</code></td><td>Bilgi (info)</td><td>I</td></tr>
+              <tr><td><code class="inline">Log.w</code></td><td>Uyarı (warning)</td><td>W</td></tr>
+              <tr><td><code class="inline">Log.e</code></td><td>Hata (error)</td><td>E</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Düğmenin diğer nitelikleri daha önceki görünümlerle aynı: ekrandaki yerini, genişliğini, yüksekliğini değiştirebiliyor, kısıtlamalarını belirtip yerleştirebiliyoruz. Button görünümümüz bu şekilde. Bir sonraki dersimizde görüşmek üzere.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>Düğmeye tıklanınca bir Java metodunun çalışmasını hangi nitelik sağlar?</li>
+          <li>Bu metodun parantezleri içine ne yazılmalıdır?</li>
+          <li>Log.i ile yazdırdığımız mesajı nerede gördük?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. <code class="inline">android:onClick</code> · 2. <code class="inline">View view</code> · 3. Logcat panelinde</p></details>
+      </div>
+    </section>
+
+    <!-- ===================== EK ETKİNLİK ===================== -->
+    <h2 id="ek-etkinlik">Ek etkinlik · Mesajı telefon ekranında gösterme (Toast)</h2>
+    <div class="block ek">
+      <span class="tag ek">Ek bilgi (videoda yok)</span>
+      <p>İsteğe bağlı, 8 dk. Log mesajını yalnızca biz görüyorduk. Toast ile mesaj telefon ekranında, altta kısa süreli bir baloncuk olarak çıkar. Öğrencilerin çok hoşuna gider.</p>
+    </div>
+    <section class="step">
+      <div class="step-head"><span class="step-num">+</span><h3>Toast ekleme</h3><span class="sure">8 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><code class="inline">islemYap</code> metodunda <code class="inline">Log.i</code> satırının altına yeni satır aç.</li>
+          <li>Şunu yaz: <code class="inline">Toast.makeText(this, "Düğmeye tıklandı", Toast.LENGTH_SHORT).show();</code></li>
+          <li><code class="inline">Toast</code> kırmızıysa üzerine gel, <kbd>Alt</kbd>+<kbd>Enter</kbd> → <span class="ui">Import class</span>.
+            <span class="sonuc"><code class="inline">import android.widget.Toast;</code> eklenir.</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır, düğmeye bas.
+            <span class="sonuc">Emülatör ekranının altında “Düğmeye tıklandı” baloncuğu birkaç saniye görünüp kaybolur.</span></li>
+        </ol>
+      </div>
+<pre><code>    public void islemYap(View view) {
+        Log.i("Etiket", "Düğmeye tıklandı");
+        Toast.makeText(this, "Düğmeye tıklandı", Toast.LENGTH_SHORT).show();
+    }</code></pre>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>“Bağlantı kopyalandı”, “Mesaj gönderildi”, “İnternet bağlantısı yok” gibi ekranın altında kısa süre görünen mesajlar Toast'tur.</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Bonus görev</span>
+        <p>Öğrenciler Toast mesajını kendi cümleleriyle değiştirsin (ör. “Merhaba Ayşe!”). <code class="inline">LENGTH_SHORT</code> yerine <code class="inline">LENGTH_LONG</code> yazıp farkı görsünler.</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. Button görünümü ne işe yarar?</summary><p>Üzerine tıklandığında ya da dokunulduğunda bir eylem gerçekleştirir.</p></details>
+    <details><summary>2. Button ile TextView'in ortak ve farklı yönü nedir?</summary><p>TextView ile aynı niteliklere sahiptir; ek olarak tıklanınca metot çağırma (onClick) gibi kendine has nitelikleri vardır.</p></details>
+    <details><summary>3. android:onClick niteliği ne işe yarar?</summary><p>Düğmeye tıklanınca Java'daki belirtilen metodu çağırır.</p></details>
+    <details><summary>4. Java kodlarımızı hangi dosyaya yazdık?</summary><p>MainActivity.java</p></details>
+    <details><summary>5. Alt+Enter ne işe yaradı?</summary><p>Eksik kütüphaneyi (import satırını) otomatik ekledi.</p></details>
+    <details><summary>6. Log.i komutunun iki parametresi nedir?</summary><p>Etiket (tag) ve mesaj.</p></details>
+    <details><summary>7. Logcat nedir?</summary><p>Uyarı, hata ve bilgi mesajlarının görüntülendiği çıktı ekranıdır.</p></details>
+    <details><summary>8. Java'da her komut hangi işaretle biter?</summary><p>Noktalı virgül (;).</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-07.html">← Ders 7: EditText</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 9 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 8 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

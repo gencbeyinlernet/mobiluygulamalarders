@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 7 · Temel View Sınıfları: EditText</title>
+  <meta name="description" content="Eğitmen rehberi: EditText görünümü, inputType, minLines, maxLines, maxLength ve hint nitelikleri.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 7 · Eğitmen rehberi</p>
+    <h1>Temel View Sınıfları 2: EditText</h1>
+    <p class="lead">Kullanıcının metin girmesini sağlayan EditText görünümü ve en çok kullanılan nitelikleri: inputType, minLines, maxLines, maxLength, hint. Toplam süre: yaklaşık 1 ders saati.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/-liKdwsgCAo" title="Ders 7 videosu: EditText" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=-liKdwsgCAo&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=7" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="card">
+      <h3>Bu rehber nasıl kullanılır?</h3>
+      <ul class="legend">
+        <li><span class="tag anlat">Anlat</span> sınıfa söyleyeceğin cümleler</li>
+        <li><span class="tag goster">Göster</span> nereye tıklayacağın, sırayla</li>
+        <li><span class="tag sor">Sınıfa sor</span> soru + beklenen cevap</li>
+        <li><span class="tag guncel">Güncel örnek</span> günlük hayattan bağlantı</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+      <p style="margin:10px 0 0">Düğme yerleri için <a href="ders-01.html#adim-12">ana pencere haritası</a> (“ana haritada 3”) ve <a href="ders-01.html#adim-14">tasarım ekranı haritası</a> (“tasarım haritasında 7”) kullanılır.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>EditText ile TextView arasındaki farkı açıklar.</li>
+          <li>inputType ile klavye türünü değiştirir.</li>
+          <li>minLines, maxLines ve maxLength niteliklerini kullanır.</li>
+          <li>hint ile ipucu metni ekler.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ders öncesi hazırlık</h3>
+        <ul class="checklist">
+          <li>Ders 6'daki <span class="ui">IlkUygulamam</span> projesini aç.</li>
+          <li>Emülatörü dersten önce başlat (her denemede yeniden çalıştıracağız).</li>
+          <li>Emülatörde klavyenin açıldığını kontrol et: bir metin kutusuna tıklayınca ekranda klavye çıkmalı.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#giris">Dikkat çekme</a></li>
+        <li><a href="#adim-1">Tekrar ve temizlik</a></li>
+        <li><a href="#adim-2">EditText ekleme</a></li>
+        <li><a href="#adim-3">EditText'in TextView'den farkı</a></li>
+        <li><a href="#adim-4">inputType: phone</a></li>
+        <li><a href="#adim-5">inputType: text</a></li>
+        <li><a href="#adim-6">inputType: textPassword</a></li>
+        <li><a href="#adim-7">Diğer inputType değerleri</a></li>
+        <li><a href="#adim-8">minLines ve maxLines</a></li>
+        <li><a href="#adim-9">maxLength</a></li>
+        <li><a href="#adim-10">hint</a></li>
+        <li><a href="#adim-11">Çalıştırıp deneme</a></li>
+        <li><a href="#adim-12">Kapanış ve çıkış bileti</a></li>
+      </ol>
+    </div>
+
+    <!-- ===================== GİRİŞ ===================== -->
+    <h2 id="giris">Dikkat çekme</h2>
+    <section class="step">
+      <div class="step-head"><span class="step-num">0</span><h3>Derse giriş</h3><span class="sure">3 dk</span></div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Bir uygulamaya şifre yazarken neden harfler yerine nokta görünür? Telefon numarası yazarken neden yalnızca rakam klavyesi açılır?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yazılımcı metin kutusuna “bu bir şifre kutusu”, “bu bir telefon kutusu” bilgisini verir. Bugün bunu inputType niteliğiyle kendimiz yapacağız.</p></details>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · EditText görünümü</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Tekrar ve temizlik</h3><span class="sure">3 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize temel görünüm sınıfları 2 konusuyla devam ediyoruz. Bir önceki dersimizde TextView'e değindik; en çok kullanılan niteliklerini hem kodla hem de Attributes panelinden değiştirdik.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">activity_main.xml</span> → sağ üstten <span class="ui">Code</span>.
+            <span class="konum">Tasarım haritasında 6</span></li>
+          <li>Önceki dersteki TextView'lerin kodunu <code class="inline">&lt;TextView</code>'dan <code class="inline">/&gt;</code>'a kadar fareyle seç, <kbd>Delete</kbd>'e bas. Hepsi için tekrarla.
+            <span class="sonuc">Kodda yalnızca ConstraintLayout'un açılış ve kapanış etiketleri kalır.</span></li>
+          <li>Sağ üstten <span class="ui">Design</span>'a dön.
+            <span class="sonuc">Ekran boş.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>EditText ekleme</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Palette'te <span class="ui">Text</span> grubuna tıkla.
+            <span class="konum">Tasarım haritasında 1</span></li>
+          <li><span class="ui">Plain Text</span>'e basılı tut, ekranın üst kısmına sürükleyip bırak.
+            <span class="sonuc">İçinde “Name” yazan, altı çizgili bir metin kutusu eklenir.</span></li>
+          <li>Kutu seçiliyken kısıtlama araç çubuğundaki <span class="ui">Infer Constraints</span>'e tıkla.
+            <span class="konum">Tasarım haritasında 4</span>
+            <span class="sonuc">Kırmızı ünlem kaybolur.</span></li>
+          <li>Attributes panelinde <span class="ui">id</span>, <span class="ui">layout_width</span>, <span class="ui">layout_height</span>, <span class="ui">text</span> (Name) niteliklerini göster.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Palette'in Text bölümündeki Plain Text'i yerleştirdiğimizde ekranımıza EditText geliyor. Niteliklerinin çoğu TextView ile hemen hemen aynı: id, layout_width, layout_height, text... TextView'de kullandığımız niteliklerin çoğunu burada da kullanıyoruz.”</p>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Palette'te görünümün adı <span class="ui">Plain Text</span>'tir; kodda ve Component Tree'de <code class="inline">EditText</code> olarak görünür.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>EditText'in TextView'den farkı</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“EditText aslında bir çeşit TextView. TextView'den farkı, kullanıcı tarafından klavye ile düzenlenebilir olması.”</p>
+        <p class="say">“Kullanıcının mobil uygulamaya metin girmesi gereken durumlarda EditText kullanılır. Tek satırlı ya da çok satırlı metin girişi yapılabilir. Bir EditText'e dokunulduğunda klavye otomatik olarak açılır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>TextView</th><th>EditText</th></tr></thead>
+          <tbody>
+            <tr><td>Ne yapar?</td><td>Metin gösterir</td><td>Kullanıcının metin girmesini sağlar</td></tr>
+            <tr><td>Kullanıcı değiştirebilir mi?</td><td>Hayır</td><td>Evet, klavye ile</td></tr>
+            <tr><td>Dokununca</td><td>Bir şey olmaz</td><td>Klavye açılır</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Instagram'da profilinizdeki kullanıcı adı TextView mi, EditText mi? Yorum yazdığınız kutu?”</p>
+        <details><summary>Beklenen cevap</summary><p>Profildeki kullanıcı adı TextView (yalnızca gösterilir). Yorum kutusu EditText (kullanıcı yazar). Profili düzenle ekranındaki kullanıcı adı kutusu ise EditText'tir.</p></details>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · inputType: klavye türü</h2>
+
+    <div class="block anlat">
+      <span class="tag anlat">Anlat</span>
+      <p class="say">“EditText'in en önemli, en çok kullanacağımız niteliği android:inputType. Burada verebileceğimiz değerlere göre açılan klavye ve kutunun davranışı değişiyor.”</p>
+    </div>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>inputType: phone</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Sağ üstten <span class="ui">Split</span>'e tıkla. Kodda <code class="inline">android:inputType</code> satırını bul.</li>
+          <li>Tırnak içindeki değeri sil, <code class="inline">phone</code> yazmaya başla.
+            <span class="sonuc">Öneri listesinde <span class="ui">phone</span> çıkar; seç.</span></li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır (ana haritada 3).</li>
+          <li>Emülatörde metin kutusuna tıkla.
+            <span class="sonuc">Ekranın altında yalnızca rakamlardan oluşan (numerik) klavye açılır.</span></li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:inputType</span>=<span class="v">"phone"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“phone değeri, kullanıcının numara gireceğini belirtir. Bakın, numerik klavye karşımıza geldi.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>inputType: text</h3><span class="sure">3 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Kodda <code class="inline">phone</code>'u silip <code class="inline">text</code> yaz.</li>
+          <li>Öneri listesindeki çok sayıda seçeneği göster (text, textPassword, textEmailAddress...).</li>
+          <li>Yeşil <span class="ui">▶</span> ile tekrar çalıştır; emülatörde kutuya tıkla.
+            <span class="sonuc">Harflerin olduğu (alfanümerik) klavye açılır.</span></li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:inputType</span>=<span class="v">"text"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“text değeri kullanıcının metin gireceğini belirtir. Artık harflerin olduğu klavye geliyor. Bunu inputType'tan ayarlayabiliyoruz.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>inputType: textPassword</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Kodda değeri <code class="inline">textPassword</code> yap (öneri listesinden seç).</li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır.</li>
+          <li>Emülatörde kutuya tıkla, klavyeden birkaç harf yaz.
+            <span class="sonuc">Yazılan her harf bir an görünür, sonra noktaya dönüşür.</span></li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:inputType</span>=<span class="v">"textPassword"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“textPassword, şifre girerken metnin ekranda görüntülenmesini engelliyor. Klavyeden ne yazarsam yazayım ekranda göstermiyor.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“Şifre kutusunda harfler neden gizleniyor? Bazı uygulamalarda kutunun yanında neden bir göz simgesi var?”</p>
+        <details><summary>Beklenen cevap</summary><p>Yanımızdakiler ya da ekran görüntüsü alan biri şifreyi görmesin diye. Göz simgesi kullanıcının isterse şifreyi görüp kontrol etmesini sağlar.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Diğer inputType değerleri</h3><span class="sure">5 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“inputType'ta kullanabileceğimiz başka değerler de var:”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Değer</th><th>Ne yapar?</th><th>Güncel örnek</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">text</code></td><td>Metin girişi, harf klavyesi</td><td>Ad soyad kutusu</td></tr>
+            <tr><td><code class="inline">phone</code></td><td>Numara girişi, numerik klavye</td><td>Telefon numarası kutusu</td></tr>
+            <tr><td><code class="inline">textAutoComplete</code></td><td>Kullanıcıya metin önerir</td><td>Arama kutusundaki öneriler</td></tr>
+            <tr><td><code class="inline">textAutoCorrect</code></td><td>Girilen metni otomatik düzeltir</td><td>Mesajlaşmada yazım düzeltme</td></tr>
+            <tr><td><code class="inline">textPassword</code></td><td>Girilen metni ekranda göstermez</td><td>e-Devlet, banka şifresi</td></tr>
+            <tr><td><code class="inline">textUri</code></td><td>Klavyede web adresine uygun tuşlar (/ ve .com) gösterir</td><td>Tarayıcının adres çubuğu</td></tr>
+            <tr><td><code class="inline">textEmailAddress</code></td><td>E-posta girişine uygun klavye (@ tuşu) açar</td><td>Kayıt formundaki e-posta kutusu</td></tr>
+            <tr><td><code class="inline">number</code> <small>(ek)</small></td><td>Yalnızca rakam girişi</td><td>Yaş, TC kimlik no, doğrulama kodu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda <code class="inline">textEmailAddress</code> için “sadece e-posta girişine izin verir” deniyor. Aslında bu değer yalnızca e-postaya uygun klavyeyi açar; girilen metnin gerçekten e-posta olup olmadığını kontrol etmez. Kontrol Java koduyla yapılır.</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Mini etkinlik</span>
+        <p>Öğrencilerle tahmin oyunu: değeri <code class="inline">textEmailAddress</code> ve <code class="inline">textUri</code> yapıp çalıştırmadan önce “klavyede hangi özel tuş çıkacak?” diye sor; sonra emülatörde gör.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · Satır, karakter ve ipucu</h2>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>minLines ve maxLines</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Attributes panelini sağ üstündeki <span class="ui">—</span> ile kapat; kod ve tasarım alanı büyüsün.</li>
+          <li>EditText'in içine yeni satır aç, <code class="inline">android:minLines</code> yazmaya başla, öneriden seç, değer: <code class="inline">3</code>.
+            <span class="sonuc">Tasarımda kutunun yüksekliği 3 satıra çıkar.</span></li>
+          <li>Yeni satıra <code class="inline">android:maxLines</code>, değer: <code class="inline">15</code>.</li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:minLines</span>=<span class="v">"3"</span>
+        <span class="a">android:maxLines</span>=<span class="v">"15"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“minLines ile ekranda gösterilecek en az satır sayısını, maxLines ile en fazla satır sayısını belirleyebiliyoruz.”</p>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Kullanıcının alt satıra geçerek birden fazla satır yazabilmesi için inputType'a <code class="inline">textMultiLine</code> eklenir: <code class="inline">android:inputType="text|textMultiLine"</code>. Örnek: not uygulamaları, yorum kutuları.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>maxLength: en fazla karakter</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Yeni satıra <code class="inline">android:maxLength</code> yazmaya başla, öneriden seç, değer: <code class="inline">10</code>.</li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:maxLength</span>=<span class="v">"10"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“maxLength ile kullanıcının girebileceği en fazla karakter sayısını belirleyebiliyoruz. 10 dedik; kullanıcı 10 karakterden fazlasını giremeyecek.”</p>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>X'te (Twitter) bir gönderi en fazla 280 karakter olabilir. Doğrulama kodu kutuları genellikle 6 karakterle sınırlıdır.</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“TC kimlik numarası girilen bir kutu tasarlasak inputType ve maxLength ne olmalı?”</p>
+        <details><summary>Beklenen cevap</summary><p><code class="inline">android:inputType="number"</code> ve <code class="inline">android:maxLength="11"</code>. TC kimlik numarası 11 haneli ve yalnızca rakamdan oluşur.</p></details>
+      </div>
+    </section>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>hint: ipucu metni</h3><span class="sure">4 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Yeni satıra <code class="inline">android:hint="İsmini gir"</code> yaz.</li>
+          <li>Kodda <code class="inline">android:text="Name"</code> satırını bul ve tamamen sil.
+            <span class="sonuc">Tasarımda kutunun içinde soluk renkte “İsmini gir” yazısı görünür.</span></li>
+        </ol>
+      </div>
+<pre><code>        <span class="a">android:hint</span>=<span class="v">"İsmini gir"</span></code></pre>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“hint, ipucu anlamına geliyor. Kutu boşken kullanıcıya ne yazması gerektiğini gösterir. Name yazısını sildim ki ekrana Name yazmasın; bakın ipucu otomatik olarak geldi.”</p>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Sınıfa sor</span>
+        <p class="soru">“text ile hint arasındaki fark nedir? Kutuya ‘İsmini gir’ yazısını text olarak koysaydık ne olurdu?”</p>
+        <details><summary>Beklenen cevap</summary><p>text gerçek içeriktir; kullanıcı yazmadan önce onu silmek zorunda kalırdı. hint ise soluk bir ipucudur; kullanıcı yazmaya başlayınca kendiliğinden kaybolur.</p></details>
+      </div>
+      <div class="block guncel">
+        <span class="tag guncel">Güncel örnek</span>
+        <p>WhatsApp'ın mesaj kutusundaki soluk “Mesaj” yazısı ve Google'ın arama kutusundaki “Ara” yazısı birer hint'tir.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>Çalıştırıp deneme</h3><span class="sure">5 dk</span></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarımdaki değişiklikleri göster: kutu 3 satır yüksekliğinde, içinde “İsmini gir” ipucu.</li>
+          <li>Yeşil <span class="ui">▶</span> ile çalıştır.</li>
+          <li>Emülatörde kutuya tıkla; 1'den 9'a, sonra 10 ve daha fazla karakter yazmayı dene.
+            <span class="sonuc">10 karakterden sonra yeni karakter yazılmaz.</span></li>
+          <li>Yazılanları sil.
+            <span class="sonuc">“İsmini gir” ipucu tekrar görünür.</span></li>
+          <li>Attributes panelini tekrar aç (sağ şeritten); <span class="ui">Declared Attributes</span>'ta minLines, maxLines, maxLength ve hint'in yer aldığını göster.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“En az 3 satır, en fazla 15 satır ve 10 karakter girebiliyoruz. minLines, maxLines, maxLength ve hint niteliklerini kodla tanımladığımızda bunlar Attributes panelinde Declared Attributes kısmında da yer alıyor.”</p>
+      </div>
+
+      <p class="code-title">activity_main.xml içindeki EditText'in son hâli (örnek)</p>
+<pre><code>    <span class="t">&lt;EditText</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/editTextText"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"64dp"</span>
+        <span class="a">android:ems</span>=<span class="v">"10"</span>
+        <span class="hl"><span class="a">android:inputType</span>=<span class="v">"text"</span></span>
+        <span class="hl"><span class="a">android:minLines</span>=<span class="v">"3"</span></span>
+        <span class="hl"><span class="a">android:maxLines</span>=<span class="v">"15"</span></span>
+        <span class="hl"><span class="a">android:maxLength</span>=<span class="v">"10"</span></span>
+        <span class="hl"><span class="a">android:hint</span>=<span class="v">"İsmini gir"</span></span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p><code class="inline">id</code> değeri sürüme göre farklı olabilir (<code class="inline">editTextText</code>, <code class="inline">editTextTextPersonName</code> vb.). <code class="inline">android:ems="10"</code> kutunun genişliğini yaklaşık 10 harf kadar yapar; Palette'ten sürükleyince otomatik eklenir. Kısıtlama satırları sende farklı olabilir.</p>
+      </div>
+
+      <div class="block guncel">
+        <span class="tag guncel">Bonus görev · Giriş ekranı</span>
+        <p>Hızlı bitirenler ekrana üç EditText daha eklesin:</p>
+        <ol>
+          <li>Kullanıcı adı: <code class="inline">inputType="text"</code>, <code class="inline">hint="Kullanıcı adı"</code></li>
+          <li>Şifre: <code class="inline">inputType="textPassword"</code>, <code class="inline">hint="Şifre"</code></li>
+          <li>Telefon: <code class="inline">inputType="phone"</code>, <code class="inline">maxLength="11"</code>, <code class="inline">hint="05XX XXX XX XX"</code></li>
+        </ol>
+        <p>Infer Constraints ile yerleştirip çalıştırsınlar; her kutuda farklı klavye açıldığını görsünler.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>Kapanış ve çıkış bileti</h3><span class="sure">4 dk</span></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu dersimizde kullanıcının metin girmesini sağlayan EditText'i ve en çok kullanılan niteliklerini gördük. Dersimizi izlediğiniz için teşekkür ediyorum. Bir sonraki dersimizde görüşmek üzere.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nitelik</th><th>Ne yapar?</th><th>Örnek</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">android:inputType</code></td><td>Klavye türü ve giriş davranışı</td><td><code class="inline">text</code>, <code class="inline">phone</code>, <code class="inline">textPassword</code></td></tr>
+            <tr><td><code class="inline">android:minLines</code></td><td>En az satır sayısı</td><td><code class="inline">3</code></td></tr>
+            <tr><td><code class="inline">android:maxLines</code></td><td>En fazla satır sayısı</td><td><code class="inline">15</code></td></tr>
+            <tr><td><code class="inline">android:maxLength</code></td><td>En fazla karakter sayısı</td><td><code class="inline">10</code></td></tr>
+            <tr><td><code class="inline">android:hint</code></td><td>Kutu boşken görünen ipucu</td><td><code class="inline">"İsmini gir"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block sor">
+        <span class="tag sor">Çıkış bileti</span>
+        <ol>
+          <li>EditText'i TextView'den ayıran özellik nedir?</li>
+          <li>Şifre kutusu için inputType değeri ne olmalı?</li>
+          <li>Kutu boşken soluk renkte görünen ipucu hangi nitelikle verilir?</li>
+        </ol>
+        <details><summary>Cevaplar</summary><p>1. Kullanıcı tarafından klavye ile düzenlenebilmesi · 2. <code class="inline">textPassword</code> · 3. <code class="inline">android:hint</code></p></details>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details><summary>1. EditText hangi durumlarda kullanılır?</summary><p>Kullanıcının uygulamaya metin girmesi gereken durumlarda.</p></details>
+    <details><summary>2. Palette'te EditText hangi adla ve hangi grupta bulunur?</summary><p>Text grubunda, Plain Text adıyla.</p></details>
+    <details><summary>3. EditText'e dokunulunca ne olur?</summary><p>Klavye otomatik olarak açılır.</p></details>
+    <details><summary>4. inputType="phone" ne yapar?</summary><p>Numerik (rakam) klavye açar.</p></details>
+    <details><summary>5. textAutoComplete ve textAutoCorrect farkı nedir?</summary><p>textAutoComplete metin önerir; textAutoCorrect girilen metni otomatik düzeltir.</p></details>
+    <details><summary>6. textUri ne için kullanılır?</summary><p>Web adresi girişi için uygun klavye açar.</p></details>
+    <details><summary>7. minLines ve maxLines ne belirler?</summary><p>Ekranda gösterilecek en az ve en fazla satır sayısını.</p></details>
+    <details><summary>8. maxLength="10" ne anlama gelir?</summary><p>Kullanıcı en fazla 10 karakter girebilir.</p></details>
+    <details><summary>9. hint ile text farkı nedir?</summary><p>text gerçek içeriktir; hint yalnızca kutu boşken görünen ipucudur ve yazmaya başlayınca kaybolur.</p></details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-06.html">← Ders 6: TextView</a>
+      <a class="btn" href="ders-08.html">Ders 8: Button →</a>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 7 · Eğitmen rehberi</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
