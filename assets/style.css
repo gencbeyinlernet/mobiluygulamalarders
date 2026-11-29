@@ -355,6 +355,27 @@ footer { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 2
 .lc-label { fill: var(--muted); font: 600 13px ui-monospace, Menlo, Consolas, monospace; }
 .lc-start { fill: var(--muted); font: 13px system-ui, sans-serif; }
 
+.diagram.phone svg { min-width: 600px; }
+.ph-body { fill: var(--surface-2); stroke: var(--muted); stroke-width: 2; }
+.ph-screen { fill: var(--surface); stroke: var(--border); }
+.ph-status { fill: #0f5c38; }
+.ph-action { fill: #157347; }
+.ph-nav { fill: #15181d; }
+.ph-navicon { fill: none; stroke: #c9ced6; stroke-width: 2; }
+.ph-vg { fill: none; stroke: var(--anlat); stroke-width: 2; stroke-dasharray: 6 4; }
+.ph-view { fill: var(--goster-soft); stroke: var(--goster); stroke-width: 1.5; }
+.ph-btn { fill: #157347; }
+.ph-t { fill: var(--text); font: 600 14px system-ui, sans-serif; }
+.ph-tw { fill: #fff; font: 600 14px system-ui, sans-serif; }
+.ph-tws { fill: #fff; font: 600 12px system-ui, sans-serif; }
+.ph-small { fill: var(--anlat); font: 600 12px ui-monospace, Menlo, Consolas, monospace; }
+.lbl { fill: var(--text); font: 700 15px system-ui, sans-serif; }
+.lbl-en { fill: var(--muted); font: 13px system-ui, sans-serif; }
+.lead-line { stroke: var(--muted); stroke-width: 1.5; }
+.lead-dot { fill: var(--muted); }
+.vg-box { fill: var(--anlat-soft); stroke: var(--anlat); stroke-width: 2; }
+.v-box { fill: var(--goster-soft); stroke: var(--goster); stroke-width: 2; }
+
 /* Yazdırma */
 @media print {
   body { background: #fff; color: #000; font-size: 12pt; }

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ders 4 · Ekran Tasarımı: View ve ViewGroup</title>
+  <meta name="description" content="APK, mobil işletim sistemi arayüzü, uygulama ekranının bölümleri, kullanıcı arabirimi, View ve ViewGroup.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>Mobil Uygulamalar</a>
+      <nav>
+        <a class="btn" href="../index.html">Tüm dersler</a>
+        <button class="btn" type="button" data-print>Yazdır</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Ders 4</p>
+    <h1>Ekran Tasarımı: View ve ViewGroup</h1>
+    <p class="lead">APK, mobil işletim sistemi arayüzü, uygulama ekranının bölümleri, kullanıcı arabirimi, görünümler (View) ve görünüm grupları (ViewGroup).</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/s4KGbVpIoyQ" title="Ders 4 videosu: Ekran Tasarımı" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="source">Kaynak video: <a href="https://www.youtube.com/watch?v=s4KGbVpIoyQ&amp;list=PLVU6ypii4YM8m7Mo6tgH7B7Au_5BVOjkW&amp;index=4" target="_blank" rel="noopener">YouTube'da aç</a> · Anlatım: İbrahim Bilgin</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Kazanımlar</h3>
+        <ul>
+          <li>App ve APK kavramlarını açıklar.</li>
+          <li>Mobil işletim sistemi arayüzünün bölümlerini tanır.</li>
+          <li>Uygulama ekranının bölümlerini (durum, eylem, gezinti çubuğu) söyler.</li>
+          <li>View ve ViewGroup kavramlarını ayırt eder.</li>
+          <li>Button, CheckBox ve ProgressBar yerleştirir.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Gerekenler</h3>
+        <ul>
+          <li>Ders 3'te oluşturulan <span class="ui">IlkUygulama</span> projesi</li>
+          <li>Sanal cihaz (Marshmallow, Android 6.0)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Ders akışı</h3>
+      <ol>
+        <li><a href="#adim-1">Android, app ve APK</a></li>
+        <li><a href="#adim-2">Emülatörü çalıştırma</a></li>
+        <li><a href="#adim-3">Ana ekran</a></li>
+        <li><a href="#adim-4">Tüm uygulamalar ekranı</a></li>
+        <li><a href="#adim-5">Son kullanılanlar ekranı</a></li>
+        <li><a href="#adim-6">Kilit ekranı</a></li>
+        <li><a href="#adim-7">Uygulama ekranının bölümleri</a></li>
+        <li><a href="#adim-8">Activity, ViewGroup ve View</a></li>
+        <li><a href="#adim-9">Component Tree'de görme</a></li>
+        <li><a href="#adim-10">Kullanıcı arabirimi ve hazır görünümler</a></li>
+        <li><a href="#adim-11">Örnek: CheckBox ve ProgressBar ekleme</a></li>
+        <li><a href="#adim-12">View, widget, component</a></li>
+        <li><a href="#adim-13">ViewGroup: görünmez kalıp</a></li>
+        <li><a href="#adim-14">Kapanış</a></li>
+      </ol>
+      <ul class="legend" style="margin-top:14px">
+        <li><span class="tag anlat">Anlat</span> sınıfa söylenecek</li>
+        <li><span class="tag goster">Göster</span> ekranda yapılacak</li>
+        <li><span class="tag not">Not</span> dikkat</li>
+        <li><span class="tag ek">Ek bilgi</span> videoda yok</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BÖLÜM 1 ===================== -->
+    <h2>Bölüm 1 · Android ve uygulamalar</h2>
+
+    <section class="step" id="adim-1">
+      <div class="step-head"><span class="step-num">1</span><h3>Android, app ve APK</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulamalar dersimize ekran tasarımı konusuyla devam ediyoruz.”</p>
+        <p class="say">“Android, taşınabilir cihazlarda yaygın olarak kullanılan bir işletim sistemidir. 2022 itibarıyla cep telefonlarında yüzde 70'e yakın yaygınlıkla kullanılmaktadır.”</p>
+        <p class="say">“İngilizce applications, yani uygulamalar kelimesinin kısaltılmış hali olan app, bu işletim sisteminde çalışan uygulamaları ifade etmek için kullanılır.”</p>
+        <p class="say">“Android'de kurulu ve çalıştırılabilir dosyalara APK denir. Android uygulama dosyalarının uzantısı da .apk'dır.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Terim</th><th>Anlamı</th></tr></thead>
+          <tbody>
+            <tr><td>App</td><td>Applications (uygulamalar) kelimesinin kısaltması. Android'de çalışan uygulamalar.</td></tr>
+            <tr><td>APK</td><td>Android Package Kit. Kurulu ve çalıştırılabilir Android uygulama dosyası.</td></tr>
+            <tr><td>.apk</td><td>Android uygulama dosyalarının uzantısı (ör. <code class="inline">IlkUygulama.apk</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-2">
+      <div class="step-head"><span class="step-num">2</span><h3>Emülatörü çalıştırma</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Android Studio'da <span class="ui">IlkUygulama</span> projesini açın.</li>
+          <li><span class="ui">Device Manager</span>'dan sanal cihazı <span class="ui">▶</span> ile çalıştırın.</li>
+          <li>Emülatör panelinden <span class="ui">View Mode → Window</span> seçip pencere hâline getirin, biraz büyütün.</li>
+          <li>Emülatörün ana ekranının görünmesini sağlayın.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 2 ===================== -->
+    <h2>Bölüm 2 · Mobil işletim sistemi arayüzü</h2>
+
+    <div class="block anlat">
+      <span class="tag anlat">Anlat</span>
+      <p class="say">“Bir mobil işletim sistemi arayüzünü temel olarak üç bölüme ayırmak mümkündür: ana ekran, tüm uygulamalar ve son kullanılanlar ekranı.”</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ekran</th><th>İngilizce</th><th>Açıklama</th></tr></thead>
+        <tbody>
+          <tr><td>Ana ekran</td><td>Home screen</td><td>Cihaz açıldığında kullanıcıyı karşılayan ekran. Özelleştirilebilir; arka planı ve teması değiştirilebilir.</td></tr>
+          <tr><td>Tüm uygulamalar</td><td>All apps</td><td>Cihazdaki tüm uygulamalara ulaşılan ekran.</td></tr>
+          <tr><td>Son kullanılanlar</td><td>Recents screen</td><td>Son kullanılan uygulamaların listelendiği ekran. İstenen uygulama açılabilir ya da kapatılabilir.</td></tr>
+          <tr><td>Kilit ekranı</td><td>Lock screen</td><td>Saati, bildirimleri ve mesajları gösteren ekran. Ayrı bir ekran olarak düşünülebilir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="step" id="adim-3">
+      <div class="step-head"><span class="step-num">3</span><h3>Ana ekran (Home screen)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Emülatörün ana ekranını gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Ana ekran, cihaz açıldığında kullanıcıyı karşılayan ekran olarak düşünülebilir. Bu yüzey özelleştirilebilir; arka planı ya da teması değiştirilebilir.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-4">
+      <div class="step-head"><span class="step-num">4</span><h3>Tüm uygulamalar ekranı (All apps)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Ana ekranın altındaki <span class="ui">Apps</span> simgesine (ortadaki yuvarlak simge) tıklayın.</li>
+          <li>Daha önce yaptığımız iki uygulamayı listede gösterin (<span class="ui">My Application</span> ve <span class="ui">IlkUygulama</span>).</li>
+          <li>Birine tıklayıp açın, sonra tekrar uygulamalara dönün.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Android 6.0 Marshmallow'da Apps dediğimiz, tüm uygulamalara ulaşabildiğimiz bir simge var. Bakın, daha önce yaptığımız iki uygulama da burada yer alıyor.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-5">
+      <div class="step-head"><span class="step-num">5</span><h3>Son kullanılanlar ekranı (Recents screen)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Birkaç uygulama açın (ör. <span class="ui">IlkUygulama</span>, <span class="ui">Ayarlar</span>).</li>
+          <li>Alttaki gezinti çubuğunun sağındaki kare (<span class="ui">□</span>) düğmeye tıklayın.</li>
+          <li>Listeden bir uygulamaya tıklayıp açın.</li>
+          <li>Tekrar listeyi açın, bir uygulamayı <span class="ui">X</span> işaretiyle kapatın.</li>
+          <li>Ana ekrana dönün.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Recents screen, son kullanılan uygulamalar ekranı diyebiliriz. Taşınabilir cihazda son kullanılan uygulamaların listesinin görüntülendiği, istediğimizi açabildiğimiz ekran. Buradan istediğimiz uygulamayı X işaretine tıklayarak kapatabiliyoruz.”</p>
+        <p class="say">“Temel olarak bu üç ekran var: ana ekran, tüm uygulamalar ve son kullanılanlar ekranı.”</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-6">
+      <div class="step-head"><span class="step-num">6</span><h3>Kilit ekranı (Lock screen)</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Emülatörün yan araç çubuğundaki güç (<span class="ui">Power</span>) düğmesiyle ekranı kapatın, tekrar basıp açın: kilit ekranı gelir.</li>
+          <li>Ekranı yukarı kaydırarak kilidi açın.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bunların dışında saati, bildirimleri ve mesajları gösteren lock screen, yani kilit ekranımız var. Burası da farklı bir ekran olarak düşünülebilir.”</p>
+      </div>
+    </section>
+
+    <!-- ===================== BÖLÜM 3 ===================== -->
+    <h2>Bölüm 3 · Uygulama ekranının yapısı</h2>
+
+    <section class="step" id="adim-7">
+      <div class="step-head"><span class="step-num">7</span><h3>Uygulama ekranının bölümleri</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">IlkUygulama</span>'yı açın.</li>
+          <li>Aşağıdaki şemayı yansıtın ya da tahtaya çizin. Emülatörde her bölümü tek tek gösterin.</li>
+        </ol>
+      </div>
+
+      <div class="diagram phone">
+        <svg viewBox="0 0 760 560" role="img" aria-labelledby="ph-title">
+          <title id="ph-title">Uygulama ekranının bölümleri: durum çubuğu, eylem çubuğu, Activity içinde ViewGroup ve View'ler, gezinti çubuğu</title>
+          <!-- Telefon -->
+          <rect class="ph-body" x="200" y="10" width="280" height="540" rx="32"/>
+          <rect class="ph-screen" x="216" y="40" width="248" height="480" rx="4"/>
+          <!-- Durum çubuğu -->
+          <rect class="ph-status" x="216" y="40" width="248" height="26"/>
+          <text class="ph-tws" x="226" y="58">12:00</text>
+          <rect x="430" y="47" width="22" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+          <rect x="432" y="49" width="14" height="8" fill="#fff"/>
+          <path d="M404 59 L418 59 L418 45 Z" fill="#fff"/>
+          <!-- Eylem çubuğu -->
+          <rect class="ph-action" x="216" y="66" width="248" height="46"/>
+          <text class="ph-tw" x="232" y="94">IlkUygulama</text>
+          <!-- ViewGroup -->
+          <rect class="ph-vg" x="230" y="126" width="220" height="340" rx="6"/>
+          <text class="ph-small" x="240" y="146">ConstraintLayout</text>
+          <!-- View'ler -->
+          <rect class="ph-view" x="270" y="200" width="140" height="34" rx="4"/>
+          <text class="ph-t" x="340" y="222" text-anchor="middle">Merhaba Dünya</text>
+          <rect class="ph-btn" x="280" y="260" width="120" height="40" rx="6"/>
+          <text class="ph-tw" x="340" y="285" text-anchor="middle">TIKLA</text>
+          <!-- Gezinti çubuğu -->
+          <rect class="ph-nav" x="216" y="480" width="248" height="40"/>
+          <path class="ph-navicon" d="M288 492 L272 500 L288 508 Z"/>
+          <circle class="ph-navicon" cx="340" cy="500" r="8"/>
+          <rect class="ph-navicon" x="385" y="492" width="16" height="16" rx="2"/>
+
+          <!-- Sol etiketler -->
+          <line class="lead-line" x1="190" y1="53" x2="216" y2="53"/><circle class="lead-dot" cx="216" cy="53" r="3"/>
+          <text class="lbl" x="184" y="51" text-anchor="end">Durum çubuğu</text>
+          <text class="lbl-en" x="184" y="67" text-anchor="end">Status bar</text>
+
+          <line class="lead-line" x1="190" y1="89" x2="216" y2="89"/><circle class="lead-dot" cx="216" cy="89" r="3"/>
+          <text class="lbl" x="184" y="93" text-anchor="end">Eylem çubuğu</text>
+          <text class="lbl-en" x="184" y="109" text-anchor="end">Action bar</text>
+
+          <line class="lead-line" x1="190" y1="300" x2="216" y2="300"/><circle class="lead-dot" cx="216" cy="300" r="3"/>
+          <text class="lbl" x="184" y="298" text-anchor="end">Activity</text>
+          <text class="lbl-en" x="184" y="314" text-anchor="end">MainActivity</text>
+
+          <line class="lead-line" x1="190" y1="500" x2="216" y2="500"/><circle class="lead-dot" cx="216" cy="500" r="3"/>
+          <text class="lbl" x="184" y="498" text-anchor="end">Gezinti çubuğu</text>
+          <text class="lbl-en" x="184" y="514" text-anchor="end">Navigation bar</text>
+
+          <!-- Sağ etiketler -->
+          <line class="lead-line" x1="450" y1="170" x2="500" y2="170"/><circle class="lead-dot" cx="450" cy="170" r="3"/>
+          <text class="lbl" x="508" y="168">ViewGroup</text>
+          <text class="lbl-en" x="508" y="184">yerleşim · ConstraintLayout</text>
+
+          <line class="lead-line" x1="410" y1="217" x2="500" y2="217"/><circle class="lead-dot" cx="410" cy="217" r="3"/>
+          <text class="lbl" x="508" y="221">View · TextView</text>
+
+          <line class="lead-line" x1="400" y1="280" x2="500" y2="280"/><circle class="lead-dot" cx="400" cy="280" r="3"/>
+          <text class="lbl" x="508" y="284">View · Button</text>
+        </svg>
+      </div>
+
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Mobil uygulama çalıştığında ekran yapısında şu bileşenler yer alır:”</p>
+        <ul>
+          <li>“En üstte <strong>durum çubuğu</strong> (status bar) var. Saatin, pil durumunun, bağlantının ve uyarıların bulunduğu en üstteki alan.”</li>
+          <li>“Durum çubuğunun hemen altında <strong>eylem çubuğu</strong> (action bar), yani işlem çubuğu var. Burada uygulamanın ismi yazıyor; çeşitli düğmeler de buraya eklenebiliyor.”</li>
+          <li>“Ekranın en altında <strong>gezinti çubuğu</strong> (navigation bar) bulunabiliyor. Bazı Android sürümlerinde uygulama çalışırken ekranda görünmeyebilir.”</li>
+        </ul>
+      </div>
+      <div class="block ek">
+        <span class="tag ek">Ek bilgi</span>
+        <p>Marshmallow'daki gezinti çubuğu düğmeleri: <span class="ui">◁</span> geri (Back), <span class="ui">○</span> ana ekran (Home), <span class="ui">□</span> son kullanılanlar (Recents).</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-8">
+      <div class="step-head"><span class="step-num">8</span><h3>Activity, ViewGroup ve View</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Emülatör ekranında aktivite alanını çizerek gösterin (yukarıdaki şemada <strong>Activity</strong>).</li>
+          <li>İçindeki ViewGroup'u (kesikli çerçeve) ve onun içindeki View'leri (Button, TextView) gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Uygulama çalıştığında ekranda bir aktivite görünür. Biz buna MainActivity diyoruz.”</p>
+        <p class="say">“Aktivitenin içinde, kullanıcı ile etkileşime girecek bileşenlerin bulunduğu bir grup yer alır. Biz buna ViewGroup, yani görünüm grubu diyoruz.”</p>
+        <p class="say">“ViewGroup'ların içinde de View'lerimiz, yani görünümlerimiz var. Burada bir tanesi Button, bir tanesi TextView.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kavram</th><th>Bu uygulamada</th><th>Açıklama</th></tr></thead>
+          <tbody>
+            <tr><td>Activity</td><td>MainActivity</td><td>Uygulamanın ekranı</td></tr>
+            <tr><td>ViewGroup (yerleşim)</td><td>ConstraintLayout</td><td>Görünümleri içinde tutan grup</td></tr>
+            <tr><td>View (görünüm)</td><td>TextView, Button</td><td>Kullanıcıyla etkileşime giren bileşenler</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-9">
+      <div class="step-head"><span class="step-num">9</span><h3>Component Tree'de görme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Emülatörü kapatın ya da küçültün.</li>
+          <li><span class="ui">activity_main.xml</span>'i açın, <span class="ui">Component Tree</span> panelini gösterin.</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“MainActivity içinde yerleşimler ve görünümler yer alıyor. Bir tane yerleşim var, ConstraintLayout. Yerleşimin içinde de iki görünümümüz var: Button ve TextView. Ekranlarımızı bu şekilde isimlendiriyoruz.”</p>
+        <p class="say">“Bu bilgiler aslında layout'ta, yani yerleşim dosyasında yer alıyor.”</p>
+      </div>
+<pre class="tree">ConstraintLayout      ← ViewGroup (yerleşim)
+├── textView          ← View (TextView)
+└── button            ← View (Button)</pre>
+    </section>
+
+    <!-- ===================== BÖLÜM 4 ===================== -->
+    <h2>Bölüm 4 · Kullanıcı arabirimi ve görünümler</h2>
+
+    <section class="step" id="adim-10">
+      <div class="step-head"><span class="step-num">10</span><h3>Kullanıcı arabirimi ve hazır görünümler</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“View'leri şöyle tanımlayabiliriz: Bir mobil uygulamada kullanıcıyla tüm etkileşim kullanıcı arabirimi, yani User Interface (UI) üzerinden sağlanır.”</p>
+        <p class="say">“Bu kullanıcı arabirimini tasarlamak için Android SDK bize bir dizi hazır görünüm sağlar: Common, Text, Buttons, Widgets, Layouts, Containers, Google, Legacy ve Helpers gibi.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Palette panelindeki kategorileri gösterin.</li>
+        </ol>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Terim</th><th>Anlamı</th></tr></thead>
+          <tbody>
+            <tr><td>UI (User Interface)</td><td>Kullanıcı arabirimi. Kullanıcıyla tüm etkileşim bunun üzerinden sağlanır.</td></tr>
+            <tr><td>Android SDK</td><td>Kullanıcı arabirimini tasarlamak için hazır görünümler sağlar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step" id="adim-11">
+      <div class="step-head"><span class="step-num">11</span><h3>Örnek: CheckBox ve ProgressBar ekleme</h3></div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li>Tasarım ekranındaki <span class="ui">Tıkla</span> düğmesini (Button) gösterin.</li>
+          <li><span class="ui">Buttons</span> grubundan <span class="ui">CheckBox</span>'ı (onay kutusu) sürükleyip yerleştirin. Bir tane daha yerleştirin.</li>
+          <li><span class="ui">Widgets</span> grubundan <span class="ui">ProgressBar</span>'ı (dairesel) sürükleyip yerleştirin.</li>
+          <li>Aynı gruptan <span class="ui">ProgressBar (Horizontal)</span>'ı (yatay) sürükleyip yerleştirin.</li>
+          <li>Kısıtlamaları eklemek için <span class="ui">Infer Constraints</span> simgesine tıklayın (Ders 3).</li>
+        </ol>
+      </div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu hazır görünümlerden bazıları: Button, ekranda bakın ‘Tıkla’ diye yerleştirilmiş. CheckBox, yani onay kutusu, Buttons grubunda yer alıyor. Bir tane daha yerleştirdim. Bunlar çok kullanılan görünümler.”</p>
+        <p class="say">“ProgressBar, ilerleme çubuğu. İki türü var. Bunu da yerleştirdik. TextView'e de metin görünümü diyebiliriz.”</p>
+        <p class="say">“Bunlar uygulama geliştirirken en çok kullanacağımız görünümler.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Görünüm</th><th>Türkçesi</th><th>Palette grubu</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline">TextView</code></td><td>Metin görünümü</td><td>Common / Text</td></tr>
+            <tr><td><code class="inline">Button</code></td><td>Düğme</td><td>Common / Buttons</td></tr>
+            <tr><td><code class="inline">CheckBox</code></td><td>Onay kutusu</td><td>Buttons</td></tr>
+            <tr><td><code class="inline">ProgressBar</code></td><td>İlerleme çubuğu (dairesel)</td><td>Widgets</td></tr>
+            <tr><td><code class="inline">ProgressBar (Horizontal)</code></td><td>İlerleme çubuğu (yatay)</td><td>Widgets</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Videoda ProgressBar için “yatay ve dikey” deniyor. Palette'te dairesel olan <span class="ui">ProgressBar</span> ve yatay olan <span class="ui">ProgressBar (Horizontal)</span> bulunur; dikey bir ProgressBar yoktur.</p>
+      </div>
+
+      <p class="code-title">app/src/main/res/layout/activity_main.xml (örnek, Code modu)</p>
+<pre><code><span class="t">&lt;?xml</span> <span class="a">version</span>=<span class="v">"1.0"</span> <span class="a">encoding</span>=<span class="v">"utf-8"</span><span class="t">?&gt;</span>
+<span class="t">&lt;androidx.constraintlayout.widget.ConstraintLayout</span> <span class="a">xmlns:android</span>=<span class="v">"http://schemas.android.com/apk/res/android"</span>
+    <span class="a">xmlns:app</span>=<span class="v">"http://schemas.android.com/apk/res-auto"</span>
+    <span class="a">xmlns:tools</span>=<span class="v">"http://schemas.android.com/tools"</span>
+    <span class="a">android:layout_width</span>=<span class="v">"match_parent"</span>
+    <span class="a">android:layout_height</span>=<span class="v">"match_parent"</span>
+    <span class="a">tools:context</span>=<span class="v">".MainActivity"</span><span class="t">&gt;</span>
+
+    <span class="t">&lt;TextView</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/textView"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"32dp"</span>
+        <span class="a">android:text</span>=<span class="v">"Merhaba Dünya"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toTopOf</span>=<span class="v">"parent"</span> <span class="t">/&gt;</span>
+
+    <span class="t">&lt;Button</span>
+        <span class="a">android:id</span>=<span class="v">"@+id/button"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"24dp"</span>
+        <span class="a">android:text</span>=<span class="v">"Tıkla"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/textView"</span> <span class="t">/&gt;</span>
+
+    <span class="hl"><span class="t">&lt;CheckBox</span></span>
+        <span class="a">android:id</span>=<span class="v">"@+id/checkBox"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"24dp"</span>
+        <span class="a">android:text</span>=<span class="v">"CheckBox"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/button"</span> <span class="t">/&gt;</span>
+
+    <span class="hl"><span class="t">&lt;CheckBox</span></span>
+        <span class="a">android:id</span>=<span class="v">"@+id/checkBox2"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"8dp"</span>
+        <span class="a">android:text</span>=<span class="v">"CheckBox"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/checkBox"</span> <span class="t">/&gt;</span>
+
+    <span class="hl"><span class="t">&lt;ProgressBar</span></span>
+        <span class="a">android:id</span>=<span class="v">"@+id/progressBar"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"24dp"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/checkBox2"</span> <span class="t">/&gt;</span>
+
+    <span class="hl"><span class="t">&lt;ProgressBar</span></span>
+        <span class="a">android:id</span>=<span class="v">"@+id/progressBar2"</span>
+        <span class="a">style</span>=<span class="v">"?android:attr/progressBarStyleHorizontal"</span>
+        <span class="a">android:layout_width</span>=<span class="v">"200dp"</span>
+        <span class="a">android:layout_height</span>=<span class="v">"wrap_content"</span>
+        <span class="a">android:layout_marginTop</span>=<span class="v">"24dp"</span>
+        <span class="a">android:progress</span>=<span class="v">"50"</span>
+        <span class="a">app:layout_constraintEnd_toEndOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintStart_toStartOf</span>=<span class="v">"parent"</span>
+        <span class="a">app:layout_constraintTop_toBottomOf</span>=<span class="v">"@+id/progressBar"</span> <span class="t">/&gt;</span>
+
+<span class="t">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</span></code></pre>
+      <div class="block not">
+        <span class="tag not">Not</span>
+        <p>Vurgulu etiketler bu derste eklenen görünümlerdir. Kısıtlama ve boşluk değerleri, görünümleri nereye bıraktığınıza göre sizde farklı olur. <code class="inline">android:progress="50"</code> satırı yatay çubuğun yarısını dolu gösterir; videoda yoktur, isteğe bağlıdır.</p>
+      </div>
+    </section>
+
+    <section class="step" id="adim-12">
+      <div class="step-head"><span class="step-num">12</span><h3>View, widget, component</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bahsettiğim View'ler dışında widget, yani araçlar, ve component, yani bileşenler kelimeleri de görünümleri ifade etmek için kullanılabiliyor.”</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kelime</th><th>Türkçesi</th></tr></thead>
+          <tbody>
+            <tr><td>View</td><td>Görünüm</td></tr>
+            <tr><td>Widget</td><td>Araç</td></tr>
+            <tr><td>Component</td><td>Bileşen</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Üçü de ekrandaki görünümleri ifade etmek için kullanılır.</p>
+    </section>
+
+    <section class="step" id="adim-13">
+      <div class="step-head"><span class="step-num">13</span><h3>ViewGroup: görünmez kalıp</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Görünümler, görünmez kalıp niteliğindeki kapsayıcıların içine yerleştirilir. Bu kapsayıcılara biz yerleşim diyoruz. Bu görünmez kalıba ViewGroup ya da layout ismi verebiliyoruz.”</p>
+        <p class="say">“Bir veya daha fazla View, bir ViewGroup içinde yer alabilir. Şu an MainActivity'nin içine ConstraintLayout adında bir ViewGroup yerleştirilmiş. Onun içinde de TextView, Button, iki CheckBox ve ProgressBar gibi görünümler var.”</p>
+        <p class="say">“ViewGroup'ların içine başka ViewGroup'lar da yerleştirebiliyoruz. O ViewGroup'un altına da yine View'ler yerleştirilebiliyor. Bizim uygulamamızda şu an ConstraintLayout'un içinde başka bir ViewGroup yok, ama istersek yerleştirip içine görünümler ekleyebiliriz.”</p>
+      </div>
+      <div class="block goster">
+        <span class="tag goster">Göster</span>
+        <ol>
+          <li><span class="ui">Component Tree</span>'de ConstraintLayout'un altındaki görünümleri gösterin.</li>
+          <li>Aşağıdaki şemayı tahtaya çizin: bir ViewGroup içinde View'ler ve başka bir ViewGroup.</li>
+        </ol>
+      </div>
+
+<pre class="tree">ConstraintLayout      ← ViewGroup
+├── textView          ← View
+├── button            ← View
+├── checkBox          ← View
+├── checkBox2         ← View
+├── progressBar       ← View
+└── progressBar2      ← View</pre>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 290" role="img" aria-labelledby="vg-title">
+          <title id="vg-title">İç içe ViewGroup ve View hiyerarşisi</title>
+          <!-- bağlantılar -->
+          <path class="lc-line" d="M350 64 V92 M110 92 H560 M110 92 V120 M350 92 V120 M560 92 V120"/>
+          <path class="lc-line" d="M560 164 V192 M495 192 H625 M495 192 V220 M625 192 V220"/>
+          <!-- kök -->
+          <rect class="vg-box" x="290" y="20" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="350" y="48" text-anchor="middle">ViewGroup</text>
+          <!-- seviye 1 -->
+          <rect class="v-box" x="50" y="120" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="110" y="148" text-anchor="middle">View</text>
+          <rect class="v-box" x="290" y="120" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="350" y="148" text-anchor="middle">View</text>
+          <rect class="vg-box" x="500" y="120" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="560" y="148" text-anchor="middle">ViewGroup</text>
+          <!-- seviye 2 -->
+          <rect class="v-box" x="435" y="220" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="495" y="248" text-anchor="middle">View</text>
+          <rect class="v-box" x="565" y="220" width="120" height="44" rx="8"/>
+          <text class="lc-tr" x="625" y="248" text-anchor="middle">View</text>
+        </svg>
+      </div>
+      <p class="source">Mavi: ViewGroup (yerleşim, kapsayıcı) · Yeşil: View (görünüm)</p>
+    </section>
+
+    <section class="step" id="adim-14">
+      <div class="step-head"><span class="step-num">14</span><h3>Kapanış</h3></div>
+      <div class="block anlat">
+        <span class="tag anlat">Anlat</span>
+        <p class="say">“Bu derste app ve APK kavramlarını, mobil işletim sistemi arayüzünün bölümlerini ve uygulama ekranının yapısını öğrendik. View ve ViewGroup kavramlarını tanıdık, CheckBox ve ProgressBar yerleştirdik.”</p>
+        <p class="say">“İzlediğiniz için teşekkür ediyorum. Sonraki derslerde görüşmek üzere.”</p>
+      </div>
+    </section>
+
+    <h2>Tekrar soruları</h2>
+    <details>
+      <summary>1. “App” kelimesi neyin kısaltmasıdır?</summary>
+      <p>İngilizce applications (uygulamalar) kelimesinin.</p>
+    </details>
+    <details>
+      <summary>2. Android uygulama dosyalarının uzantısı nedir?</summary>
+      <p><code class="inline">.apk</code></p>
+    </details>
+    <details>
+      <summary>3. Mobil işletim sistemi arayüzü temel olarak hangi üç bölüme ayrılır?</summary>
+      <p>Ana ekran (Home screen), tüm uygulamalar (All apps), son kullanılanlar ekranı (Recents screen).</p>
+    </details>
+    <details>
+      <summary>4. Son kullanılanlar ekranı ne işe yarar?</summary>
+      <p>Son kullanılan uygulamaları listeler; istenen uygulama açılabilir ya da kapatılabilir.</p>
+    </details>
+    <details>
+      <summary>5. Kilit ekranında neler gösterilir?</summary>
+      <p>Saat, bildirimler ve mesajlar.</p>
+    </details>
+    <details>
+      <summary>6. Durum çubuğunda neler bulunur?</summary>
+      <p>Saat, pil durumu, bağlantı durumu ve uyarılar.</p>
+    </details>
+    <details>
+      <summary>7. Eylem çubuğunda (action bar) ne yazar?</summary>
+      <p>Uygulamanın adı. Buraya düğmeler de eklenebilir.</p>
+    </details>
+    <details>
+      <summary>8. UI kısaltmasının açılımı nedir?</summary>
+      <p>User Interface (kullanıcı arabirimi).</p>
+    </details>
+    <details>
+      <summary>9. View ve ViewGroup arasındaki fark nedir?</summary>
+      <p>View ekrandaki tek bir görünümdür (Button, TextView gibi). ViewGroup görünümleri içinde tutan görünmez kapsayıcıdır (yerleşim, ör. ConstraintLayout).</p>
+    </details>
+    <details>
+      <summary>10. Bir ViewGroup içine başka bir ViewGroup yerleştirilebilir mi?</summary>
+      <p>Evet. İçteki ViewGroup'un altına da View'ler yerleştirilebilir.</p>
+    </details>
+    <details>
+      <summary>11. CheckBox ve ProgressBar Palette'in hangi gruplarında bulunur?</summary>
+      <p>CheckBox: Buttons. ProgressBar: Widgets.</p>
+    </details>
+    <details>
+      <summary>12. Görünümleri ifade etmek için View dışında hangi kelimeler kullanılır?</summary>
+      <p>Widget (araç) ve component (bileşen).</p>
+    </details>
+
+    <nav class="pager">
+      <a class="btn" href="ders-03.html">← Ders 3: Tasarım ekranı</a>
+      <span class="btn" aria-disabled="true" style="opacity:.6;cursor:default">Ders 5 yakında →</span>
+    </nav>
+  </main>
+
+  <footer>Mobil Uygulamalar Dersi · Ders 4</footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
